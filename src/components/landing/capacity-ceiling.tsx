@@ -45,15 +45,11 @@ export const CapacityCeiling = () => {
             {/* Terminal Window Container */}
             <div className="border rounded-[8px] bg-[#151A22] border-[#2A313C] shadow-none overflow-hidden flex flex-col h-[340px]">
               {/* Terminal Header */}
-              <div className="h-10 border-b border-[#2A313C] bg-[#1C222C] flex items-center px-4 justify-between">
+              <div className="h-10 border-b border-[#2A313C] bg-[#1C222C] flex items-center px-4">
                 <div className="flex gap-2">
                   <div className="w-2.5 h-2.5 rounded-full bg-[#2A313C]" />
                   <div className="w-2.5 h-2.5 rounded-full bg-[#2A313C]" />
                   <div className="w-2.5 h-2.5 rounded-full bg-[#2A313C]" />
-                </div>
-                <div className="flex items-center gap-2">
-                  <div className="w-1.5 h-1.5 rounded-full bg-[#3A5CCC] animate-pulse" />
-                  <div className="text-[11px] font-mono text-[#7E8794] tracking-wider">LIVE_DATA_STREAM</div>
                 </div>
               </div>
               

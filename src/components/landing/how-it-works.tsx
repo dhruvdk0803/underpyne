@@ -38,9 +38,6 @@ export const HowItWorks = () => {
         </ScrollAnimation>
         
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 md:gap-8 relative">
-          {/* Connecting Line for Desktop */}
-          <div className="hidden md:block absolute top-[24px] left-[10%] right-[calc(100%/4+10%)] h-px bg-border-divider z-0" />
-
           {steps.map((step, index) => (
             <ScrollAnimation key={index} delay={index * 0.1} className="relative z-10">
               <div className="relative flex flex-col pt-6 md:pt-10">
