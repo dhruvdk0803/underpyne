@@ -19,16 +19,16 @@ export const InteractivePreview = () => {
     <section className="pt-[120px] pb-24 bg-infra-black border-t border-[#232A35]">
       <div className="container px-4 mx-auto max-w-[1100px]">
         <ScrollAnimation>
-          <div className="w-full max-w-4xl">
-            <div className="text-[12px] uppercase tracking-[0.15em] text-[#7E8794] mb-4">
+          <div className="w-full max-w-4xl mx-auto flex flex-col items-center">
+            <div className="text-[12px] uppercase tracking-[0.15em] text-[#7E8794] mb-4 text-center">
               Operational Capacity Estimator
             </div>
-            <h2 className="mb-[48px] text-[36px] font-semibold tracking-[-0.02em] text-left text-primary-text">
+            <h2 className="mb-[48px] text-[32px] md:text-[36px] font-semibold tracking-[-0.02em] text-center text-primary-text">
               How Scalable Is Your Agency?
             </h2>
             
-            <div className="flex flex-col gap-6">
-              <div className="grid gap-4 md:grid-cols-3">
+            <div className="flex flex-col gap-6 w-full">
+              <div className="grid gap-4 md:grid-cols-3 w-full text-left">
                 <div className="space-y-2">
                   <label className="text-xs font-medium text-secondary-text">Team Size</label>
                   <Input 
@@ -61,10 +61,10 @@ export const InteractivePreview = () => {
                 </div>
               </div>
               
-              <div className="flex justify-start">
+              <div className="flex justify-center mt-4">
                 <Button 
                   onClick={calculateCapacity} 
-                  className="w-auto h-[42px] px-[20px] font-medium text-white bg-[#2F4AA8] hover:bg-[#263E8F] transition-colors rounded-[6px] shadow-none border-none"
+                  className="w-full sm:w-auto h-[42px] px-[32px] font-medium text-white bg-[#2F4AA8] hover:bg-[#263E8F] transition-colors rounded-[6px] shadow-none border-none"
                 >
                   Calculate Capacity
                 </Button>
@@ -78,9 +78,9 @@ export const InteractivePreview = () => {
                   animate={{ opacity: 1, height: "auto", marginTop: "2rem" }}
                   exit={{ opacity: 0, height: 0, marginTop: 0 }}
                   transition={{ duration: 0.3, ease: "easeOut" }}
-                  className="overflow-hidden"
+                  className="overflow-hidden w-full"
                 >
-                  <div className="p-4 text-sm border rounded-[6px] bg-[#151A22] border-[#2A313C] text-primary-text leading-relaxed">
+                  <div className="p-4 text-sm border rounded-[6px] bg-[#151A22] border-[#2A313C] text-primary-text leading-relaxed text-center">
                     {result}
                   </div>
                 </motion.div>
