@@ -16,11 +16,14 @@ export const InteractivePreview = () => {
   };
 
   return (
-    <section className="py-24 bg-infra-black border-t border-section-divider">
+    <section className="pt-[120px] pb-24 bg-infra-black border-t border-[#232A35]">
       <div className="container px-4 mx-auto max-w-[1100px]">
         <ScrollAnimation>
           <div className="w-full max-w-4xl">
-            <h2 className="mb-10 text-[32px] font-semibold tracking-[-0.01em] text-left text-primary-text">
+            <div className="text-[12px] uppercase tracking-[0.15em] text-[#7E8794] mb-4">
+              Operational Capacity Estimator
+            </div>
+            <h2 className="mb-[48px] text-[36px] font-semibold tracking-[-0.02em] text-left text-primary-text">
               How Scalable Is Your Agency?
             </h2>
             
@@ -31,7 +34,7 @@ export const InteractivePreview = () => {
                   <Input 
                     type="number" 
                     placeholder="e.g. 50" 
-                    className="h-[40px] bg-structured-slate border-border-divider rounded-[6px] text-primary-text shadow-none focus-visible:ring-0 focus-visible:border-muted-text" 
+                    className="h-[44px] bg-[#151A22] border-[#2A313C] rounded-[6px] text-primary-text shadow-none focus-visible:ring-0 focus-visible:border-[#3A5CCC] transition-colors" 
                   />
                 </div>
                 <div className="space-y-2">
@@ -39,16 +42,16 @@ export const InteractivePreview = () => {
                   <Input 
                     type="number" 
                     placeholder="e.g. 25" 
-                    className="h-[40px] bg-structured-slate border-border-divider rounded-[6px] text-primary-text shadow-none focus-visible:ring-0 focus-visible:border-muted-text" 
+                    className="h-[44px] bg-[#151A22] border-[#2A313C] rounded-[6px] text-primary-text shadow-none focus-visible:ring-0 focus-visible:border-[#3A5CCC] transition-colors" 
                   />
                 </div>
                 <div className="space-y-2">
                   <label className="text-xs font-medium text-secondary-text">Primary Bottleneck</label>
                   <Select>
-                    <SelectTrigger className="h-[40px] bg-structured-slate border-border-divider rounded-[6px] text-primary-text shadow-none focus:ring-0 focus:border-muted-text">
+                    <SelectTrigger className="h-[44px] bg-[#151A22] border-[#2A313C] rounded-[6px] text-primary-text shadow-none focus:ring-0 focus:border-[#3A5CCC] transition-colors">
                       <SelectValue placeholder="Select constraint" />
                     </SelectTrigger>
-                    <SelectContent className="bg-structured-slate border-border-divider text-primary-text rounded-[6px]">
+                    <SelectContent className="bg-[#151A22] border-[#2A313C] text-primary-text rounded-[6px]">
                       <SelectItem value="coordination" className="focus:bg-layer-bg focus:text-primary-text">Coordination</SelectItem>
                       <SelectItem value="onboarding" className="focus:bg-layer-bg focus:text-primary-text">Client Onboarding</SelectItem>
                       <SelectItem value="reporting" className="focus:bg-layer-bg focus:text-primary-text">Reporting</SelectItem>
@@ -61,7 +64,7 @@ export const InteractivePreview = () => {
               <div className="flex justify-start">
                 <Button 
                   onClick={calculateCapacity} 
-                  className="h-[42px] px-6 font-medium text-white bg-accent-highlight hover:bg-accent-core transition-colors rounded-[6px] shadow-none"
+                  className="w-auto px-[20px] h-[42px] font-medium text-white bg-[#2F4AA8] hover:bg-[#263E8F] transition-colors rounded-[6px] shadow-none border-none"
                 >
                   Calculate Capacity
                 </Button>
@@ -77,7 +80,7 @@ export const InteractivePreview = () => {
                   transition={{ duration: 0.3, ease: "easeOut" }}
                   className="overflow-hidden"
                 >
-                  <div className="p-4 text-sm border rounded-[6px] bg-structured-slate border-border-divider text-primary-text leading-relaxed">
+                  <div className="p-4 text-sm border rounded-[6px] bg-[#151A22] border-[#2A313C] text-primary-text leading-relaxed">
                     {result}
                   </div>
                 </motion.div>
