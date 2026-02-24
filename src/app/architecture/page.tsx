@@ -129,7 +129,7 @@ export default function ArchitecturePage() {
               <p className="text-[18px] md:text-[20px] text-[#AAB2BF] max-w-[720px] leading-relaxed mb-10">
                 A deployable backend layer designed to increase delivery capacity without increasing headcount.
               </p>
-              <Button className="bg-[#2E2A8C] hover:bg-[#3A36A5] text-white px-[28px] py-[16px] h-auto rounded-[8px] font-medium transition-colors duration-180 shadow-none border-none">
+              <Button className="bg-accent-highlight hover:bg-accent-core text-white px-[28px] py-[16px] h-auto rounded-[8px] font-medium transition-colors duration-180 shadow-none border-none">
                 Request Infrastructure Assessment
               </Button>
             </ScrollAnimation>
@@ -168,8 +168,8 @@ export default function ArchitecturePage() {
               {layers.map((layer, index) => (
                 <ScrollAnimation key={layer.num} delay={index * 0.1}>
                   <div className="relative py-[60px] border-t border-[#2C3647] group">
-                    {/* Large Background Number */}
-                    <div className="absolute top-[40px] left-0 text-[120px] font-bold text-[#151A22] leading-none select-none -z-10 tracking-tighter">
+                    {/* Large Background Number - Changed from -z-10 to z-0 to fix animation glitch */}
+                    <div className="absolute top-[40px] left-0 text-[120px] font-bold text-[#151A22] leading-none select-none z-0 tracking-tighter">
                       {layer.num}
                     </div>
                     
@@ -330,7 +330,7 @@ export default function ArchitecturePage() {
               </h2>
               
               <div className="flex flex-col sm:flex-row items-center justify-center gap-[18px]">
-                <Button className="w-full sm:w-auto bg-[#2E2A8C] hover:bg-[#3A36A5] text-white px-[28px] py-[16px] h-auto rounded-[8px] font-medium transition-colors duration-180 shadow-none border-none">
+                <Button className="w-full sm:w-auto bg-accent-highlight hover:bg-accent-core text-white px-[28px] py-[16px] h-auto rounded-[8px] font-medium transition-colors duration-180 shadow-none border-none">
                   Request Infrastructure Assessment
                 </Button>
                 <Button variant="outline" className="w-full sm:w-auto bg-transparent border border-[#2C3647] hover:border-[#3A4659] hover:bg-[#141C2B] text-[#E2E8F0] px-[28px] py-[16px] h-auto rounded-[8px] font-medium transition-colors duration-180 shadow-none">
