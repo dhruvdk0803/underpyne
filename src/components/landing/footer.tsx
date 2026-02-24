@@ -2,7 +2,6 @@
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import Image from "next/image";
 
 export const Footer = () => {
   return (
@@ -10,16 +9,10 @@ export const Footer = () => {
       <div className="container px-4 mx-auto max-w-[1100px] relative z-10">
         <div className="grid gap-12 py-16 md:grid-cols-12">
           <div className="md:col-span-4 flex flex-col items-start">
-            <a href="#" className="inline-block h-12 md:h-14">
-              <Image 
-                src="/logo.png" 
-                alt="Underpyne" 
-                width={600} 
-                height={160} 
-                className="h-12 md:h-14 w-auto object-contain scale-[3] md:scale-[4.5] origin-left -ml-4 md:-ml-8 translate-y-[4px] md:translate-y-[8px]"
-              />
+            <a href="#" className="text-2xl font-semibold tracking-tight text-primary-text mb-2">
+              Underpyne
             </a>
-            <p className="text-sm text-muted-text mt-2 md:mt-3">Infrastructure for Scale.</p>
+            <p className="text-sm text-muted-text">Infrastructure for Scale.</p>
           </div>
           <div className="grid grid-cols-2 gap-8 md:col-span-8 md:grid-cols-4">
             <div>
