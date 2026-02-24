@@ -12,6 +12,7 @@ export default {
   		colors: {
         'infra-black': '#0B1220',
         'structured-slate': '#1B2433',
+        'console-bg': '#111827',
         'deep-plum': '#1A103D',
         'accent-core': '#2E2A8C',
         'accent-highlight': '#5B5FF6',
@@ -57,6 +58,7 @@ export default {
         'lg': '16px',
         'md': '12px',
         'sm': '8px',
+        'xl': '14px',
   		},
       backgroundImage: {
         'cta-gradient': 'linear-gradient(135deg, #2E2A8C, #5B5FF6)',
@@ -64,6 +66,7 @@ export default {
       },
       boxShadow: {
         'vertical': '0 20px 40px rgba(0,0,0,0.35)',
+        'inner-light': 'inset 0 1px 0 rgba(255,255,255,0.03)',
       },
   		keyframes: {
   			'accordion-down': {
@@ -85,7 +88,11 @@ export default {
         'line-pulse': {
           '0%, 100%': { opacity: '0.2' },
           '50%': { opacity: '0.8' },
-        }
+        },
+        'soft-pulse': {
+          '0%, 100%': { opacity: '1', transform: 'scale(1)' },
+          '50%': { opacity: '0.7', transform: 'scale(0.95)' },
+        },
   		},
   		animation: {
   			'accordion-down': 'accordion-down 0.2s ease-out',
@@ -94,6 +101,7 @@ export default {
         'drift-slow': 'drift 20s linear infinite',
         'drift-fast': 'drift 15s linear infinite',
         'line-pulse-slow': 'line-pulse 4s ease-in-out infinite',
+        'soft-pulse': 'soft-pulse 3s ease-in-out infinite',
   		}
   	}
   },

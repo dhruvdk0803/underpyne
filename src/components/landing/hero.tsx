@@ -2,6 +2,7 @@
 
 import { Button } from "@/components/ui/button";
 import { motion, Variants } from "framer-motion";
+import { InfrastructureConsole } from "./infrastructure-console";
 
 const containerVariants: Variants = {
   hidden: { opacity: 0 },
@@ -62,6 +63,7 @@ export const Hero = () => {
             Explore the Model
           </Button>
         </motion.div>
+        <InfrastructureConsole />
       </motion.div>
     </section>
   );
