@@ -2,9 +2,9 @@
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { motion } from "framer-motion";
+import { motion, Variants } from "framer-motion";
 
-const containerVariants = {
+const containerVariants: Variants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
@@ -15,9 +15,25 @@ const containerVariants = {
   },
 };
 
-const itemVariants = {
+const itemVariants: Variants = {
   hidden: { opacity: 0, y: 20 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } },
+};
+
+const headlineWords = "Infrastructure for Scale.".split(" ");
+
+const headlineWordVariants: Variants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.04,
+    },
+  },
+};
+
+const wordVariant: Variants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: { opacity: 1, y: 0, transition: { ease: "easeOut", duration: 0.5 } },
 };
 
 export const Hero = () => {
@@ -40,7 +56,22 @@ export const Hero = () => {
           variants={itemVariants}
           className="text-5xl font-bold md:text-7xl lg:text-8xl tracking-tighter text-primary-text"
         >
-          Infrastructure for Scale.
+          <motion.span
+            className="inline-block"
+            variants={headlineWordVariants}
+            initial="hidden"
+            animate="visible"
+          >
+            {headlineWords.map((word, index) => (
+              <motion.span
+                key={index}
+                variants={wordVariant}
+                className="inline-block mr-4 md:mr-6"
+              >
+                {word}
+              </motion.span>
+            ))}
+          </motion.span>
         </motion.h1>
         <motion.p
           variants={itemVariants}

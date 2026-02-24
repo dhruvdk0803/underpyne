@@ -46,7 +46,7 @@ export const InfrastructureCapabilities = () => {
         <div className="grid gap-8 md:grid-cols-3">
           {capabilities.map((cap, index) => (
             <ScrollAnimation key={index} delay={index * 0.1}>
-              <div className="p-8 transition-all duration-300 border rounded-lg bg-infra-black border-border-divider hover:border-accent-core hover:-translate-y-2 h-full">
+              <div className="p-8 transition-all duration-300 border rounded-lg bg-infra-black border-border-divider hover:border-accent-core hover:-translate-y-2 h-full hover:bg-white/5">
                 <div className="flex items-center gap-4 mb-6">
                   <cap.icon className="w-8 h-8 text-accent-highlight" />
                   <h3 className="text-xl font-bold">{cap.title}</h3>

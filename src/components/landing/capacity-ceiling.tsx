@@ -69,7 +69,6 @@ export const CapacityCeiling = () => {
                     dot={false}
                     name="Delivery Capacity"
                     animationDuration={1500}
-                    animationDelay={500}
                   />
                 </LineChart>
               </ResponsiveContainer>
