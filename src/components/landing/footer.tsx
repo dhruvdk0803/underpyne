@@ -5,8 +5,8 @@ import { Input } from "@/components/ui/input";
 
 export const Footer = () => {
   return (
-    <footer className="bg-structured-slate border-t border-section-divider">
-      <div className="container px-4 mx-auto max-w-[1100px]">
+    <footer className="bg-structured-slate border-t border-section-divider overflow-hidden flex flex-col relative">
+      <div className="container px-4 mx-auto max-w-[1100px] relative z-10">
         <div className="grid gap-12 py-16 md:grid-cols-12">
           <div className="md:col-span-4">
             <h3 className="text-lg font-bold tracking-tight text-primary-text">UNDERPYNE</h3>
@@ -48,6 +48,13 @@ export const Footer = () => {
             <a href="#" className="text-sm text-muted-text hover:text-primary-text transition-colors">Terms of Service</a>
           </div>
         </div>
+      </div>
+
+      {/* Massive Faded Watermark */}
+      <div className="w-full flex justify-center mt-8 pointer-events-none select-none">
+        <span className="text-[16vw] font-bold leading-[0.75] tracking-tighter bg-gradient-to-b from-transparent to-primary-text/10 bg-clip-text text-transparent">
+          UNDERPYNE
+        </span>
       </div>
     </footer>
   );
