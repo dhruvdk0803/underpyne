@@ -128,14 +128,14 @@ export const Hero = () => {
           variants={fadeUp(0.2)}
           initial="hidden"
           animate="visible"
-          className="flex flex-col items-center gap-6 mt-10 sm:flex-row"
+          className="flex flex-col sm:flex-row items-center gap-[18px] mt-10 w-full sm:w-auto"
         >
-          <Button className="h-[44px] px-5 font-medium text-white transition-colors duration-150 bg-accent-highlight hover:bg-accent-core rounded-md shadow-none border-none">
+          <Button className="w-full sm:w-auto h-auto py-[16px] px-[28px] text-[15px] font-medium text-white bg-[#2E2A8C] hover:bg-[#3A36A5] transition-colors duration-[180ms] ease-in-out rounded-[8px] shadow-none border-none">
             Request Infrastructure Assessment
           </Button>
-          <a href="#model" className="text-sm font-medium text-primary-text hover:underline underline-offset-4 transition-all">
-            Explore the Model
-          </a>
+          <Button variant="outline" className="w-full sm:w-auto h-auto py-[16px] px-[28px] text-[15px] font-medium text-[#E2E8F0] bg-transparent border border-[#2C3647] hover:border-[#3A4659] hover:bg-[#141C2B] transition-colors duration-[180ms] ease-in-out rounded-[8px] shadow-none">
+            Expand Your Capacity
+          </Button>
         </motion.div>
         
         <div className="w-full mt-12">
