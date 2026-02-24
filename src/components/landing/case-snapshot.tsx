@@ -15,9 +15,6 @@ export const CaseSnapshot = () => {
           
           {/* Centered Header */}
           <div className="flex flex-col items-center text-center mb-16">
-            <div className="text-[12px] uppercase text-[#7E8794] tracking-wider mb-4">
-              CASE SNAPSHOT
-            </div>
             <h2 className="text-[32px] md:text-[40px] font-semibold tracking-tight text-primary-text">
               Capacity in Practice
             </h2>

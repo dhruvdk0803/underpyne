@@ -20,9 +20,6 @@ export const InteractivePreview = () => {
       <div className="container px-4 mx-auto max-w-[1100px]">
         <ScrollAnimation>
           <div className="w-full max-w-4xl mx-auto flex flex-col items-center">
-            <div className="text-[12px] uppercase tracking-[0.15em] text-[#7E8794] mb-4 text-center">
-              Operational Capacity Estimator
-            </div>
             <h2 className="mb-[48px] text-[32px] md:text-[36px] font-semibold tracking-[-0.02em] text-center text-primary-text">
               How Scalable Is Your Agency?
             </h2>

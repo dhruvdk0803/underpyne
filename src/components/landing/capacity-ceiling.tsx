@@ -26,9 +26,6 @@ export const CapacityCeiling = () => {
         <div className="grid items-center gap-12 md:grid-cols-2 lg:gap-24">
           <ScrollAnimation>
             <div className="space-y-6">
-              <div className="text-[12px] uppercase text-[#7E8794] tracking-[0.15em] font-medium">
-                System Constraint Analysis
-              </div>
               <h2 className="text-[32px] md:text-[40px] font-semibold tracking-tight text-primary-text">
                 The Capacity Ceiling
               </h2>
