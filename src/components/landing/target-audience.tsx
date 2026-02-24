@@ -35,10 +35,6 @@ export const TargetAudience = () => {
       <div className="container px-4 mx-auto max-w-[1200px]">
         <ScrollAnimation>
           <div className="flex flex-col items-center text-center">
-            <div className="text-[12px] tracking-[2px] text-[#6B7280] mb-[16px] uppercase font-medium">
-              Target Profile
-            </div>
-            
             <h2 className="text-[36px] md:text-[42px] font-semibold text-primary-text mb-[24px] tracking-tight">
               Who Underpyne Is Built For
             </h2>
