@@ -65,12 +65,13 @@ export const InfrastructureModel = () => {
 
           <motion.div
             variants={lineVariants}
-            className="absolute top-0 bottom-0 w-px origin-top bg-border-divider"
+            style={{ top: 75, height: 243 }}
+            className="absolute w-px origin-top bg-border-divider"
           >
             <motion.div
               className="absolute left-1/2 -translate-x-1/2 w-1 h-8 bg-accent-highlight rounded-full"
               style={{ boxShadow: '0 0 12px rgba(91, 95, 246, 0.8)' }}
-              animate={{ y: [0, 420] }}
+              animate={{ y: [0, 211] }}
               transition={{
                 duration: 4,
                 repeat: Infinity,
