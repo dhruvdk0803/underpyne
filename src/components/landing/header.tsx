@@ -11,9 +11,9 @@ export const Header = () => {
           <Image 
             src="/logo.png" 
             alt="Underpyne" 
-            width={300} 
-            height={80} 
-            className="h-12 md:h-14 w-auto object-contain scale-[1.5] md:scale-[2.2] origin-left"
+            width={600} 
+            height={160} 
+            className="h-12 md:h-14 w-auto object-contain scale-[3] md:scale-[4.5] origin-left"
             priority
           />
         </a>
