@@ -64,10 +64,10 @@ export const HowItWorks = () => {
         </ScrollAnimation>
         <div className="relative">
           <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
-            <Step step="01" title="Audit" description={steps[0].description} progress={scrollYProgress} range={[0, 0.25]} />
-            <Step step="02" title="Design" description={steps[1].description} progress={scrollYProgress} range={[0.25, 0.5]} />
-            <Step step="03" title="Deploy" description={steps[2].description} progress={scrollYProgress} range={[0.5, 0.75]} />
-            <Step step="04" title="Operate" description={steps[3].description} progress={scrollYProgress} range={[0.75, 1]} />
+            <Step step="01" title="Audit" description={steps[0].description} progress={scrollYProgress} range={[0, 0.125, 0.25]} />
+            <Step step="02" title="Design" description={steps[1].description} progress={scrollYProgress} range={[0.25, 0.375, 0.5]} />
+            <Step step="03" title="Deploy" description={steps[2].description} progress={scrollYProgress} range={[0.5, 0.625, 0.75]} />
+            <Step step="04" title="Operate" description={steps[3].description} progress={scrollYProgress} range={[0.75, 0.875, 1]} />
           </div>
           <div className="absolute top-1/2 -translate-y-1/2 left-0 w-full h-px bg-border-divider hidden lg:block">
             <motion.div style={{ scaleX: lineScaleX }} className="h-full bg-accent-highlight origin-left" />
