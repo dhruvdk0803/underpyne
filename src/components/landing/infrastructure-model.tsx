@@ -66,7 +66,6 @@ export const InfrastructureModel = () => {
             <motion.div variants={fadeVariants} className="relative z-10 w-full max-w-[320px]">
               <div className="p-5 border rounded-[6px] border-[#2A313C] bg-[#151A22] text-left shadow-none relative overflow-hidden">
                 <div className="absolute top-0 left-0 w-1 h-full bg-[#7E8794]" />
-                <div className="text-[11px] font-mono text-[#7E8794] mb-2">NODE_01 // EXTERNAL</div>
                 <span className="text-[16px] font-semibold text-primary-text">Client Acquisition & Growth</span>
               </div>
             </motion.div>
@@ -81,10 +80,6 @@ export const InfrastructureModel = () => {
               <div className="p-8 border rounded-[6px] border-[#2A313C] bg-[#1C222C] text-left shadow-none relative overflow-hidden">
                 <div className="absolute top-0 left-0 w-full h-1 bg-[#2F4AA8]" />
                 
-                <div className="mb-6">
-                  <div className="text-[11px] font-mono text-[#7E8794]">NODE_02 // CORE_INFRASTRUCTURE</div>
-                </div>
-
                 <span className="text-[20px] font-semibold text-primary-text block mb-6">Underpyne Infrastructure Layer</span>
                 
                 <div className="grid grid-cols-2 gap-3">
@@ -105,7 +100,6 @@ export const InfrastructureModel = () => {
             <motion.div variants={fadeVariants} className="relative z-10 w-full max-w-[320px]">
               <div className="p-5 border rounded-[6px] border-[#2A313C] bg-[#151A22] text-left shadow-none relative overflow-hidden">
                 <div className="absolute top-0 left-0 w-1 h-full bg-[#7E8794]" />
-                <div className="text-[11px] font-mono text-[#7E8794] mb-2">NODE_03 // INTERNAL</div>
                 <span className="text-[16px] font-semibold text-primary-text">Internal Agency Team</span>
               </div>
             </motion.div>
