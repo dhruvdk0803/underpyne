@@ -10,14 +10,16 @@ export const Footer = () => {
       <div className="container px-4 mx-auto max-w-[1100px] relative z-10">
         <div className="grid gap-12 py-16 md:grid-cols-12">
           <div className="md:col-span-4">
-            <Image 
-              src="/logo.png" 
-              alt="Underpyne" 
-              width={600} 
-              height={160} 
-              className="h-16 md:h-20 w-auto object-contain mb-6 scale-[3] md:scale-[4.5] origin-left -ml-4 md:-ml-8 translate-y-[4px] md:translate-y-[8px]"
-            />
-            <p className="mt-12 md:mt-16 text-sm text-muted-text">Infrastructure for Scale.</p>
+            <div className="h-12 md:h-14 mb-10 md:mb-14">
+              <Image 
+                src="/logo.png" 
+                alt="Underpyne" 
+                width={600} 
+                height={160} 
+                className="h-full w-auto object-contain scale-[3] md:scale-[4.5] origin-left -ml-4 md:-ml-8 translate-y-[4px] md:translate-y-[8px]"
+              />
+            </div>
+            <p className="text-sm text-muted-text">Infrastructure for Scale.</p>
           </div>
           <div className="grid grid-cols-2 gap-8 md:col-span-8 md:grid-cols-4">
             <div>
