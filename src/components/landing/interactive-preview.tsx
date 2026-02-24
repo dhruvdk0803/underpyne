@@ -4,6 +4,8 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { ScrollAnimation } from "../scroll-animation";
+import { AnimatePresence, motion } from "framer-motion";
 
 export const InteractivePreview = () => {
   const [result, setResult] = useState<string | null>(null);
@@ -16,34 +18,46 @@ export const InteractivePreview = () => {
   return (
     <section className="py-14 md:py-20 lg:py-24 bg-infra-black">
       <div className="container px-4 mx-auto">
-        <div className="max-w-3xl p-8 mx-auto border rounded-lg bg-structured-slate border-border-divider">
-          <h2 className="mb-6 text-3xl font-bold text-center tracking-tighter md:text-4xl">
-            How Scalable Is Your Agency?
-          </h2>
-          <div className="grid gap-6 mb-6 md:grid-cols-3">
-            <Input type="number" placeholder="Team Size" className="bg-infra-black border-border-divider h-12" />
-            <Input type="number" placeholder="Active Clients" className="bg-infra-black border-border-divider h-12" />
-            <Select>
-              <SelectTrigger className="bg-infra-black border-border-divider h-12">
-                <SelectValue placeholder="Primary Bottleneck" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="coordination">Coordination</SelectItem>
-                <SelectItem value="onboarding">Client Onboarding</SelectItem>
-                <SelectItem value="reporting">Reporting</SelectItem>
-                <SelectItem value="hiring">Hiring</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-          <Button onClick={calculateCapacity} size="lg" className="w-full font-semibold text-white bg-cta-gradient h-12">
-            Calculate Capacity
-          </Button>
-          {result && (
-            <div className="p-4 mt-8 text-center border rounded-md bg-infra-black border-border-divider text-primary-text">
-              {result}
+        <ScrollAnimation>
+          <div className="max-w-3xl p-8 mx-auto border rounded-lg bg-structured-slate border-border-divider">
+            <h2 className="mb-6 text-3xl font-bold text-center tracking-tighter md:text-4xl">
+              How Scalable Is Your Agency?
+            </h2>
+            <div className="grid gap-6 mb-6 md:grid-cols-3">
+              <Input type="number" placeholder="Team Size" className="bg-infra-black border-border-divider h-12" />
+              <Input type="number" placeholder="Active Clients" className="bg-infra-black border-border-divider h-12" />
+              <Select>
+                <SelectTrigger className="bg-infra-black border-border-divider h-12">
+                  <SelectValue placeholder="Primary Bottleneck" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="coordination">Coordination</SelectItem>
+                  <SelectItem value="onboarding">Client Onboarding</SelectItem>
+                  <SelectItem value="reporting">Reporting</SelectItem>
+                  <SelectItem value="hiring">Hiring</SelectItem>
+                </SelectContent>
+              </Select>
             </div>
-          )}
-        </div>
+            <Button onClick={calculateCapacity} size="lg" className="w-full font-semibold text-white bg-cta-gradient h-12">
+              Calculate Capacity
+            </Button>
+            <AnimatePresence>
+              {result && (
+                <motion.div
+                  initial={{ opacity: 0, height: 0, marginTop: 0 }}
+                  animate={{ opacity: 1, height: "auto", marginTop: "2rem" }}
+                  exit={{ opacity: 0, height: 0, marginTop: 0 }}
+                  transition={{ duration: 0.4, ease: "easeOut" }}
+                  className="overflow-hidden"
+                >
+                  <div className="p-4 text-center border rounded-md bg-infra-black border-border-divider text-primary-text">
+                    {result}
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+        </ScrollAnimation>
       </div>
     </section>
   );
