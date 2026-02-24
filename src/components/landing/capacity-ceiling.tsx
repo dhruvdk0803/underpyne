@@ -7,6 +7,7 @@ import {
   XAxis,
   YAxis,
   Tooltip,
+  CartesianGrid,
 } from "recharts";
 import { ScrollAnimation } from "../scroll-animation";
 
@@ -21,66 +22,96 @@ const chartData = [
 
 export const CapacityCeiling = () => {
   return (
-    <section className="py-24 bg-infra-black border-t border-section-divider">
-      <div className="container px-4 mx-auto max-w-[1100px]">
-        <div className="grid items-center gap-12 md:grid-cols-2 lg:gap-24">
+    <section className="py-[140px] bg-infra-black border-t border-section-divider">
+      <div className="container px-4 mx-auto max-w-[1200px]">
+        <div className="grid items-center gap-[80px] lg:grid-cols-[1fr_1.2fr]">
           <ScrollAnimation>
-            <div className="space-y-6">
-              <h2 className="text-[32px] md:text-[40px] font-semibold tracking-tight text-primary-text">
+            <div className="max-w-[520px]">
+              <div className="text-[12px] tracking-[0.12em] uppercase text-[#6B7280] mb-[16px] font-medium">
+                SECTION 02 // Operational Constraint Analysis
+              </div>
+              <h2 className="text-[44px] md:text-[48px] font-semibold tracking-tight text-primary-text mb-8 leading-[1.1]">
                 The Capacity Ceiling
               </h2>
-              <div className="space-y-4 text-[16px] text-secondary-text leading-relaxed max-w-[480px]">
+              <div className="space-y-6 text-[16px] text-[#A3ACB9] leading-relaxed">
                 <p>Agencies grow operational load. Delivery becomes more complex.</p>
-                <p>More clients require more coordination. More coordination increases internal friction.</p>
-                <p>Hiring adds cost. Hiring adds risk.</p>
-                <p className="text-primary-text font-medium">Capacity becomes the constraint.</p>
+                <p>More clients require coordination. Coordination increases internal friction.</p>
+                <p>Hiring adds cost and risk.</p>
+                <p className="text-[#E6EAF0] font-medium">Capacity becomes the constraint.</p>
               </div>
             </div>
           </ScrollAnimation>
           
           <ScrollAnimation delay={0.2}>
-            {/* Clean Container */}
-            <div className="border rounded-[8px] bg-[#151A22] border-[#2A313C] shadow-none overflow-hidden flex flex-col h-[340px]">
-              {/* Chart Area */}
-              <div className="p-6 flex-1">
-                <ResponsiveContainer width="100%" height="100%">
-                  <LineChart data={chartData}>
-                    <XAxis dataKey="name" stroke="#7E8794" tickLine={false} axisLine={false} fontSize={12} fontFamily="monospace" />
-                    <YAxis stroke="#7E8794" tickLine={false} axisLine={false} hide />
-                    <Tooltip
-                      contentStyle={{
-                        backgroundColor: "#1C222C",
-                        borderColor: "#2A313C",
-                        borderRadius: "6px",
-                        fontSize: "12px",
-                        fontFamily: "monospace",
-                        boxShadow: "none",
-                      }}
-                      labelStyle={{ color: "#E6EAF0", marginBottom: "4px" }}
-                      itemStyle={{ color: "#A3ACB9" }}
-                    />
-                    <Line
-                      type="monotone"
-                      dataKey="load"
-                      stroke="#E6EAF0"
-                      strokeWidth={2}
-                      dot={false}
-                      name="Operational Load"
-                      animationDuration={1000}
-                    />
-                    <Line
-                      type="monotone"
-                      dataKey="capacity"
-                      stroke="#7E8794"
-                      strokeWidth={2}
-                      strokeDasharray="4 4"
-                      dot={false}
-                      name="Delivery Capacity"
-                      animationDuration={1000}
-                    />
-                  </LineChart>
-                </ResponsiveContainer>
+            {/* Clean Container - No borders, no backgrounds, no shadows */}
+            <div className="relative h-[400px] w-full pl-8">
+              
+              {/* Y-Axis Label */}
+              <div className="absolute left-[-30px] top-1/2 -translate-y-1/2 -rotate-90 text-[12px] text-[#6B7280] tracking-wide whitespace-nowrap font-mono">
+                Operational Load
               </div>
+              
+              {/* Capacity Limit Label */}
+              <div className="absolute right-0 top-[54%] -translate-y-1/2 text-[12px] text-[#6B7280] tracking-wide font-mono bg-infra-black pl-2 z-10">
+                Capacity Limit
+              </div>
+
+              <ResponsiveContainer width="100%" height="100%">
+                <LineChart data={chartData} margin={{ top: 20, right: 0, left: 0, bottom: 20 }}>
+                  <CartesianGrid stroke="rgba(255,255,255,0.05)" vertical={false} />
+                  <XAxis 
+                    dataKey="name" 
+                    stroke="#6B7280" 
+                    tickLine={false} 
+                    axisLine={false} 
+                    fontSize={12} 
+                    fontFamily="monospace" 
+                    dy={16}
+                  />
+                  <YAxis 
+                    domain={[0, 6]} 
+                    hide 
+                  />
+                  <Tooltip
+                    contentStyle={{
+                      backgroundColor: "#111827",
+                      borderColor: "#232A35",
+                      borderRadius: "4px",
+                      fontSize: "12px",
+                      fontFamily: "monospace",
+                      boxShadow: "none",
+                      padding: "8px 12px"
+                    }}
+                    labelStyle={{ color: "#6B7280", marginBottom: "4px" }}
+                    itemStyle={{ color: "#E6EAF0" }}
+                    cursor={{ stroke: 'rgba(255,255,255,0.1)', strokeWidth: 1, strokeDasharray: '4 4' }}
+                  />
+                  <Line
+                    type="monotone"
+                    dataKey="capacity"
+                    stroke="rgba(230,234,240,0.4)"
+                    strokeWidth={1}
+                    strokeDasharray="4 4"
+                    dot={false}
+                    activeDot={false}
+                    name="Delivery Capacity"
+                    animationDuration={1200}
+                    animationBegin={300}
+                    animationEasing="ease-out"
+                  />
+                  <Line
+                    type="monotone"
+                    dataKey="load"
+                    stroke="#E6EAF0"
+                    strokeWidth={2}
+                    dot={false}
+                    activeDot={{ r: 4, fill: "#E6EAF0", stroke: "#111827", strokeWidth: 2 }}
+                    name="Operational Load"
+                    animationDuration={1200}
+                    animationEasing="ease-out"
+                  />
+                </LineChart>
+              </ResponsiveContainer>
             </div>
           </ScrollAnimation>
         </div>
