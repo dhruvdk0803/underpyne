@@ -31,15 +31,19 @@ const cards = [
 
 export const TargetAudience = () => {
   return (
-    <section className="pt-[120px] pb-[140px] bg-[#111826] border-t border-white/5">
+    <section className="pt-[120px] pb-[140px] bg-[#0F1623] border-t border-white/5">
       <div className="container px-4 mx-auto max-w-[1200px]">
         <ScrollAnimation>
           <div className="flex flex-col items-center text-center">
-            <h2 className="text-[36px] md:text-[42px] font-semibold text-primary-text mb-[28px] tracking-tight">
+            <div className="text-[12px] tracking-[2px] text-[#6B7280] mb-[16px] uppercase font-medium">
+              Target Profile
+            </div>
+            
+            <h2 className="text-[36px] md:text-[42px] font-semibold text-primary-text mb-[24px] tracking-tight">
               Who Underpyne Is Built For
             </h2>
             
-            <div className="max-w-[720px] mx-auto text-[16px] text-[#9CA3AF] leading-relaxed mb-[72px] whitespace-pre-wrap">
+            <div className="max-w-[680px] mx-auto text-[16px] text-[#9CA3AF] leading-[1.65] mb-[56px] whitespace-pre-wrap">
               Underpyne is built for agencies operating at scale.{"\n\n"}
               Growth increases complexity.{"\n"}
               Delivery systems begin to strain.{"\n"}
@@ -52,11 +56,11 @@ export const TargetAudience = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[32px]">
           {cards.map((card, index) => (
             <ScrollAnimation key={index} delay={index * 0.1}>
-              <div className="bg-[#1B2433] border border-[#2C3647] rounded-[12px] p-[32px] h-full transition-all duration-200 ease-out lg:hover:-translate-y-1 lg:hover:border-[#4B5563]">
-                <h3 className="text-[18px] font-semibold text-[#E6EAF0] mb-4">
+              <div className="bg-[#1B2433] border border-[#2C3647] rounded-[10px] p-[36px] h-full transition-all duration-[180ms] ease-in-out lg:hover:-translate-y-[2px] lg:hover:border-[#4B5563]">
+                <h3 className="text-[18px] font-semibold text-[#E6EAF0] mb-[14px] tracking-[0.2px]">
                   {card.title}
                 </h3>
-                <p className="text-[15px] text-[#9CA3AF] leading-[1.6] whitespace-pre-wrap">
+                <p className="text-[15px] text-[#AAB2BF] leading-[1.6] whitespace-pre-wrap">
                   {card.description}
                 </p>
               </div>
