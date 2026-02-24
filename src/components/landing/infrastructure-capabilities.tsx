@@ -192,18 +192,18 @@ export const InfrastructureCapabilities = () => {
   };
 
   return (
-    <section id="capabilities" className="pt-[80px] pb-[100px] lg:py-24 bg-infra-black border-t border-section-divider">
+    <section id="capabilities" className="pt-[120px] pb-[140px] bg-infra-black border-t border-section-divider">
       <div className="container px-6 mx-auto max-w-[1200px]">
         <ScrollAnimation>
-          <div className="flex flex-col items-center text-center mb-[60px] lg:mb-[100px]">
-            <h2 className="text-[36px] lg:text-[48px] font-semibold text-primary-text mb-[40px] lg:mb-[80px] leading-[1.1]">
+          <div className="flex flex-col items-center text-center mb-[100px]">
+            <h2 className="text-[36px] lg:text-[48px] font-semibold text-primary-text mb-[32px] leading-[1.1]">
               Operational Systems Architecture
             </h2>
-            <div className="max-w-[680px] space-y-4 text-[16px] text-secondary-text leading-relaxed">
-              <p>
-                Underpyne designs and operates the automation, application, cloud, growth, and lifecycle systems that enable agencies to scale delivery without expanding internal teams.
+            <div className="max-w-[760px] flex flex-col items-center">
+              <p className="text-[16px] text-secondary-text leading-relaxed mb-[24px]">
+                Underpyne designs and operates the automation, application, cloud, growth, and lifecycle systems that allow agencies to scale delivery without expanding internal teams.
               </p>
-              <p className="font-medium text-primary-text">
+              <p className="text-[15px] font-medium text-[#A3ACB9] leading-relaxed">
                 This is not service support.<br />
                 It is embedded operational infrastructure.
               </p>
