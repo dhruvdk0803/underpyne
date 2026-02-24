@@ -11,61 +11,28 @@ export const Hero = () => {
   // Background moves at 0.95x speed (translates down by 0.05x as user scrolls down)
   const backgroundY = useTransform(scrollY, (val) => val * 0.05);
 
-  const gridRef = useRef<HTMLDivElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     // Disable effect on mobile devices
     if (window.innerWidth < 768) return;
 
-    let mouseX = 0;
-    let mouseY = 0;
-    let targetX = 0;
-    let targetY = 0;
-    let currentX = 0;
-    let currentY = 0;
-    let targetRotX = 0;
-    let targetRotY = 0;
-    let currentRotX = 0;
-    let currentRotY = 0;
-
-    const handleMouseMove = (e: MouseEvent) => {
-      const { innerWidth, innerHeight } = window;
-      // Normalize mouse position from -1 to 1
-      mouseX = (e.clientX / innerWidth) * 2 - 1;
-      mouseY = (e.clientY / innerHeight) * 2 - 1;
-
-      // Max movement: 8px horizontal, 6px vertical (opposite direction)
-      targetX = mouseX * -8;
-      targetY = mouseY * -6;
-
-      // Max rotation: 2deg X, 3deg Y
-      targetRotX = mouseY * -2; // Tilt up/down
-      targetRotY = mouseX * 3;  // Tilt left/right
+    const updateMousePosition = (e: MouseEvent) => {
+      if (!containerRef.current) return;
+      
+      // Calculate mouse position relative to the grid container
+      const rect = containerRef.current.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      
+      containerRef.current.style.setProperty("--mouse-x", `${x}px`);
+      containerRef.current.style.setProperty("--mouse-y", `${y}px`);
     };
 
-    window.addEventListener("mousemove", handleMouseMove);
-
-    let animationFrameId: number;
-
-    const render = () => {
-      // Smooth lerp (0.1)
-      currentX += (targetX - currentX) * 0.1;
-      currentY += (targetY - currentY) * 0.1;
-      currentRotX += (targetRotX - currentRotX) * 0.1;
-      currentRotY += (targetRotY - currentRotY) * 0.1;
-
-      if (gridRef.current) {
-        gridRef.current.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) rotateX(${currentRotX}deg) rotateY(${currentRotY}deg)`;
-      }
-
-      animationFrameId = requestAnimationFrame(render);
-    };
-
-    render();
+    window.addEventListener("mousemove", updateMousePosition);
 
     return () => {
-      window.removeEventListener("mousemove", handleMouseMove);
-      cancelAnimationFrame(animationFrameId);
+      window.removeEventListener("mousemove", updateMousePosition);
     };
   }, []);
 
@@ -79,33 +46,48 @@ export const Hero = () => {
   });
 
   return (
-    <section className="relative flex items-center justify-center min-h-screen overflow-hidden bg-infra-black text-primary-text [perspective:1000px]">
+    <section className="relative flex items-center justify-center min-h-screen overflow-hidden bg-infra-black text-primary-text">
       {/* Parallax Background Container */}
       <motion.div 
         className="absolute inset-0 z-0 pointer-events-none"
-        style={{ y: backgroundY, transformStyle: "preserve-3d" }}
+        style={{ y: backgroundY }}
       >
-        {/* Interactive Grid Layer */}
+        {/* Grid Container with Center Fade Mask */}
         <div
-          ref={gridRef}
-          className="absolute -inset-[10%] w-[120%] h-[120%] origin-center"
+          ref={containerRef}
+          className="absolute inset-0 w-full h-full"
           style={{
-            transformStyle: "preserve-3d",
-            backgroundImage: `
-              linear-gradient(to right, rgba(255,255,255,0.035) 1px, transparent 1px),
-              linear-gradient(to bottom, rgba(255,255,255,0.035) 1px, transparent 1px)
-            `,
-            backgroundSize: '60px 60px',
-            backgroundPosition: 'center center'
+            // Fades out the grid in the center where the text is
+            maskImage: 'radial-gradient(ellipse 800px 500px at 50% 50%, rgba(0,0,0,0.1) 0%, rgba(0,0,0,1) 100%)',
+            WebkitMaskImage: 'radial-gradient(ellipse 800px 500px at 50% 50%, rgba(0,0,0,0.1) 0%, rgba(0,0,0,1) 100%)',
           }}
         >
-          {/* Dots Layer */}
-          <div 
+          {/* Base Faint Grid */}
+          <div
             className="absolute inset-0 w-full h-full"
             style={{
-              backgroundImage: `radial-gradient(circle at center, rgba(255,255,255,0.025) 1.5px, transparent 1.5px)`,
+              backgroundImage: `
+                linear-gradient(to right, rgba(255,255,255,0.02) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255,255,255,0.02) 1px, transparent 1px)
+              `,
               backgroundSize: '60px 60px',
               backgroundPosition: 'center center'
+            }}
+          />
+
+          {/* Cursor Highlight Grid */}
+          <div
+            className="absolute inset-0 w-full h-full hidden md:block"
+            style={{
+              backgroundImage: `
+                linear-gradient(to right, rgba(255,255,255,0.08) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255,255,255,0.08) 1px, transparent 1px)
+              `,
+              backgroundSize: '60px 60px',
+              backgroundPosition: 'center center',
+              // Masks this brighter grid to only show in a circle around the cursor
+              maskImage: `radial-gradient(300px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), black, transparent)`,
+              WebkitMaskImage: `radial-gradient(300px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), black, transparent)`,
             }}
           />
         </div>
