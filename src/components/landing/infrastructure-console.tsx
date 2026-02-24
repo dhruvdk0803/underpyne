@@ -60,9 +60,9 @@ export const InfrastructureConsole = () => {
   return (
     <div className="w-full max-w-[720px] mx-auto">
       <motion.div
-        initial={{ opacity: 0, y: 6 }}
+        initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4, delay: 0.4 }}
+        transition={{ duration: 0.6, delay: 0.3, ease: "easeOut" }}
         className="relative"
       >
         <div className="relative flex items-center w-full p-1.5 bg-console-bg border border-border-divider rounded-md shadow-none">
