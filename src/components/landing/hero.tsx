@@ -3,12 +3,71 @@
 import { Button } from "@/components/ui/button";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { InfrastructureConsole } from "./infrastructure-console";
+import { useEffect, useRef } from "react";
 
 export const Hero = () => {
   const { scrollY } = useScroll();
   
   // Background moves at 0.95x speed (translates down by 0.05x as user scrolls down)
   const backgroundY = useTransform(scrollY, (val) => val * 0.05);
+
+  const gridRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    // Disable effect on mobile devices
+    if (window.innerWidth < 768) return;
+
+    let mouseX = 0;
+    let mouseY = 0;
+    let targetX = 0;
+    let targetY = 0;
+    let currentX = 0;
+    let currentY = 0;
+    let targetRotX = 0;
+    let targetRotY = 0;
+    let currentRotX = 0;
+    let currentRotY = 0;
+
+    const handleMouseMove = (e: MouseEvent) => {
+      const { innerWidth, innerHeight } = window;
+      // Normalize mouse position from -1 to 1
+      mouseX = (e.clientX / innerWidth) * 2 - 1;
+      mouseY = (e.clientY / innerHeight) * 2 - 1;
+
+      // Max movement: 8px horizontal, 6px vertical (opposite direction)
+      targetX = mouseX * -8;
+      targetY = mouseY * -6;
+
+      // Max rotation: 2deg X, 3deg Y
+      targetRotX = mouseY * -2; // Tilt up/down
+      targetRotY = mouseX * 3;  // Tilt left/right
+    };
+
+    window.addEventListener("mousemove", handleMouseMove);
+
+    let animationFrameId: number;
+
+    const render = () => {
+      // Smooth lerp (0.1)
+      currentX += (targetX - currentX) * 0.1;
+      currentY += (targetY - currentY) * 0.1;
+      currentRotX += (targetRotX - currentRotX) * 0.1;
+      currentRotY += (targetRotY - currentRotY) * 0.1;
+
+      if (gridRef.current) {
+        gridRef.current.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) rotateX(${currentRotX}deg) rotateY(${currentRotY}deg)`;
+      }
+
+      animationFrameId = requestAnimationFrame(render);
+    };
+
+    render();
+
+    return () => {
+      window.removeEventListener("mousemove", handleMouseMove);
+      cancelAnimationFrame(animationFrameId);
+    };
+  }, []);
 
   const fadeUp = (delay: number) => ({
     hidden: { opacity: 0, y: 12 },
@@ -20,31 +79,36 @@ export const Hero = () => {
   });
 
   return (
-    <section className="relative flex items-center justify-center min-h-screen overflow-hidden bg-infra-black text-primary-text">
+    <section className="relative flex items-center justify-center min-h-screen overflow-hidden bg-infra-black text-primary-text [perspective:1000px]">
       {/* Parallax Background Container */}
       <motion.div 
         className="absolute inset-0 z-0 pointer-events-none"
-        style={{ y: backgroundY }}
+        style={{ y: backgroundY, transformStyle: "preserve-3d" }}
       >
-        {/* Architectural Grid - Slightly sharper than dots */}
-        <div 
-          className="absolute inset-0 w-full h-full"
+        {/* Interactive Grid Layer */}
+        <div
+          ref={gridRef}
+          className="absolute -inset-[10%] w-[120%] h-[120%] origin-center"
           style={{
-            backgroundImage: `linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px)`,
-            backgroundSize: '120px 80px'
+            transformStyle: "preserve-3d",
+            backgroundImage: `
+              linear-gradient(to right, rgba(255,255,255,0.035) 1px, transparent 1px),
+              linear-gradient(to bottom, rgba(255,255,255,0.035) 1px, transparent 1px)
+            `,
+            backgroundSize: '60px 60px',
+            backgroundPosition: 'center center'
           }}
-        />
-        
-        {/* Slow Moving Dot Matrix - Barely noticeable */}
-        <motion.div 
-          className="absolute inset-0 w-full h-full"
-          style={{
-            backgroundImage: `url("data:image/svg+xml,%3Csvg width='40' height='40' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='8' cy='8' r='1' fill='rgba(255,255,255,0.02)'/%3E%3Ccircle cx='28' cy='22' r='1' fill='rgba(255,255,255,0.02)'/%3E%3Ccircle cx='15' cy='35' r='1' fill='rgba(255,255,255,0.02)'/%3E%3C/svg%3E")`,
-            backgroundSize: '40px 40px'
-          }}
-          animate={{ backgroundPositionY: ["0px", "40px"] }}
-          transition={{ repeat: Infinity, duration: 40, ease: "linear" }}
-        />
+        >
+          {/* Dots Layer */}
+          <div 
+            className="absolute inset-0 w-full h-full"
+            style={{
+              backgroundImage: `radial-gradient(circle at center, rgba(255,255,255,0.025) 1.5px, transparent 1.5px)`,
+              backgroundSize: '60px 60px',
+              backgroundPosition: 'center center'
+            }}
+          />
+        </div>
       </motion.div>
 
       {/* Subtle Radial Depth (No visible circle, just atmospheric depth) */}
