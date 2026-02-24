@@ -18,6 +18,7 @@ export default {
         'primary-text': '#E2E8F0',
         'muted-text': '#94A3B8',
         'border-divider': '#2C3647',
+        'layer-bg': '#141C2A',
   			border: 'hsl(var(--border))',
   			input: 'hsl(var(--input))',
   			ring: 'hsl(var(--ring))',
@@ -60,6 +61,9 @@ export default {
       backgroundImage: {
         'cta-gradient': 'linear-gradient(135deg, #2E2A8C, #5B5FF6)',
         'headline-gradient': 'linear-gradient(180deg, #E2E8F0 0%, #AEB7C6 100%)',
+      },
+      boxShadow: {
+        'vertical': '0 20px 40px rgba(0,0,0,0.35)',
       },
   		keyframes: {
   			'accordion-down': {
