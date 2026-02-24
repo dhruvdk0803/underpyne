@@ -60,7 +60,7 @@ export const Footer = () => {
           transition={{ duration: 1.2, ease: "easeOut" }}
           className="w-full text-center"
         >
-          <h1 className="text-[16vw] font-black leading-[0.8] tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-white/[0.07] to-transparent">
+          <h1 className="text-[16vw] font-black leading-[0.8] tracking-tighter text-transparent bg-clip-text bg-gradient-to-t from-white/[0.1] to-white/[0.02]">
             UNDERPYNE
           </h1>
         </motion.div>
