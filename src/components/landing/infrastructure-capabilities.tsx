@@ -2,6 +2,8 @@
 
 import { useState, useEffect, useRef } from "react";
 import { ScrollAnimation } from "../scroll-animation";
+import { AnimatePresence, motion } from "framer-motion";
+import { ChevronDown, ChevronUp } from "lucide-react";
 
 const layers = [
   {
@@ -120,9 +122,13 @@ const layers = [
 
 export const InfrastructureCapabilities = () => {
   const [activeLayerId, setActiveLayerId] = useState(layers[0].id);
+  const [mobileActiveLayer, setMobileActiveLayer] = useState<string | null>(layers[0].id);
   const sectionRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   useEffect(() => {
+    // Only run intersection observer on desktop
+    if (window.innerWidth < 1024) return;
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -132,7 +138,6 @@ export const InfrastructureCapabilities = () => {
         });
       },
       {
-        // Triggers when the section crosses the 40% mark of the viewport height
         rootMargin: "-40% 0px -50% 0px",
       }
     );
@@ -154,7 +159,6 @@ export const InfrastructureCapabilities = () => {
     const duration = 400;
     let start: number | null = null;
 
-    // easeOut cubic
     const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
 
     const animation = (currentTime: number) => {
@@ -172,12 +176,27 @@ export const InfrastructureCapabilities = () => {
     requestAnimationFrame(animation);
   };
 
+  const handleMobileToggle = (id: string) => {
+    const isOpening = mobileActiveLayer !== id;
+    setMobileActiveLayer(isOpening ? id : null);
+
+    if (isOpening) {
+      setTimeout(() => {
+        const element = document.getElementById(`mobile-${id}`);
+        if (element) {
+          const y = element.getBoundingClientRect().top + window.scrollY - 80;
+          window.scrollTo({ top: y, behavior: "smooth" });
+        }
+      }, 260); // Wait for expand animation to finish
+    }
+  };
+
   return (
-    <section id="capabilities" className="py-24 bg-infra-black border-t border-section-divider">
+    <section id="capabilities" className="pt-[80px] pb-[100px] lg:py-24 bg-infra-black border-t border-section-divider">
       <div className="container px-6 mx-auto max-w-[1200px]">
         <ScrollAnimation>
-          <div className="flex flex-col items-center text-center mb-[100px]">
-            <h2 className="text-[48px] font-semibold text-primary-text mb-[80px]">
+          <div className="flex flex-col items-center text-center mb-[60px] lg:mb-[100px]">
+            <h2 className="text-[36px] lg:text-[48px] font-semibold text-primary-text mb-[40px] lg:mb-[80px] leading-[1.1]">
               Operational Systems Architecture
             </h2>
             <div className="max-w-[680px] space-y-4 text-[16px] text-secondary-text leading-relaxed">
@@ -192,12 +211,11 @@ export const InfrastructureCapabilities = () => {
           </div>
         </ScrollAnimation>
 
-        <div className="grid grid-cols-1 lg:grid-cols-[28%_1fr] gap-[80px]">
-          
-          {/* Left Column — Sticky Layer Index Navigation (Desktop Only) */}
-          <div className="hidden lg:block relative">
+        {/* DESKTOP LAYOUT (Scroll-Spy) */}
+        <div className="hidden lg:grid grid-cols-[28%_1fr] gap-[80px]">
+          {/* Left Column — Sticky Layer Index Navigation */}
+          <div className="relative">
             <div className="sticky top-[120px] pl-6">
-              {/* Vertical Progress Line */}
               <div className="absolute left-0 top-2 bottom-12 w-[2px] bg-[#232A35]">
                 <div
                   className="absolute left-0 w-full bg-[#3A4252] transition-all duration-300 ease-out"
@@ -208,7 +226,6 @@ export const InfrastructureCapabilities = () => {
                 />
               </div>
 
-              {/* Index Items */}
               <div className="flex flex-col">
                 {layers.map((layer, index) => (
                   <div
@@ -245,15 +262,10 @@ export const InfrastructureCapabilities = () => {
                 }}
                 className={`flex flex-col ${
                   index !== 0
-                    ? "mt-[80px] lg:mt-[120px] pt-[80px] lg:pt-[120px] border-t border-[#232A35]"
+                    ? "mt-[120px] pt-[120px] border-t border-[#232A35]"
                     : ""
                 }`}
               >
-                {/* Mobile Section Indicator */}
-                <div className="lg:hidden text-[12px] text-[#6B7280] tracking-[0.1em] mb-4 font-mono">
-                  {String(index + 1).padStart(2, "0")} / {String(layers.length).padStart(2, "0")}
-                </div>
-
                 <h3 className="text-[22px] font-semibold mb-[16px] text-primary-text">
                   {layer.title}
                 </h3>
@@ -261,7 +273,7 @@ export const InfrastructureCapabilities = () => {
                   {layer.purpose}
                 </p>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-[20px]">
+                <div className="grid grid-cols-2 gap-[20px]">
                   {layer.capabilities.map((cap, i) => (
                     <div key={i} className="flex items-start text-[14px] text-[#9AA3AF]">
                       <div className="w-1.5 h-1.5 bg-[#9AA3AF] mt-1.5 mr-3 shrink-0" />
@@ -283,8 +295,79 @@ export const InfrastructureCapabilities = () => {
               </div>
             ))}
           </div>
-          
         </div>
+
+        {/* MOBILE LAYOUT (Collapsible Index) */}
+        <div className="block lg:hidden w-full border-t border-[#232A35]">
+          {layers.map((layer, index) => {
+            const isOpen = mobileActiveLayer === layer.id;
+            return (
+              <div key={layer.id} id={`mobile-${layer.id}`} className="border-b border-[#232A35]">
+                <button
+                  onClick={() => handleMobileToggle(layer.id)}
+                  className="w-full flex items-center justify-between min-h-[72px] py-4 text-left focus:outline-none"
+                >
+                  <div className="flex items-center gap-4">
+                    <span className="text-[28px] font-semibold text-[rgba(255,255,255,0.08)] leading-none">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span className="text-[16px] font-medium text-[#E6EAF0]">
+                      {layer.title}
+                    </span>
+                  </div>
+                  {/* Static icons to avoid spin animation, just swap them */}
+                  {isOpen ? (
+                    <ChevronUp className="w-5 h-5 text-[#6B7280] shrink-0 ml-4" />
+                  ) : (
+                    <ChevronDown className="w-5 h-5 text-[#6B7280] shrink-0 ml-4" />
+                  )}
+                </button>
+
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.25, ease: "easeOut" }}
+                      className="overflow-hidden"
+                    >
+                      <div className="pt-[24px] pb-[16px]">
+                        <h3 className="text-[18px] font-semibold mb-[12px] text-primary-text">
+                          {layer.title}
+                        </h3>
+                        <p className="text-[14px] text-[#9AA3AF] mb-[24px] leading-relaxed">
+                          {layer.purpose}
+                        </p>
+
+                        <div className="flex flex-col gap-[14px]">
+                          {layer.capabilities.map((cap, i) => (
+                            <div key={i} className="flex items-start text-[14px] text-[#9AA3AF]">
+                              <div className="w-1.5 h-1.5 bg-[#9AA3AF] mt-1.5 mr-3 shrink-0" />
+                              <span className="leading-snug">{cap}</span>
+                            </div>
+                          ))}
+                        </div>
+
+                        {layer.tech && (
+                          <div className="mt-[32px] pt-[24px] border-t border-[#232A35]">
+                            <div className="text-[12px] uppercase tracking-[0.12em] text-[#6B7280] mb-3 font-medium">
+                              Technology Stack
+                            </div>
+                            <div className="text-[14px] text-[#9AA3AF] leading-relaxed">
+                              {layer.tech.join(" • ")}
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            );
+          })}
+        </div>
+
       </div>
     </section>
   );
