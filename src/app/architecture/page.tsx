@@ -1,7 +1,10 @@
+"use client";
+
 import { Header } from "@/components/landing/header";
 import { Footer } from "@/components/landing/footer";
 import { Button } from "@/components/ui/button";
 import { ScrollAnimation } from "@/components/scroll-animation";
+import { motion } from "framer-motion";
 
 const layers = [
   {
@@ -70,8 +73,29 @@ const layers = [
   },
 ];
 
+const AnimatedArrow = ({ label }: { label: string }) => (
+  <div className="flex flex-col items-center my-3">
+    <span className="text-[11px] text-[#7E8794] font-mono mb-2 tracking-wide">{label}</span>
+    <motion.div 
+      initial={{ height: 0, opacity: 0 }}
+      whileInView={{ height: 32, opacity: 1 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
+      className="relative flex flex-col items-center"
+    >
+      <div className="w-px h-8 bg-[#4B5563]" />
+      <div className="w-1.5 h-1.5 border-b border-r border-[#4B5563] transform rotate-45 -mt-1" />
+    </motion.div>
+  </div>
+);
+
 const ArchitectureDiagram = () => (
-  <div className="relative w-full aspect-[4/3] md:aspect-square lg:aspect-[4/3] bg-[#0E1116] border border-[#2C3647] rounded-[8px] p-8 flex flex-col items-center justify-center overflow-hidden">
+  <div className="relative w-full bg-[#0E1116] border border-[#2C3647] rounded-[8px] p-8 flex flex-col items-center justify-center overflow-hidden min-h-[480px]">
+    {/* Micro-label */}
+    <div className="absolute top-4 left-5 text-[11px] text-[#7E8794] font-mono uppercase tracking-wider">
+      Deployment Architecture
+    </div>
+
     {/* Minimalist Grid Background */}
     <div 
       className="absolute inset-0 opacity-[0.15]" 
@@ -82,28 +106,22 @@ const ArchitectureDiagram = () => (
       }} 
     />
     
-    <div className="relative z-10 w-full max-w-[320px] flex flex-col items-center">
+    <div className="relative z-10 w-full max-w-[360px] flex flex-col items-center mt-6">
       {/* Top Node */}
       <div className="w-full border border-[#2C3647] bg-[#151A22] p-4 text-center rounded-[4px]">
         <span className="text-[13px] text-[#AAB2BF] font-mono tracking-wide uppercase">Internal Agency Team</span>
       </div>
       
-      {/* Connection */}
-      <div className="w-px h-10 bg-[#2C3647]" />
+      <AnimatedArrow label="integrates with" />
       
       {/* Core Infrastructure Node */}
-      <div className="w-full border border-[#4B5563] bg-[#1B2433] p-6 text-center rounded-[4px] shadow-[0_8px_30px_rgba(0,0,0,0.4)] relative">
+      <div className="w-full border border-[#4B5563] bg-[#1C222C] p-8 text-center rounded-[6px] shadow-[inset_0_1px_0_rgba(255,255,255,0.05),0_8px_30px_rgba(0,0,0,0.4)] relative">
         <div className="absolute top-0 left-0 w-full h-[2px] bg-[#4B5563]" />
-        <span className="text-[15px] text-[#E6EAF0] font-medium block mb-4">Underpyne Infrastructure Layer</span>
-        <div className="grid grid-cols-3 gap-2">
-          <div className="h-2 bg-[#2C3647] rounded-[2px]" />
-          <div className="h-2 bg-[#2C3647] rounded-[2px]" />
-          <div className="h-2 bg-[#2C3647] rounded-[2px]" />
-        </div>
+        <span className="text-[16px] text-[#E6EAF0] font-medium block mb-2">Underpyne Infrastructure Layer</span>
+        <span className="text-[10px] text-[#7E8794] font-mono tracking-wide uppercase">Automation • Systems • Cloud • Growth • Lifecycle</span>
       </div>
       
-      {/* Connection */}
-      <div className="w-px h-10 bg-[#2C3647]" />
+      <AnimatedArrow label="amplifies" />
       
       {/* Bottom Node */}
       <div className="w-full border border-[#2C3647] bg-[#151A22] p-4 text-center rounded-[4px]">
@@ -168,7 +186,7 @@ export default function ArchitecturePage() {
               {layers.map((layer, index) => (
                 <ScrollAnimation key={layer.num} delay={index * 0.1}>
                   <div className="relative py-[60px] border-t border-[#2C3647] group">
-                    {/* Large Background Number - Changed from -z-10 to z-0 to fix animation glitch */}
+                    {/* Large Background Number */}
                     <div className="absolute top-[40px] left-0 text-[120px] font-bold text-[#151A22] leading-none select-none z-0 tracking-tighter">
                       {layer.num}
                     </div>
@@ -215,23 +233,42 @@ export default function ArchitecturePage() {
               </h2>
             </ScrollAnimation>
             
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-[80px] items-center">
-              <ScrollAnimation>
-                <div className="space-y-6 text-[16px] text-[#AAB2BF] leading-relaxed">
-                  <p>Underpyne operates as a backend layer behind your agency.</p>
-                  <ul className="space-y-3 py-4">
-                    <li className="flex items-start"><span className="mr-3 text-[#4B5563]">—</span> Dedicated backend pods</li>
-                    <li className="flex items-start"><span className="mr-3 text-[#4B5563]">—</span> Embedded systems integration</li>
-                    <li className="flex items-start"><span className="mr-3 text-[#4B5563]">—</span> White-label execution capability</li>
-                    <li className="flex items-start"><span className="mr-3 text-[#4B5563]">—</span> SLA-based operational standards</li>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-[60px] lg:gap-0 items-center relative">
+              {/* Subtle Vertical Divider */}
+              <div className="hidden lg:block absolute left-1/2 top-0 bottom-0 w-px bg-[#2C3647] -translate-x-1/2" />
+
+              <ScrollAnimation className="lg:pr-[60px]">
+                <div className="space-y-4 text-[16px] text-[#AAB2BF] leading-relaxed">
+                  <p className="text-[#E6EAF0] font-medium">Underpyne operates as a backend layer behind your agency.</p>
+                  
+                  <ul className="space-y-2.5 py-2">
+                    <li className="flex items-start">
+                      <div className="w-1.5 h-1.5 bg-[#4B5563] mt-2 mr-3 shrink-0 rounded-[1px]" />
+                      Dedicated backend pods
+                    </li>
+                    <li className="flex items-start">
+                      <div className="w-1.5 h-1.5 bg-[#4B5563] mt-2 mr-3 shrink-0 rounded-[1px]" />
+                      Embedded systems integration
+                    </li>
+                    <li className="flex items-start">
+                      <div className="w-1.5 h-1.5 bg-[#4B5563] mt-2 mr-3 shrink-0 rounded-[1px]" />
+                      White-label execution capability
+                    </li>
+                    <li className="flex items-start">
+                      <div className="w-1.5 h-1.5 bg-[#4B5563] mt-2 mr-3 shrink-0 rounded-[1px]" />
+                      SLA-based operational standards
+                    </li>
                   </ul>
-                  <p>Infrastructure integrates with your internal team.</p>
-                  <p>It does not replace leadership.</p>
-                  <p className="text-[#E6EAF0] font-medium">It extends delivery capacity without increasing headcount.</p>
+                  
+                  <div className="pt-2 space-y-4">
+                    <p>Infrastructure integrates with your internal team.</p>
+                    <p>It does not replace leadership.</p>
+                    <p className="text-[#E6EAF0] font-medium">It extends delivery capacity without increasing headcount.</p>
+                  </div>
                 </div>
               </ScrollAnimation>
               
-              <ScrollAnimation delay={0.2}>
+              <ScrollAnimation delay={0.2} className="lg:pl-[60px]">
                 <ArchitectureDiagram />
               </ScrollAnimation>
             </div>
