@@ -26,20 +26,20 @@ export const Hero = () => {
         className="absolute inset-0 z-0 pointer-events-none"
         style={{ y: backgroundY }}
       >
-        {/* Architectural Grid */}
+        {/* Architectural Grid - Slightly sharper than dots */}
         <div 
           className="absolute inset-0 w-full h-full"
           style={{
-            backgroundImage: `linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px)`,
+            backgroundImage: `linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px)`,
             backgroundSize: '120px 80px'
           }}
         />
         
-        {/* Slow Moving Dot Matrix */}
+        {/* Slow Moving Dot Matrix - Barely noticeable */}
         <motion.div 
           className="absolute inset-0 w-full h-full"
           style={{
-            backgroundImage: `url("data:image/svg+xml,%3Csvg width='40' height='40' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='8' cy='8' r='1' fill='rgba(255,255,255,0.05)'/%3E%3Ccircle cx='28' cy='22' r='1' fill='rgba(255,255,255,0.05)'/%3E%3Ccircle cx='15' cy='35' r='1' fill='rgba(255,255,255,0.05)'/%3E%3C/svg%3E")`,
+            backgroundImage: `url("data:image/svg+xml,%3Csvg width='40' height='40' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='8' cy='8' r='1' fill='rgba(255,255,255,0.02)'/%3E%3Ccircle cx='28' cy='22' r='1' fill='rgba(255,255,255,0.02)'/%3E%3Ccircle cx='15' cy='35' r='1' fill='rgba(255,255,255,0.02)'/%3E%3C/svg%3E")`,
             backgroundSize: '40px 40px'
           }}
           animate={{ backgroundPositionY: ["0px", "40px"] }}
@@ -50,7 +50,7 @@ export const Hero = () => {
       {/* Subtle Radial Depth (No visible circle, just atmospheric depth) */}
       <div className="absolute top-[35%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-[rgba(58,92,204,0.08)] blur-[200px] rounded-full pointer-events-none z-0" />
       
-      <div className="relative z-10 flex flex-col items-center max-w-4xl px-4 mx-auto text-center pt-24">
+      <div className="relative z-10 flex flex-col items-center w-full max-w-[1100px] px-4 mx-auto text-center pt-[140px]">
         <motion.div
           variants={fadeUp(0)}
           initial="hidden"
@@ -64,7 +64,7 @@ export const Hero = () => {
           variants={fadeUp(0)}
           initial="hidden"
           animate="visible"
-          className="text-[48px] md:text-[64px] font-semibold leading-[1.1] tracking-tight text-primary-text"
+          className="text-[42px] sm:text-[48px] md:text-[60px] lg:text-[72px] font-semibold leading-[1.05] tracking-[-0.025em] text-primary-text w-full"
         >
           Infrastructure for Scale.
         </motion.h1>
@@ -73,7 +73,7 @@ export const Hero = () => {
           variants={fadeUp(0.1)}
           initial="hidden"
           animate="visible"
-          className="max-w-2xl mt-6 text-[18px] text-secondary-text"
+          className="max-w-[700px] mt-7 text-[18px] text-secondary-text"
         >
           AI-powered backend systems that increase delivery capacity without increasing headcount.
         </motion.p>
@@ -82,7 +82,7 @@ export const Hero = () => {
           variants={fadeUp(0.2)}
           initial="hidden"
           animate="visible"
-          className="flex flex-col items-center gap-6 mt-8 sm:flex-row"
+          className="flex flex-col items-center gap-6 mt-10 sm:flex-row"
         >
           <Button className="h-[44px] px-5 font-medium text-white transition-colors duration-150 bg-accent-highlight hover:bg-accent-core rounded-md shadow-none border-none">
             Request Infrastructure Assessment
