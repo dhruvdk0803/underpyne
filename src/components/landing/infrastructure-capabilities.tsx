@@ -1,12 +1,8 @@
 "use client";
 
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { ScrollAnimation } from "../scroll-animation";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
 
 const layers = [
   {
@@ -115,7 +111,7 @@ const layers = [
     capabilities: [
       "Email automation architecture",
       "CRM lifecycle systems",
-      "Repputation monitoring systems",
+      "Reputation monitoring systems",
       "Retention automation workflows",
       "Client engagement pipelines",
       "Review and reputation automation systems",
@@ -124,12 +120,15 @@ const layers = [
 ];
 
 export const InfrastructureCapabilities = () => {
+  const [activeLayerId, setActiveLayerId] = useState(layers[0].id);
+  const activeLayer = layers.find((l) => l.id === activeLayerId) || layers[0];
+
   return (
     <section id="capabilities" className="py-24 bg-infra-black border-t border-section-divider">
-      <div className="container px-4 mx-auto max-w-[900px]">
+      <div className="container px-4 mx-auto max-w-[1200px]">
         <ScrollAnimation>
-          <div className="mb-16">
-            <h2 className="mb-6 text-[32px] md:text-[40px] font-semibold tracking-tight text-primary-text">
+          <div className="flex flex-col items-center text-center mb-[100px]">
+            <h2 className="text-[48px] font-semibold text-primary-text mb-[80px]">
               Operational Systems Architecture
             </h2>
             <div className="max-w-[680px] space-y-4 text-[16px] text-secondary-text leading-relaxed">
@@ -145,46 +144,73 @@ export const InfrastructureCapabilities = () => {
         </ScrollAnimation>
 
         <ScrollAnimation delay={0.1}>
-          <Accordion type="single" collapsible className="w-full space-y-4">
-            {layers.map((layer) => (
-              <AccordionItem
-                key={layer.id}
-                value={layer.id}
-                className="bg-[#151A22] border border-[#2A313C] rounded-[8px] overflow-hidden transition-colors duration-300 hover:border-[#3A5CCC]/40 data-[state=open]:border-[#3A5CCC]/60 shadow-none"
-              >
-                <AccordionTrigger className="px-7 py-7 hover:no-underline text-[18px] font-semibold text-primary-text data-[state=open]:pb-4 transition-all">
-                  {layer.title}
-                </AccordionTrigger>
-                <AccordionContent className="px-7 pb-7 pt-0">
-                  <div className="flex flex-col">
-                    <p className="text-[14px] text-[#A3ACB9] max-w-[680px] mb-8 leading-relaxed">
-                      {layer.purpose}
-                    </p>
-                    
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-y-4 gap-x-8 mb-8">
-                      {layer.capabilities.map((cap, i) => (
-                        <div key={i} className="flex items-start text-[14px] text-primary-text">
-                          <span className="mr-3 text-[#2A313C] font-mono mt-[2px]">›</span>
-                          <span className="leading-snug">{cap}</span>
-                        </div>
-                      ))}
-                    </div>
-
-                    {layer.tech && (
-                      <div className="pt-6 border-t border-[#2A313C]">
-                        <div className="text-[12px] uppercase tracking-[0.12em] text-[#7E8794] mb-3 font-medium">
-                          Technology Stack
-                        </div>
-                        <div className="text-[13px] text-[#A3ACB9] leading-relaxed">
-                          {layer.tech.join(" • ")}
-                        </div>
-                      </div>
-                    )}
+          <div className="grid grid-cols-1 md:grid-cols-[28%_1fr] gap-[60px]">
+            
+            {/* Left Column — Layer Index Navigation */}
+            <div className="flex flex-col">
+              {layers.map((layer, index) => (
+                <div
+                  key={layer.id}
+                  onClick={() => setActiveLayerId(layer.id)}
+                  className="group cursor-pointer"
+                >
+                  <div className="text-[42px] font-semibold text-white/5 leading-none mb-2">
+                    {String(index + 1).padStart(2, "0")}
                   </div>
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
+                  <div
+                    className={`text-[16px] font-semibold mb-[40px] transition-colors duration-200 ${
+                      activeLayerId === layer.id
+                        ? "text-[#E6EAF0]"
+                        : "text-[#A3ACB9] group-hover:text-[#C0C8D4]"
+                    }`}
+                  >
+                    {layer.title}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Right Column — Active Layer Content */}
+            <div className="md:border-l md:border-[#232A35] md:pl-[48px]">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeLayer.id}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0, transition: { duration: 0.2 } }}
+                  transition={{ duration: 0.25 }}
+                >
+                  <h3 className="text-[22px] font-semibold mb-[16px] text-primary-text">
+                    {activeLayer.title}
+                  </h3>
+                  <p className="text-[14px] text-[#A3ACB9] max-w-[680px] mb-[32px]">
+                    {activeLayer.purpose}
+                  </p>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-[18px] gap-x-8">
+                    {activeLayer.capabilities.map((cap, i) => (
+                      <div key={i} className="flex items-start text-[14px] text-primary-text">
+                        <div className="w-1 h-1 bg-[#A3ACB9] mt-2 mr-3 shrink-0" />
+                        <span className="leading-snug">{cap}</span>
+                      </div>
+                    ))}
+                  </div>
+
+                  {activeLayer.tech && (
+                    <div className="mt-[40px] pt-[20px] border-t border-[#232A35]">
+                      <div className="text-[12px] uppercase tracking-[0.12em] text-[#7E8794] mb-3 font-medium">
+                        Technology Stack
+                      </div>
+                      <div className="text-[14px] text-[#A3ACB9] leading-relaxed">
+                        {activeLayer.tech.join(" • ")}
+                      </div>
+                    </div>
+                  )}
+                </motion.div>
+              </AnimatePresence>
+            </div>
+            
+          </div>
         </ScrollAnimation>
 
         <ScrollAnimation delay={0.2}>
