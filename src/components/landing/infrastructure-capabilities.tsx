@@ -1,3 +1,5 @@
+"use client";
+
 import { Cpu, Code, Server } from "lucide-react";
 import { ScrollAnimation } from "../scroll-animation";
 import { motion } from "framer-motion";
