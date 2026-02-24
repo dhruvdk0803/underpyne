@@ -13,9 +13,9 @@ export const Footer = () => {
             <Image 
               src="/logo.png" 
               alt="Underpyne" 
-              width={160} 
-              height={40} 
-              className="h-7 w-auto object-contain mb-4"
+              width={300} 
+              height={80} 
+              className="h-16 md:h-20 w-auto object-contain mb-6"
             />
             <p className="mt-2 text-sm text-muted-text">Infrastructure for Scale.</p>
           </div>

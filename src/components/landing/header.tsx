@@ -6,14 +6,14 @@ import Image from "next/image";
 export const Header = () => {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-infra-black border-b border-section-divider">
-      <div className="container mx-auto flex items-center justify-between h-16 px-4 max-w-[1200px]">
+      <div className="container mx-auto flex items-center justify-between h-20 px-4 max-w-[1200px]">
         <a href="#" className="flex items-center">
           <Image 
             src="/logo.png" 
             alt="Underpyne" 
-            width={160} 
-            height={40} 
-            className="h-7 w-auto object-contain"
+            width={300} 
+            height={80} 
+            className="h-12 md:h-14 w-auto object-contain"
             priority
           />
         </a>
@@ -25,7 +25,7 @@ export const Header = () => {
         </nav>
         <Button 
           variant="outline"
-          className="h-8 px-3 text-xs font-medium text-primary-text bg-transparent border-border-divider hover:bg-structured-slate transition-colors rounded-md shadow-none"
+          className="h-9 px-4 text-xs font-medium text-primary-text bg-transparent border-border-divider hover:bg-structured-slate transition-colors rounded-md shadow-none"
         >
           Request Assessment
         </Button>
