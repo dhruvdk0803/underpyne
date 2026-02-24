@@ -7,6 +7,7 @@ import { HowItWorks } from "@/components/landing/how-it-works";
 import { InteractivePreview } from "@/components/landing/interactive-preview";
 import { CaseSnapshot } from "@/components/landing/case-snapshot";
 import { FinalCta } from "@/components/landing/final-cta";
+import { Footer } from "@/components/landing/footer";
 
 export default function Home() {
   return (
@@ -22,6 +23,7 @@ export default function Home() {
         <CaseSnapshot />
         <FinalCta />
       </main>
+      <Footer />
     </div>
   );
 }

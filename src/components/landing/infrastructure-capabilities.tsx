@@ -57,7 +57,11 @@ export const InfrastructureCapabilities = () => {
           {capabilities.map((cap, index) => (
             <ScrollAnimation key={index} delay={index * 0.1}>
               <motion.div 
+                variants={{
+                  hover: { y: -6 }
+                }}
                 whileHover="hover"
+                transition={{ duration: 0.3, ease: "easeOut" }}
                 className="relative p-8 transition-shadow duration-300 border rounded-lg bg-infra-black border-border-divider h-full group"
                 style={{
                   borderImage: 'linear-gradient(135deg, rgba(91,95,246,0.3), transparent) 1',
@@ -66,7 +70,7 @@ export const InfrastructureCapabilities = () => {
                 <div className="absolute inset-0 transition-opacity duration-300 opacity-0 bg-gradient-to-b from-white/5 to-transparent group-hover:opacity-100"></div>
                 <div className="relative z-10">
                   <div className="flex items-center gap-4 mb-6">
-                    <motion.div variants={{ hover: { x: 4 } }}>
+                    <motion.div variants={{ hover: { x: 4 } }} transition={{ duration: 0.3, ease: "easeOut" }}>
                       <cap.icon className="w-8 h-8 text-accent-highlight" />
                     </motion.div>
                     <h3 className="text-xl font-bold">{cap.title}</h3>
