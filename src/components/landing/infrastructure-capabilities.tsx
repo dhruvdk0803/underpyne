@@ -40,7 +40,7 @@ const capabilities = [
 ];
 
 const TechChip = ({ label }: { label: string }) => (
-  <div className="px-2 py-1 text-xs rounded-md bg-infra-black border border-border-divider text-muted-text">
+  <div className="px-2 py-1 text-xs rounded-[4px] bg-[#0F172A] border border-border-divider text-muted-text">
     {label}
   </div>
 );
@@ -57,16 +57,16 @@ export const InfrastructureCapabilities = () => {
         <div className="grid gap-6 md:grid-cols-3">
           {capabilities.map((cap, index) => (
             <ScrollAnimation key={index} delay={index * 0.1}>
-              <div className="relative p-8 border rounded-[10px] bg-infra-black border-border-divider h-full shadow-none">
+              <div className="relative p-8 border rounded-[8px] bg-infra-black border-border-divider h-full shadow-none transition-colors hover:border-muted-text/50">
                 <div className="relative z-10">
                   <div className="flex items-center gap-4 mb-6">
-                    <cap.icon className="w-6 h-6 text-secondary-text" />
+                    <cap.icon className="w-5 h-5 text-muted-text" strokeWidth={1.5} />
                     <h3 className="text-[16px] font-semibold text-primary-text">{cap.title}</h3>
                   </div>
                   <ul className="space-y-3 text-sm text-muted-text">
                     {cap.points.map((point, i) => (
                       <li key={i} className="flex items-start">
-                        <span className="mr-2 text-border-divider">—</span>
+                        <span className="mr-3 text-border-divider font-mono">›</span>
                         {point}
                       </li>
                     ))}
