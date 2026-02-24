@@ -84,12 +84,8 @@ export const InfrastructureModel = () => {
               <div className="p-8 border rounded-[6px] border-[#2A313C] bg-[#1C222C] text-left shadow-none relative overflow-hidden">
                 <div className="absolute top-0 left-0 w-full h-1 bg-[#2F4AA8]" />
                 
-                <div className="flex justify-between items-center mb-6">
+                <div className="mb-6">
                   <div className="text-[11px] font-mono text-[#7E8794]">NODE_02 // CORE_INFRASTRUCTURE</div>
-                  <div className="flex items-center gap-2">
-                    <div className="w-2 h-2 rounded-full bg-[#3A5CCC] animate-pulse" />
-                    <div className="text-[10px] font-mono text-[#3A5CCC] tracking-wider">ACTIVE</div>
-                  </div>
                 </div>
 
                 <span className="text-[20px] font-semibold text-primary-text block mb-6">Underpyne Infrastructure Layer</span>
