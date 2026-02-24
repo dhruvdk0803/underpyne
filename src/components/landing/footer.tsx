@@ -15,9 +15,9 @@ export const Footer = () => {
               alt="Underpyne" 
               width={300} 
               height={80} 
-              className="h-16 md:h-20 w-auto object-contain mb-6"
+              className="h-16 md:h-20 w-auto object-contain mb-6 scale-[1.5] md:scale-[2.2] origin-left"
             />
-            <p className="mt-2 text-sm text-muted-text">Infrastructure for Scale.</p>
+            <p className="mt-8 md:mt-12 text-sm text-muted-text">Infrastructure for Scale.</p>
           </div>
           <div className="grid grid-cols-2 gap-8 md:col-span-8 md:grid-cols-4">
             <div>
