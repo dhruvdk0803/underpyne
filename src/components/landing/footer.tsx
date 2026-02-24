@@ -2,6 +2,7 @@
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import Image from "next/image";
 
 export const Footer = () => {
   return (
@@ -9,7 +10,13 @@ export const Footer = () => {
       <div className="container px-4 mx-auto max-w-[1100px] relative z-10">
         <div className="grid gap-12 py-16 md:grid-cols-12">
           <div className="md:col-span-4">
-            <h3 className="text-lg font-bold tracking-tight text-primary-text">UNDERPYNE</h3>
+            <Image 
+              src="/logo.png" 
+              alt="Underpyne" 
+              width={160} 
+              height={40} 
+              className="h-7 w-auto object-contain mb-4"
+            />
             <p className="mt-2 text-sm text-muted-text">Infrastructure for Scale.</p>
           </div>
           <div className="grid grid-cols-2 gap-8 md:col-span-8 md:grid-cols-4">

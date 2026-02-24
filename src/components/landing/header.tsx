@@ -1,13 +1,21 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
+import Image from "next/image";
 
 export const Header = () => {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-infra-black border-b border-section-divider">
       <div className="container mx-auto flex items-center justify-between h-16 px-4 max-w-[1200px]">
-        <a href="#" className="text-lg font-bold tracking-tight text-primary-text">
-          UNDERPYNE
+        <a href="#" className="flex items-center">
+          <Image 
+            src="/logo.png" 
+            alt="Underpyne" 
+            width={160} 
+            height={40} 
+            className="h-7 w-auto object-contain"
+            priority
+          />
         </a>
         <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-muted-text">
           <a href="#capabilities" className="transition-colors hover:text-primary-text">Capabilities</a>
