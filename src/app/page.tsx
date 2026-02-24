@@ -1,12 +1,27 @@
-import { MadeWithDyad } from "@/components/made-with-dyad";
+import { Header } from "@/components/landing/header";
+import { Hero } from "@/components/landing/hero";
+import { CapacityCeiling } from "@/components/landing/capacity-ceiling";
+import { InfrastructureCapabilities } from "@/components/landing/infrastructure-capabilities";
+import { InfrastructureModel } from "@/components/landing/infrastructure-model";
+import { HowItWorks } from "@/components/landing/how-it-works";
+import { InteractivePreview } from "@/components/landing/interactive-preview";
+import { CaseSnapshot } from "@/components/landing/case-snapshot";
+import { FinalCta } from "@/components/landing/final-cta";
 
 export default function Home() {
   return (
-    <div className="grid grid-rows-[1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-1 items-center sm:items-start">
-        <h1>Blank page</h1>
+    <div className="bg-infra-black">
+      <Header />
+      <main>
+        <Hero />
+        <CapacityCeiling />
+        <InfrastructureCapabilities />
+        <InfrastructureModel />
+        <HowItWorks />
+        <InteractivePreview />
+        <CaseSnapshot />
+        <FinalCta />
       </main>
-      <MadeWithDyad />
     </div>
   );
 }
