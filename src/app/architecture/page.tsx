@@ -1,0 +1,348 @@
+import { Header } from "@/components/landing/header";
+import { Footer } from "@/components/landing/footer";
+import { Button } from "@/components/ui/button";
+import { ScrollAnimation } from "@/components/scroll-animation";
+
+const layers = [
+  {
+    num: "01",
+    title: "Automation & Intelligence Layer",
+    desc: "Structured automation across delivery operations.",
+    bullets: [
+      "AI-driven workflow automation",
+      "Task orchestration engines",
+      "Delivery forecasting systems",
+      "Resource allocation optimization",
+      "Internal AI assistants",
+    ],
+    closing: "This layer reduces manual coordination and increases output per team member.",
+  },
+  {
+    num: "02",
+    title: "Application & Systems Layer",
+    desc: "Backend architecture that supports execution.",
+    bullets: [
+      "Client portal systems",
+      "Multi-tenant environments",
+      "API integrations",
+      "Secure authentication systems",
+      "Modular backend services",
+    ],
+    closing: "Built to extend delivery without expanding internal teams.",
+  },
+  {
+    num: "03",
+    title: "Performance & Growth Layer",
+    desc: "Measurement and operational visibility.",
+    bullets: [
+      "SEO infrastructure foundations",
+      "Funnel tracking architecture",
+      "Attribution frameworks",
+      "Data pipelines",
+      "Structured reporting systems",
+    ],
+    closing: "Enables predictable growth supported by stable backend systems.",
+  },
+  {
+    num: "04",
+    title: "Creative & Production Layer",
+    desc: "Structured production environments.",
+    bullets: [
+      "Design workflow systems",
+      "Motion production frameworks",
+      "Centralized asset libraries",
+      "Template-based content systems",
+    ],
+    closing: "Reduces production friction and turnaround time.",
+  },
+  {
+    num: "05",
+    title: "Lifecycle & Retention Layer",
+    desc: "Client retention and operational continuity.",
+    bullets: [
+      "Email automation systems",
+      "CRM architecture",
+      "Review and feedback workflows",
+      "Retention sequencing",
+      "Engagement analytics",
+    ],
+    closing: "Maintains delivery quality at scale.",
+  },
+];
+
+const ArchitectureDiagram = () => (
+  <div className="relative w-full aspect-[4/3] md:aspect-square lg:aspect-[4/3] bg-[#0E1116] border border-[#2C3647] rounded-[8px] p-8 flex flex-col items-center justify-center overflow-hidden">
+    {/* Minimalist Grid Background */}
+    <div 
+      className="absolute inset-0 opacity-[0.15]" 
+      style={{ 
+        backgroundImage: 'linear-gradient(#2C3647 1px, transparent 1px), linear-gradient(90deg, #2C3647 1px, transparent 1px)', 
+        backgroundSize: '24px 24px',
+        backgroundPosition: 'center center'
+      }} 
+    />
+    
+    <div className="relative z-10 w-full max-w-[320px] flex flex-col items-center">
+      {/* Top Node */}
+      <div className="w-full border border-[#2C3647] bg-[#151A22] p-4 text-center rounded-[4px]">
+        <span className="text-[13px] text-[#AAB2BF] font-mono tracking-wide uppercase">Internal Agency Team</span>
+      </div>
+      
+      {/* Connection */}
+      <div className="w-px h-10 bg-[#2C3647]" />
+      
+      {/* Core Infrastructure Node */}
+      <div className="w-full border border-[#4B5563] bg-[#1B2433] p-6 text-center rounded-[4px] shadow-[0_8px_30px_rgba(0,0,0,0.4)] relative">
+        <div className="absolute top-0 left-0 w-full h-[2px] bg-[#4B5563]" />
+        <span className="text-[15px] text-[#E6EAF0] font-medium block mb-4">Underpyne Infrastructure Layer</span>
+        <div className="grid grid-cols-3 gap-2">
+          <div className="h-2 bg-[#2C3647] rounded-[2px]" />
+          <div className="h-2 bg-[#2C3647] rounded-[2px]" />
+          <div className="h-2 bg-[#2C3647] rounded-[2px]" />
+        </div>
+      </div>
+      
+      {/* Connection */}
+      <div className="w-px h-10 bg-[#2C3647]" />
+      
+      {/* Bottom Node */}
+      <div className="w-full border border-[#2C3647] bg-[#151A22] p-4 text-center rounded-[4px]">
+        <span className="text-[13px] text-[#AAB2BF] font-mono tracking-wide uppercase">Client Delivery Output</span>
+      </div>
+    </div>
+  </div>
+);
+
+export default function ArchitecturePage() {
+  return (
+    <div className="bg-infra-black min-h-screen selection:bg-[#2C3647] selection:text-white">
+      <Header />
+      
+      <main className="pt-[120px]">
+        {/* SECTION 1 — HERO */}
+        <section className="pt-[80px] pb-[100px] border-b border-[#2C3647]">
+          <div className="container px-6 mx-auto max-w-[1100px]">
+            <ScrollAnimation>
+              <h1 className="text-[42px] md:text-[56px] font-semibold text-primary-text tracking-tight mb-6 leading-[1.1]">
+                Infrastructure Architecture
+              </h1>
+              <p className="text-[18px] md:text-[20px] text-[#AAB2BF] max-w-[720px] leading-relaxed mb-10">
+                A deployable backend layer designed to increase delivery capacity without increasing headcount.
+              </p>
+              <Button className="bg-[#2E2A8C] hover:bg-[#3A36A5] text-white px-[28px] py-[16px] h-auto rounded-[8px] font-medium transition-colors duration-180 shadow-none border-none">
+                Request Infrastructure Assessment
+              </Button>
+            </ScrollAnimation>
+          </div>
+        </section>
+
+        {/* SECTION 2 — The Infrastructure Philosophy */}
+        <section className="py-[120px] border-b border-[#2C3647]">
+          <div className="container px-6 mx-auto max-w-[680px] text-center">
+            <ScrollAnimation>
+              <div className="space-y-8 text-[18px] text-[#AAB2BF] leading-[1.7]">
+                <p>Agencies scale revenue faster than operations scale delivery.</p>
+                <p>Without structured backend systems, growth introduces strain.</p>
+                <p className="text-[#E6EAF0] font-medium text-[20px]">
+                  Complexity increases.<br/>
+                  Visibility decreases.<br/>
+                  Execution slows.
+                </p>
+                <p>Underpyne deploys operational infrastructure that sustains scale.</p>
+                <p>Delivery capacity increases without increasing headcount.</p>
+              </div>
+            </ScrollAnimation>
+          </div>
+        </section>
+
+        {/* SECTION 3 — Infrastructure Layers */}
+        <section className="py-[120px] border-b border-[#2C3647]">
+          <div className="container px-6 mx-auto max-w-[1100px]">
+            <ScrollAnimation>
+              <h2 className="text-[28px] font-semibold text-primary-text mb-[80px]">
+                Infrastructure Layers
+              </h2>
+            </ScrollAnimation>
+
+            <div className="flex flex-col">
+              {layers.map((layer, index) => (
+                <ScrollAnimation key={layer.num} delay={index * 0.1}>
+                  <div className="relative py-[60px] border-t border-[#2C3647] group">
+                    {/* Large Background Number */}
+                    <div className="absolute top-[40px] left-0 text-[120px] font-bold text-[#151A22] leading-none select-none -z-10 tracking-tighter">
+                      {layer.num}
+                    </div>
+                    
+                    <div className="relative z-10 grid grid-cols-1 md:grid-cols-[1fr_1.5fr] gap-[40px] md:gap-[80px]">
+                      <div>
+                        <h3 className="text-[22px] font-semibold text-[#E6EAF0] mb-3">
+                          {layer.title}
+                        </h3>
+                        <p className="text-[16px] text-[#AAB2BF] leading-relaxed">
+                          {layer.desc}
+                        </p>
+                      </div>
+                      
+                      <div className="flex flex-col justify-between">
+                        <ul className="space-y-3 mb-8">
+                          {layer.bullets.map((bullet, i) => (
+                            <li key={i} className="flex items-start text-[15px] text-[#AAB2BF]">
+                              <span className="mr-3 text-[#4B5563] mt-[2px]">—</span>
+                              {bullet}
+                            </li>
+                          ))}
+                        </ul>
+                        <div className="pt-6 border-t border-[#2C3647]">
+                          <p className="text-[15px] font-medium text-[#E6EAF0]">
+                            {layer.closing}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </ScrollAnimation>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* SECTION 4 — Deployment Model */}
+        <section className="py-[120px] border-b border-[#2C3647]">
+          <div className="container px-6 mx-auto max-w-[1100px]">
+            <ScrollAnimation>
+              <h2 className="text-[28px] font-semibold text-primary-text mb-[60px]">
+                How Infrastructure Is Deployed
+              </h2>
+            </ScrollAnimation>
+            
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-[80px] items-center">
+              <ScrollAnimation>
+                <div className="space-y-6 text-[16px] text-[#AAB2BF] leading-relaxed">
+                  <p>Underpyne operates as a backend layer behind your agency.</p>
+                  <ul className="space-y-3 py-4">
+                    <li className="flex items-start"><span className="mr-3 text-[#4B5563]">—</span> Dedicated backend pods</li>
+                    <li className="flex items-start"><span className="mr-3 text-[#4B5563]">—</span> Embedded systems integration</li>
+                    <li className="flex items-start"><span className="mr-3 text-[#4B5563]">—</span> White-label execution capability</li>
+                    <li className="flex items-start"><span className="mr-3 text-[#4B5563]">—</span> SLA-based operational standards</li>
+                  </ul>
+                  <p>Infrastructure integrates with your internal team.</p>
+                  <p>It does not replace leadership.</p>
+                  <p className="text-[#E6EAF0] font-medium">It extends delivery capacity without increasing headcount.</p>
+                </div>
+              </ScrollAnimation>
+              
+              <ScrollAnimation delay={0.2}>
+                <ArchitectureDiagram />
+              </ScrollAnimation>
+            </div>
+          </div>
+        </section>
+
+        {/* SECTION 5 — Security & Reliability */}
+        <section className="py-[120px] border-b border-[#2C3647]">
+          <div className="container px-6 mx-auto max-w-[1100px]">
+            <ScrollAnimation>
+              <div className="max-w-[680px]">
+                <h2 className="text-[28px] font-semibold text-primary-text mb-6">
+                  Security & Operational Stability
+                </h2>
+                <p className="text-[16px] text-[#AAB2BF] mb-8">
+                  Operational stability is foundational.
+                </p>
+                
+                <ul className="space-y-4 mb-10">
+                  <li className="flex items-start text-[16px] text-[#AAB2BF]">
+                    <span className="mr-3 text-[#4B5563]">—</span> Secure system architecture
+                  </li>
+                  <li className="flex items-start text-[16px] text-[#AAB2BF]">
+                    <span className="mr-3 text-[#4B5563]">—</span> Role-based access controls
+                  </li>
+                  <li className="flex items-start text-[16px] text-[#AAB2BF]">
+                    <span className="mr-3 text-[#4B5563]">—</span> Redundant infrastructure layers
+                  </li>
+                  <li className="flex items-start text-[16px] text-[#AAB2BF]">
+                    <span className="mr-3 text-[#4B5563]">—</span> Continuous monitoring
+                  </li>
+                  <li className="flex items-start text-[16px] text-[#AAB2BF]">
+                    <span className="mr-3 text-[#4B5563]">—</span> Ongoing optimization
+                  </li>
+                </ul>
+                
+                <p className="text-[16px] font-medium text-[#E6EAF0]">
+                  Infrastructure must support scale without introducing risk.
+                </p>
+              </div>
+            </ScrollAnimation>
+          </div>
+        </section>
+
+        {/* SECTION 6 — Why Infrastructure Replaces Hiring */}
+        <section className="py-[120px] border-b border-[#2C3647]">
+          <div className="container px-6 mx-auto max-w-[1100px]">
+            <ScrollAnimation>
+              <h2 className="text-[28px] font-semibold text-primary-text mb-[60px]">
+                Infrastructure vs Hiring
+              </h2>
+              
+              <div className="grid grid-cols-1 md:grid-cols-2 border border-[#2C3647] rounded-[8px] overflow-hidden">
+                {/* Hiring Column */}
+                <div className="p-8 md:p-12 bg-[#151A22] border-b md:border-b-0 md:border-r border-[#2C3647]">
+                  <h3 className="text-[20px] font-medium text-[#E6EAF0] mb-8">Hiring</h3>
+                  <ul className="space-y-5">
+                    <li className="flex items-start text-[15px] text-[#AAB2BF]">
+                      <span className="mr-3 text-[#4B5563] mt-[2px]">—</span> Linear cost growth
+                    </li>
+                    <li className="flex items-start text-[15px] text-[#AAB2BF]">
+                      <span className="mr-3 text-[#4B5563] mt-[2px]">—</span> Longer onboarding cycles
+                    </li>
+                    <li className="flex items-start text-[15px] text-[#AAB2BF]">
+                      <span className="mr-3 text-[#4B5563] mt-[2px]">—</span> Increased coordination overhead
+                    </li>
+                  </ul>
+                </div>
+                
+                {/* Infrastructure Column */}
+                <div className="p-8 md:p-12 bg-[#1B2433]">
+                  <h3 className="text-[20px] font-medium text-[#E6EAF0] mb-8">Infrastructure</h3>
+                  <ul className="space-y-5">
+                    <li className="flex items-start text-[15px] text-[#AAB2BF]">
+                      <span className="mr-3 text-[#4B5563] mt-[2px]">—</span> Scalable systems
+                    </li>
+                    <li className="flex items-start text-[15px] text-[#AAB2BF]">
+                      <span className="mr-3 text-[#4B5563] mt-[2px]">—</span> Immediate operational lift
+                    </li>
+                    <li className="flex items-start text-[15px] text-[#AAB2BF]">
+                      <span className="mr-3 text-[#4B5563] mt-[2px]">—</span> Controlled margin expansion
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </ScrollAnimation>
+          </div>
+        </section>
+
+        {/* SECTION 7 — Final CTA */}
+        <section className="pt-[100px] pb-[120px]">
+          <div className="container px-6 mx-auto max-w-[1100px] text-center">
+            <ScrollAnimation>
+              <h2 className="text-[36px] md:text-[42px] font-semibold text-primary-text mb-[40px] tracking-tight">
+                Build Infrastructure That Sustains Growth.
+              </h2>
+              
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-[18px]">
+                <Button className="w-full sm:w-auto bg-[#2E2A8C] hover:bg-[#3A36A5] text-white px-[28px] py-[16px] h-auto rounded-[8px] font-medium transition-colors duration-180 shadow-none border-none">
+                  Request Infrastructure Assessment
+                </Button>
+                <Button variant="outline" className="w-full sm:w-auto bg-transparent border border-[#2C3647] hover:border-[#3A4659] hover:bg-[#141C2B] text-[#E2E8F0] px-[28px] py-[16px] h-auto rounded-[8px] font-medium transition-colors duration-180 shadow-none">
+                  Expand Delivery Capacity
+                </Button>
+              </div>
+            </ScrollAnimation>
+          </div>
+        </section>
+      </main>
+
+      <Footer />
+    </div>
+  );
+}
