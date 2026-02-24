@@ -200,12 +200,8 @@ export const InfrastructureCapabilities = () => {
               Operational Systems Architecture
             </h2>
             <div className="max-w-[760px] flex flex-col items-center">
-              <p className="text-[16px] text-secondary-text leading-relaxed mb-[24px]">
+              <p className="text-[16px] text-secondary-text leading-relaxed">
                 Underpyne designs and operates the automation, application, cloud, growth, and lifecycle systems that allow agencies to scale delivery without expanding internal teams.
-              </p>
-              <p className="text-[15px] font-medium text-[#A3ACB9] leading-relaxed">
-                This is not service support.<br />
-                It is embedded operational infrastructure.
               </p>
             </div>
           </div>
