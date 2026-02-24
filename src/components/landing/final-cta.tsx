@@ -3,20 +3,20 @@ import { ScrollAnimation } from "../scroll-animation";
 
 export const FinalCta = () => {
   return (
-    <section className="py-[72px] md:py-[90px] lg:py-[120px] bg-infra-black border-t border-white/5">
-      <div className="container px-4 mx-auto text-center max-w-[1200px]">
+    <section className="py-24 bg-infra-black border-t border-section-divider">
+      <div className="container px-4 mx-auto text-left max-w-[1100px]">
         <ScrollAnimation>
-          <div className="relative">
-            <h2 className="max-w-[820px] mx-auto mb-12 text-4xl font-semibold tracking-tight text-primary-text md:text-5xl">
+          <div className="max-w-2xl">
+            <h2 className="mb-8 text-[32px] font-semibold tracking-tight text-primary-text">
               Build Infrastructure That Scales With You.
             </h2>
-            <div className="relative inline-flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <Button size="lg" className="font-semibold text-white bg-accent-highlight hover:bg-accent-core transition-colors px-8 py-6">
+            <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center">
+              <Button className="h-[44px] px-6 font-medium text-white bg-accent-highlight hover:bg-accent-core transition-colors rounded-md shadow-none">
                 Request Infrastructure Assessment
               </Button>
-              <Button size="lg" variant="link" className="text-muted-text hover:text-primary-text">
+              <a href="#" className="text-sm font-medium text-primary-text hover:underline underline-offset-4 transition-all">
                 Speak With an Advisor
-              </Button>
+              </a>
             </div>
           </div>
         </ScrollAnimation>

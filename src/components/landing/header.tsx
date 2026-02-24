@@ -19,20 +19,22 @@ export const Header = () => {
     <header
       className={cn(
         "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-        scrolled ? "bg-infra-black/50 backdrop-blur-sm border-b border-border-divider" : "bg-transparent border-b border-transparent"
+        scrolled ? "bg-infra-black/90 backdrop-blur-md border-b border-section-divider" : "bg-transparent border-b border-transparent"
       )}
     >
-      <div className="container mx-auto flex items-center justify-between h-20 px-4 max-w-[1200px]">
-        <a href="#" className="text-xl font-bold tracking-tighter text-primary-text">
+      <div className="container mx-auto flex items-center justify-between h-16 px-4 max-w-[1200px]">
+        <a href="#" className="text-lg font-bold tracking-tight text-primary-text">
           UNDERPYNE
         </a>
-        <nav className="hidden md:flex items-center gap-8 text-sm text-muted-text/80">
-          <a href="#capabilities" className="relative transition-colors hover:text-primary-text hover:opacity-100 after:absolute after:bottom-[-4px] after:left-0 after:h-[2px] after:w-full after:bg-accent-highlight after:origin-left after:scale-x-0 after:transition-transform after:duration-300 hover:after:scale-x-100">Capabilities</a>
-          <a href="#model" className="relative transition-colors hover:text-primary-text hover:opacity-100 after:absolute after:bottom-[-4px] after:left-0 after:h-[2px] after:w-full after:bg-accent-highlight after:origin-left after:scale-x-0 after:transition-transform after:duration-300 hover:after:scale-x-100">Model</a>
-          <a href="#process" className="relative transition-colors hover:text-primary-text hover:opacity-100 after:absolute after:bottom-[-4px] after:left-0 after:h-[2px] after:w-full after:bg-accent-highlight after:origin-left after:scale-x-0 after:transition-transform after:duration-300 hover:after:scale-x-100">Process</a>
-          <a href="#snapshot" className="relative transition-colors hover:text-primary-text hover:opacity-100 after:absolute after:bottom-[-4px] after:left-0 after:h-[2px] after:w-full after:bg-accent-highlight after:origin-left after:scale-x-0 after:transition-transform after:duration-300 hover:after:scale-x-100">Snapshot</a>
+        <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-muted-text">
+          <a href="#capabilities" className="transition-colors hover:text-primary-text">Capabilities</a>
+          <a href="#model" className="transition-colors hover:text-primary-text">Model</a>
+          <a href="#process" className="transition-colors hover:text-primary-text">Process</a>
+          <a href="#snapshot" className="transition-colors hover:text-primary-text">Snapshot</a>
         </nav>
-        <Button size="sm" className="font-semibold text-white bg-accent-highlight hover:bg-accent-core transition-colors">
+        <Button 
+          className="h-9 px-4 text-sm font-medium text-primary-text bg-structured-slate border border-border-divider hover:bg-layer-bg transition-colors rounded-md shadow-none"
+        >
           Request Assessment
         </Button>
       </div>

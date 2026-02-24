@@ -21,54 +21,56 @@ const chartData = [
 
 export const CapacityCeiling = () => {
   return (
-    <section className="py-[72px] md:py-[90px] lg:py-[120px] bg-infra-black border-t border-white/5">
-      <div className="container px-4 mx-auto max-w-[1200px]">
+    <section className="py-24 bg-infra-black border-t border-section-divider">
+      <div className="container px-4 mx-auto max-w-[1100px]">
         <div className="grid items-center gap-12 md:grid-cols-2 lg:gap-24">
           <ScrollAnimation>
             <div className="space-y-6">
-              <h2 className="text-4xl font-semibold tracking-tight text-primary-text md:text-5xl">
+              <h2 className="text-[32px] font-semibold tracking-tight text-primary-text">
                 The Capacity Ceiling
               </h2>
-              <div className="space-y-4 text-lg text-muted-text">
+              <div className="space-y-4 text-[16px] text-secondary-text leading-relaxed">
                 <p>Agencies grow revenue. Delivery becomes more complex.</p>
                 <p>More clients require more coordination. More coordination increases internal load.</p>
                 <p>Hiring adds cost. Hiring adds risk.</p>
-                <p className="text-primary-text font-semibold">Capacity becomes the constraint.</p>
+                <p className="text-primary-text font-medium">Capacity becomes the constraint.</p>
               </div>
             </div>
           </ScrollAnimation>
           <ScrollAnimation delay={0.2}>
-            <div className="h-80">
+            <div className="h-80 p-6 border rounded-[10px] bg-structured-slate border-border-divider">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={chartData}>
-                  <XAxis dataKey="name" stroke="#94A3B8" tickLine={false} axisLine={false} />
-                  <YAxis stroke="#94A3B8" tickLine={false} axisLine={false} hide />
+                  <XAxis dataKey="name" stroke="#7E8794" tickLine={false} axisLine={false} fontSize={12} />
+                  <YAxis stroke="#7E8794" tickLine={false} axisLine={false} hide />
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: "#1B2433",
-                      borderColor: "#2C3647",
-                      borderRadius: "8px",
+                      backgroundColor: "#1C222C",
+                      borderColor: "#2A313C",
+                      borderRadius: "6px",
+                      fontSize: "12px",
                     }}
-                    labelStyle={{ color: "#E2E8F0" }}
+                    labelStyle={{ color: "#E6EAF0", marginBottom: "4px" }}
+                    itemStyle={{ color: "#A3ACB9" }}
                   />
                   <Line
                     type="monotone"
                     dataKey="revenue"
-                    stroke="#2C4BFF"
+                    stroke="#E6EAF0"
                     strokeWidth={2}
                     dot={false}
                     name="Revenue"
-                    animationDuration={1500}
+                    animationDuration={1000}
                   />
                   <Line
                     type="monotone"
                     dataKey="capacity"
-                    stroke="#94A3B8"
+                    stroke="#7E8794"
                     strokeWidth={2}
-                    strokeDasharray="5 5"
+                    strokeDasharray="4 4"
                     dot={false}
                     name="Delivery Capacity"
-                    animationDuration={1500}
+                    animationDuration={1000}
                   />
                 </LineChart>
               </ResponsiveContainer>

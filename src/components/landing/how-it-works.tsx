@@ -27,33 +27,29 @@ const steps = [
 
 export const HowItWorks = () => {
   return (
-    <section id="process" className="py-[72px] md:py-[90px] lg:py-[120px] bg-structured-slate border-t border-white/5">
-      <div className="container px-4 mx-auto max-w-[1200px]">
+    <section id="process" className="py-24 bg-infra-black border-t border-section-divider">
+      <div className="container px-4 mx-auto max-w-[1100px]">
         <ScrollAnimation>
-          <h2 className="mb-24 text-4xl font-semibold tracking-tight text-center text-primary-text md:text-5xl max-w-[820px] mx-auto">
-            How It Works
+          <h2 className="mb-16 text-[32px] font-semibold tracking-tight text-left text-primary-text">
+            Process & Methodology
           </h2>
         </ScrollAnimation>
         
-        <div className="relative">
-          <div className="absolute top-4 left-0 w-full h-px bg-border-divider hidden lg:block"></div>
-          <div className="grid grid-cols-1 gap-16 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-            {steps.map((step, index) => (
-              <ScrollAnimation key={index} delay={index * 0.1}>
-                <div className="relative text-center lg:text-left">
-                  <div className="absolute -top-10 left-1/2 -translate-x-1/2 lg:left-0 lg:translate-x-0 w-full flex justify-center lg:justify-start items-center">
-                    <div className="w-8 h-8 rounded-full bg-structured-slate border border-border-divider flex items-center justify-center z-10">
-                      <span className="text-xs font-mono text-muted-text">{step.step}</span>
-                    </div>
-                  </div>
-                  <div className="p-8 border rounded-2xl bg-infra-black border-border-divider h-full">
-                    <h3 className="mb-2 text-xl font-semibold text-primary-text">{step.title}</h3>
-                    <p className="text-muted-text">{step.description}</p>
-                  </div>
+        <div className="flex flex-col w-full max-w-3xl">
+          {steps.map((step, index) => (
+            <ScrollAnimation key={index} delay={index * 0.1}>
+              <div className="flex flex-col py-8 border-t border-section-divider sm:flex-row sm:items-start gap-6">
+                <div className="flex-shrink-0 w-12 text-sm font-mono text-muted-text pt-1">
+                  {step.step}
                 </div>
-              </ScrollAnimation>
-            ))}
-          </div>
+                <div>
+                  <h3 className="text-[16px] font-semibold text-primary-text mb-2">{step.title}</h3>
+                  <p className="text-[14px] text-muted-text leading-relaxed max-w-xl">{step.description}</p>
+                </div>
+              </div>
+            </ScrollAnimation>
+          ))}
+          <div className="w-full h-px bg-section-divider"></div>
         </div>
       </div>
     </section>

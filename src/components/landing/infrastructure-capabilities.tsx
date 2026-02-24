@@ -2,7 +2,6 @@
 
 import { Cpu, Code, Server } from "lucide-react";
 import { ScrollAnimation } from "../scroll-animation";
-import { motion } from "framer-motion";
 
 const capabilities = [
   {
@@ -14,7 +13,7 @@ const capabilities = [
       "Predictive analytics for delivery",
       "Client communication bots",
     ],
-    tech: ["Python", "LangChain", "Llama 3 Fine-Tuned", "OpenAI API", "Custom LLM Orchestration"],
+    tech: ["Python", "LangChain", "Llama 3", "OpenAI API"],
   },
   {
     icon: Code,
@@ -25,7 +24,7 @@ const capabilities = [
       "Scalable web application architecture",
       "Performance optimization",
     ],
-    tech: ["Next.js", "Node.js", "Postgres", "Supabase", "REST / GraphQL APIs"],
+    tech: ["Next.js", "Node.js", "Postgres", "Supabase"],
   },
   {
     icon: Server,
@@ -36,57 +35,49 @@ const capabilities = [
       "Serverless function deployment",
       "High-availability databases",
     ],
-    tech: ["Kubernetes", "Redis", "Cloudflare", "Docker", "Monitoring Stack"],
+    tech: ["Kubernetes", "Redis", "Cloudflare", "Docker"],
   },
 ];
 
 const TechChip = ({ label }: { label: string }) => (
-  <div className="px-2 py-1 text-xs rounded-md bg-structured-slate border border-border-divider text-muted-text">
+  <div className="px-2 py-1 text-xs rounded-md bg-infra-black border border-border-divider text-muted-text">
     {label}
   </div>
 );
 
 export const InfrastructureCapabilities = () => {
   return (
-    <section id="capabilities" className="py-[72px] md:py-[90px] lg:py-[120px] bg-structured-slate border-t border-white/5">
-      <div className="container px-4 mx-auto max-w-[1200px]">
+    <section id="capabilities" className="py-24 bg-structured-slate border-t border-section-divider">
+      <div className="container px-4 mx-auto max-w-[1100px]">
         <ScrollAnimation>
-          <h2 className="mb-12 text-4xl font-semibold tracking-tight text-center text-primary-text md:text-5xl max-w-[820px] mx-auto">
-            Our Infrastructure Capabilities
+          <h2 className="mb-12 text-[32px] font-semibold tracking-tight text-left text-primary-text">
+            Infrastructure Capabilities
           </h2>
         </ScrollAnimation>
-        <div className="grid gap-8 md:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-3">
           {capabilities.map((cap, index) => (
             <ScrollAnimation key={index} delay={index * 0.1}>
-              <motion.div 
-                variants={{
-                  hover: { y: -6, borderColor: '#334155' }
-                }}
-                whileHover="hover"
-                transition={{ duration: 0.3, ease: "easeOut" }}
-                className="relative p-8 transition-shadow duration-300 border rounded-lg bg-infra-black border-border-divider h-full group"
-              >
-                <div className="absolute inset-0 transition-opacity duration-300 opacity-0 bg-gradient-to-b from-white/5 to-transparent group-hover:opacity-100"></div>
+              <div className="relative p-8 border rounded-[10px] bg-infra-black border-border-divider h-full shadow-none">
                 <div className="relative z-10">
                   <div className="flex items-center gap-4 mb-6">
-                    <cap.icon className="w-8 h-8 text-accent-highlight" />
-                    <h3 className="text-xl font-bold">{cap.title}</h3>
+                    <cap.icon className="w-6 h-6 text-secondary-text" />
+                    <h3 className="text-[16px] font-semibold text-primary-text">{cap.title}</h3>
                   </div>
-                  <ul className="space-y-3 text-muted-text">
+                  <ul className="space-y-3 text-sm text-muted-text">
                     {cap.points.map((point, i) => (
                       <li key={i} className="flex items-start">
-                        <span className="mr-2 text-accent-highlight">›</span>
+                        <span className="mr-2 text-border-divider">—</span>
                         {point}
                       </li>
                     ))}
                   </ul>
-                  <div className="flex flex-wrap gap-2 mt-6">
+                  <div className="flex flex-wrap gap-2 mt-8 pt-6 border-t border-border-divider">
                     {cap.tech.map((tech, i) => (
                       <TechChip key={i} label={tech} />
                     ))}
                   </div>
                 </div>
-              </motion.div>
+              </div>
             </ScrollAnimation>
           ))}
         </div>

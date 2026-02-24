@@ -4,35 +4,35 @@
 
 @layer base {
   :root {
-    --background: 218 62% 9%; /* #0B1220 */
-    --foreground: 210 40% 96%; /* #E2E8F0 */
+    --background: 222 22% 7%; /* #0E1116 */
+    --foreground: 216 33% 92%; /* #E6EAF0 */
 
-    --card: 217 33% 15%; /* #1B2433 */
-    --card-foreground: 210 40% 96%;
+    --card: 218 24% 11%; /* #151A22 */
+    --card-foreground: 216 33% 92%;
 
-    --popover: 217 33% 15%;
-    --popover-foreground: 210 40% 96%;
+    --popover: 218 24% 11%;
+    --popover-foreground: 216 33% 92%;
 
-    --primary: 210 40% 98%;
-    --primary-foreground: 217 33% 15%;
+    --primary: 216 33% 92%;
+    --primary-foreground: 222 22% 7%;
 
-    --secondary: 217 33% 15%;
-    --secondary-foreground: 210 40% 98%;
+    --secondary: 218 24% 11%;
+    --secondary-foreground: 216 33% 92%;
 
-    --muted: 215 19% 65%; /* #94A3B8 */
-    --muted-foreground: 215 19% 65%;
+    --muted: 215 11% 53%; /* #7E8794 */
+    --muted-foreground: 215 11% 53%;
 
-    --accent: 242 54% 36%; /* #2E2A8C */
-    --accent-foreground: 210 40% 98%;
+    --accent: 226 58% 51%; /* #3A5CCC */
+    --accent-foreground: 216 33% 92%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 218 23% 23%; /* #2C3647 */
-    --input: 218 23% 23%;
-    --ring: 239 90% 66%; /* #5B5FF6 */
+    --border: 217 18% 20%; /* #2A313C */
+    --input: 217 18% 20%;
+    --ring: 226 58% 51%;
 
-    --radius: 8px;
+    --radius: 6px;
   }
 
   * {
@@ -43,11 +43,5 @@
   }
   html {
     @apply scroll-smooth;
-  }
-}
-
-@layer utilities {
-  .text-gradient {
-    @apply bg-headline-gradient bg-clip-text text-transparent;
   }
 }

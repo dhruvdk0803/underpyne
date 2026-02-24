@@ -15,8 +15,8 @@ export const ScrollAnimation = ({
   children,
   className,
   delay = 0,
-  duration = 0.6,
-  yOffset = 24,
+  duration = 0.4,
+  yOffset = 6,
 }: ScrollAnimationProps) => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.2 });
@@ -33,7 +33,7 @@ export const ScrollAnimation = ({
       variants={variants}
       initial="hidden"
       animate={isInView ? "visible" : "hidden"}
-      transition={{ duration, delay }}
+      transition={{ duration, delay, ease: "easeOut" }}
     >
       {children}
     </motion.div>
