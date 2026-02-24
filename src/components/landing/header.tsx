@@ -13,7 +13,7 @@ export const Header = () => {
             alt="Underpyne" 
             width={600} 
             height={160} 
-            className="h-12 md:h-14 w-auto object-contain scale-[3] md:scale-[4.5] origin-left"
+            className="h-12 md:h-14 w-auto object-contain scale-[3] md:scale-[4.5] origin-left -ml-4 md:-ml-8"
             priority
           />
         </a>
