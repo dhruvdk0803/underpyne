@@ -26,7 +26,7 @@ export const CapacityCeiling = () => {
         <div className="grid items-center gap-12 md:grid-cols-2 lg:gap-24">
           <ScrollAnimation>
             <div className="space-y-6">
-              <h2 className="text-[32px] font-semibold tracking-tight text-primary-text">
+              <h2 className="text-[32px] font-semibold tracking-[-0.02em] text-primary-text">
                 The Capacity Ceiling
               </h2>
               <div className="space-y-4 text-[16px] text-secondary-text leading-relaxed">
@@ -38,7 +38,7 @@ export const CapacityCeiling = () => {
             </div>
           </ScrollAnimation>
           <ScrollAnimation delay={0.2}>
-            <div className="h-80 p-6 border rounded-[10px] bg-structured-slate border-border-divider">
+            <div className="h-80 p-6 border rounded-[10px] bg-structured-slate border-border-divider shadow-none">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={chartData}>
                   <XAxis dataKey="name" stroke="#7E8794" tickLine={false} axisLine={false} fontSize={12} />
@@ -49,6 +49,7 @@ export const CapacityCeiling = () => {
                       borderColor: "#2A313C",
                       borderRadius: "6px",
                       fontSize: "12px",
+                      boxShadow: "none",
                     }}
                     labelStyle={{ color: "#E6EAF0", marginBottom: "4px" }}
                     itemStyle={{ color: "#A3ACB9" }}
