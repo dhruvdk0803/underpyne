@@ -5,7 +5,7 @@ import Image from "next/image";
 
 export const Header = () => {
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-infra-black/60 backdrop-blur-xl border-b border-white/5">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-infra-black/30 backdrop-blur-2xl border-b border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.1)]">
       <div className="container mx-auto flex items-center justify-between h-20 px-4 max-w-[1200px]">
         <a href="#" className="flex items-center h-full">
           <Image 
