@@ -1,9 +1,10 @@
 import { ScrollAnimation } from "../scroll-animation";
+import { AnimatedNumber } from "../animated-number";
 
 const metrics = [
-  { value: "+83%", label: "Client Capacity" },
-  { value: "0", label: "Additional Internal Hires" },
-  { value: "99.9%", label: "Operational Visibility" },
+  { value: 83, suffix: "%", label: "Client Capacity" },
+  { value: 0, label: "Additional Internal Hires" },
+  { value: 99.9, decimals: 1, suffix: "%", label: "Operational Visibility" },
 ];
 
 export const CaseSnapshot = () => {
@@ -24,11 +25,15 @@ export const CaseSnapshot = () => {
             </div>
           </ScrollAnimation>
           <ScrollAnimation delay={0.2}>
-            <div className="p-8 border rounded-lg bg-infra-black/50 border-border-divider">
+            <div className="relative p-10 border rounded-lg bg-infra-black/50 border-white/10 backdrop-blur-sm shadow-2xl">
+              <div className="absolute inset-0 rounded-lg shadow-[inset_0_1px_0_0_rgba(255,255,255,0.05)]"></div>
               <div className="grid grid-cols-1 gap-8 text-center md:grid-cols-3">
                 {metrics.map((metric) => (
                   <div key={metric.label}>
-                    <p className="text-5xl font-bold text-accent-highlight">{metric.value}</p>
+                    <p className="text-5xl font-bold text-accent-highlight">
+                      {metric.label.includes("Client") && "+"}
+                      <AnimatedNumber value={metric.value} decimals={metric.decimals} suffix={metric.suffix} />
+                    </p>
                     <p className="mt-2 text-muted-text">{metric.label}</p>
                   </div>
                 ))}

@@ -45,3 +45,9 @@
     @apply scroll-smooth;
   }
 }
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-headline-gradient bg-clip-text text-transparent;
+  }
+}

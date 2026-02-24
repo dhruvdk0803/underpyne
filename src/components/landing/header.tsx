@@ -27,10 +27,10 @@ export const Header = () => {
           UNDERPYNE
         </a>
         <nav className="hidden md:flex items-center gap-8 text-sm text-muted-text">
-          <a href="#capabilities" className="hover:text-primary-text transition-colors">Capabilities</a>
-          <a href="#model" className="hover:text-primary-text transition-colors">Model</a>
-          <a href="#process" className="hover:text-primary-text transition-colors">Process</a>
-          <a href="#snapshot" className="hover:text-primary-text transition-colors">Snapshot</a>
+          <a href="#capabilities" className="relative transition-colors hover:text-primary-text after:absolute after:bottom-[-4px] after:left-0 after:h-[2px] after:w-full after:bg-accent-highlight after:origin-center after:scale-x-0 after:transition-transform after:duration-300 hover:after:scale-x-100">Capabilities</a>
+          <a href="#model" className="relative transition-colors hover:text-primary-text after:absolute after:bottom-[-4px] after:left-0 after:h-[2px] after:w-full after:bg-accent-highlight after:origin-center after:scale-x-0 after:transition-transform after:duration-300 hover:after:scale-x-100">Model</a>
+          <a href="#process" className="relative transition-colors hover:text-primary-text after:absolute after:bottom-[-4px] after:left-0 after:h-[2px] after:w-full after:bg-accent-highlight after:origin-center after:scale-x-0 after:transition-transform after:duration-300 hover:after:scale-x-100">Process</a>
+          <a href="#snapshot" className="relative transition-colors hover:text-primary-text after:absolute after:bottom-[-4px] after:left-0 after:h-[2px] after:w-full after:bg-accent-highlight after:origin-center after:scale-x-0 after:transition-transform after:duration-300 hover:after:scale-x-100">Snapshot</a>
         </nav>
         <Button size="sm" className="font-semibold text-white bg-cta-gradient hover:opacity-90 transition-opacity">
           Request Assessment

@@ -1,5 +1,6 @@
 import { Cpu, Code, Server } from "lucide-react";
 import { ScrollAnimation } from "../scroll-animation";
+import { motion } from "framer-motion";
 
 const capabilities = [
   {
@@ -11,6 +12,7 @@ const capabilities = [
       "Predictive analytics for delivery",
       "Client communication bots",
     ],
+    tech: ["Python", "LangChain", "Llama 3 Fine-Tuned", "OpenAI API", "Custom LLM Orchestration"],
   },
   {
     icon: Code,
@@ -21,6 +23,7 @@ const capabilities = [
       "Scalable web application architecture",
       "Performance optimization",
     ],
+    tech: ["Next.js", "Node.js", "Postgres", "Supabase", "REST / GraphQL APIs"],
   },
   {
     icon: Server,
@@ -31,8 +34,15 @@ const capabilities = [
       "Serverless function deployment",
       "High-availability databases",
     ],
+    tech: ["Kubernetes", "Redis", "Cloudflare", "Docker", "Monitoring Stack"],
   },
 ];
+
+const TechChip = ({ label }: { label: string }) => (
+  <div className="px-2 py-1 text-xs rounded-md bg-structured-slate border border-border-divider text-muted-text">
+    {label}
+  </div>
+);
 
 export const InfrastructureCapabilities = () => {
   return (
@@ -46,20 +56,36 @@ export const InfrastructureCapabilities = () => {
         <div className="grid gap-8 md:grid-cols-3">
           {capabilities.map((cap, index) => (
             <ScrollAnimation key={index} delay={index * 0.1}>
-              <div className="p-8 transition-all duration-300 border rounded-lg bg-infra-black border-border-divider hover:border-accent-core hover:-translate-y-2 h-full hover:bg-white/5">
-                <div className="flex items-center gap-4 mb-6">
-                  <cap.icon className="w-8 h-8 text-accent-highlight" />
-                  <h3 className="text-xl font-bold">{cap.title}</h3>
+              <motion.div 
+                whileHover="hover"
+                className="relative p-8 transition-shadow duration-300 border rounded-lg bg-infra-black border-border-divider h-full group"
+                style={{
+                  borderImage: 'linear-gradient(135deg, rgba(91,95,246,0.3), transparent) 1',
+                }}
+              >
+                <div className="absolute inset-0 transition-opacity duration-300 opacity-0 bg-gradient-to-b from-white/5 to-transparent group-hover:opacity-100"></div>
+                <div className="relative z-10">
+                  <div className="flex items-center gap-4 mb-6">
+                    <motion.div variants={{ hover: { x: 4 } }}>
+                      <cap.icon className="w-8 h-8 text-accent-highlight" />
+                    </motion.div>
+                    <h3 className="text-xl font-bold">{cap.title}</h3>
+                  </div>
+                  <ul className="space-y-3 text-muted-text">
+                    {cap.points.map((point, i) => (
+                      <li key={i} className="flex items-start">
+                        <span className="mr-2 text-accent-highlight">›</span>
+                        {point}
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="flex flex-wrap gap-2 mt-6">
+                    {cap.tech.map((tech, i) => (
+                      <TechChip key={i} label={tech} />
+                    ))}
+                  </div>
                 </div>
-                <ul className="space-y-3 text-muted-text">
-                  {cap.points.map((point, i) => (
-                    <li key={i} className="flex items-start">
-                      <span className="mr-2 text-accent-highlight">›</span>
-                      {point}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              </motion.div>
             </ScrollAnimation>
           ))}
         </div>

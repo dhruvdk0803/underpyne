@@ -37,6 +37,16 @@ const wordVariant: Variants = {
   visible: { opacity: 1, y: 0, transition: { ease: "easeOut", duration: 0.5 } },
 };
 
+const LightStreak = ({ delay, duration }: { delay: number, duration: number }) => (
+  <div
+    className="absolute top-0 left-1/2 w-[1px] h-full bg-gradient-to-b from-transparent via-white/10 to-transparent animate-drift-slow"
+    style={{
+      animationDelay: `${delay}s`,
+      animationDuration: `${duration}s`,
+    }}
+  />
+);
+
 export const Hero = () => {
   const targetRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
@@ -48,11 +58,18 @@ export const Hero = () => {
   const backgroundY = useTransform(scrollYProgress, [0, 1], ["0%", "10%"]);
 
   return (
-    <section ref={targetRef} className="relative flex items-center justify-center min-h-screen bg-infra-black text-primary-text">
-      <motion.div
-        style={{ y: backgroundY }}
-        className="absolute inset-0 w-full h-full bg-[linear-gradient(to_right,#2C3647_1px,transparent_1px),linear-gradient(to_bottom,#2C3647_1px,transparent_1px)] bg-[size:4rem_4rem] opacity-[0.05]"
-      ></motion.div>
+    <section ref={targetRef} className="relative flex items-center justify-center min-h-screen overflow-hidden bg-infra-black text-primary-text">
+      <div className="absolute inset-0 z-0">
+        <motion.div
+          style={{ y: backgroundY }}
+          className="absolute inset-0 w-full h-full bg-[linear-gradient(to_right,#2C3647_1px,transparent_1px),linear-gradient(to_bottom,#2C3647_1px,transparent_1px)] bg-[size:4rem_4rem] opacity-[0.05]"
+        ></motion.div>
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[150%] h-[80%] rounded-full bg-[radial-gradient(circle_at_center,rgba(91,95,246,0.08),transparent_40%)] blur-[120px]"></div>
+        <LightStreak delay={0} duration={20} />
+        <LightStreak delay={5} duration={18} />
+        <LightStreak delay={12} duration={22} />
+      </div>
+      
       <motion.div
         style={{ opacity, scale }}
         className="relative z-10 flex flex-col items-center max-w-5xl px-4 mx-auto text-center pt-20"
@@ -67,10 +84,10 @@ export const Hero = () => {
           Scale. Deliver. Repeat.
         </motion.p>
         <motion.h1
-          className="text-5xl font-bold md:text-7xl lg:text-8xl tracking-tighter text-primary-text"
+          className="max-w-[900px] text-5xl font-extrabold md:text-7xl lg:text-8xl tracking-tighter text-primary-text"
         >
           <motion.span
-            className="inline-block"
+            className="inline-block text-gradient"
             variants={headlineWordVariants}
             initial="hidden"
             animate="visible"
@@ -96,7 +113,8 @@ export const Hero = () => {
           variants={itemVariants}
           className="flex flex-col gap-4 mt-10 sm:flex-row"
         >
-          <Button size="lg" className="font-semibold text-white bg-cta-gradient hover:opacity-90 transition-opacity px-8 py-6">
+          <Button size="lg" className="relative font-semibold text-white transition-all duration-200 bg-cta-gradient px-8 py-6 shadow-[0_0_15px_0_rgba(91,95,246,0.12)] hover:shadow-[0_0_25px_5px_rgba(91,95,246,0.18)] hover:scale-[1.02]">
+            <div className="absolute top-0 left-0 w-full h-full border-t border-white/8 rounded-lg"></div>
             Request Infrastructure Assessment
           </Button>
           <Button size="lg" variant="outline" className="font-semibold border-border-divider bg-transparent hover:bg-structured-slate/50 px-8 py-6">
