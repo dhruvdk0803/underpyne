@@ -3,11 +3,11 @@ import { ScrollAnimation } from "../scroll-animation";
 
 export const FinalCta = () => {
   return (
-    <section className="py-20 md:py-28 lg:py-32 bg-infra-black">
-      <div className="container px-4 mx-auto text-center">
+    <section className="py-[72px] md:py-[90px] lg:py-[120px] bg-infra-black border-t border-white/5">
+      <div className="container px-4 mx-auto text-center max-w-[1200px]">
         <ScrollAnimation>
           <div className="relative">
-            <h2 className="max-w-2xl mx-auto mb-8 text-4xl font-bold tracking-tighter md:text-5xl">
+            <h2 className="max-w-[820px] mx-auto mb-12 text-4xl font-semibold tracking-tight text-primary-text md:text-5xl">
               Build Infrastructure That Scales With You.
             </h2>
             <div className="relative inline-flex flex-col items-center justify-center gap-4 sm:flex-row">

@@ -16,11 +16,11 @@ export const InteractivePreview = () => {
   };
 
   return (
-    <section className="py-14 md:py-20 lg:py-24 bg-infra-black">
-      <div className="container px-4 mx-auto">
+    <section className="py-[72px] md:py-[90px] lg:py-[120px] bg-infra-black border-t border-white/5">
+      <div className="container px-4 mx-auto max-w-[1200px]">
         <ScrollAnimation>
           <div className="max-w-3xl p-8 mx-auto border rounded-lg bg-structured-slate border-border-divider">
-            <h2 className="mb-6 text-3xl font-bold text-center tracking-tighter md:text-4xl">
+            <h2 className="mb-12 text-3xl font-semibold tracking-tight text-center text-primary-text md:text-4xl max-w-[820px] mx-auto">
               How Scalable Is Your Agency?
             </h2>
             <div className="grid gap-6 mb-6 md:grid-cols-3">

@@ -1,77 +1,32 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { motion, useScroll, useTransform, Variants } from "framer-motion";
-import { useRef } from "react";
+import { motion, Variants } from "framer-motion";
 
 const containerVariants: Variants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.1,
+      staggerChildren: 0.2,
       delayChildren: 0.2,
     },
   },
 };
 
 const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 12 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } },
-};
-
-const headlineWords = "Infrastructure for Scale.".split(" ");
-
-const headlineWordVariants: Variants = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.04,
-    },
-  },
-};
-
-const wordVariant: Variants = {
   hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { ease: "easeOut", duration: 0.5 } },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
 };
-
-const LightStreak = ({ delay, duration }: { delay: number, duration: number }) => (
-  <div
-    className="absolute top-0 left-1/2 w-[1px] h-full bg-gradient-to-b from-transparent via-white/10 to-transparent animate-drift-slow"
-    style={{
-      animationDelay: `${delay}s`,
-      animationDuration: `${duration}s`,
-    }}
-  />
-);
 
 export const Hero = () => {
-  const targetRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: targetRef,
-    offset: ["end end", "end start"],
-  });
-  const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
-  const scale = useTransform(scrollYProgress, [0, 0.5], [1, 0.9]);
-  const backgroundY = useTransform(scrollYProgress, [0, 1], ["0%", "10%"]);
-
   return (
-    <section ref={targetRef} className="relative flex items-center justify-center min-h-screen overflow-hidden bg-infra-black text-primary-text">
+    <section className="relative flex items-center justify-center min-h-screen overflow-hidden bg-infra-black text-primary-text">
       <div className="absolute inset-0 z-0">
-        <motion.div
-          style={{ y: backgroundY }}
-          className="absolute inset-0 w-full h-full bg-[linear-gradient(to_right,#2C3647_1px,transparent_1px),linear-gradient(to_bottom,#2C3647_1px,transparent_1px)] bg-[size:4rem_4rem] opacity-[0.05]"
-        ></motion.div>
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[150%] h-[80%] rounded-full bg-[radial-gradient(circle_at_center,rgba(91,95,246,0.08),transparent_40%)] blur-[120px]"></div>
-        <LightStreak delay={0} duration={20} />
-        <LightStreak delay={5} duration={18} />
-        <LightStreak delay={12} duration={22} />
+        <div className="absolute inset-0 w-full h-full bg-[linear-gradient(to_right,#2C3647_1px,transparent_1px),linear-gradient(to_bottom,#2C3647_1px,transparent_1px)] bg-[size:4rem_4rem] opacity-[0.05]"></div>
       </div>
       
       <motion.div
-        style={{ opacity, scale }}
         className="relative z-10 flex flex-col items-center max-w-5xl px-4 mx-auto text-center pt-20"
         variants={containerVariants}
         initial="hidden"
@@ -84,24 +39,10 @@ export const Hero = () => {
           Scale. Deliver. Repeat.
         </motion.p>
         <motion.h1
+          variants={itemVariants}
           className="max-w-[900px] text-5xl font-extrabold md:text-7xl lg:text-8xl tracking-tighter text-primary-text"
         >
-          <motion.span
-            className="inline-block text-gradient"
-            variants={headlineWordVariants}
-            initial="hidden"
-            animate="visible"
-          >
-            {headlineWords.map((word, index) => (
-              <motion.span
-                key={index}
-                variants={wordVariant}
-                className="inline-block mr-4 md:mr-6"
-              >
-                {word}
-              </motion.span>
-            ))}
-          </motion.span>
+          Infrastructure for Scale.
         </motion.h1>
         <motion.p
           variants={itemVariants}
@@ -120,13 +61,6 @@ export const Hero = () => {
           <Button size="lg" variant="outline" className="font-semibold border-border-divider bg-transparent hover:bg-structured-slate/50 px-8 py-6">
             Explore the Model
           </Button>
-        </motion.div>
-        <motion.div variants={itemVariants} className="w-full max-w-md mt-12">
-          <Input
-            type="text"
-            placeholder="Ask how we increase delivery capacity"
-            className="w-full text-center bg-structured-slate border-border-divider h-12 placeholder:text-muted-text focus:ring-accent-core focus:ring-1"
-          />
         </motion.div>
       </motion.div>
     </section>

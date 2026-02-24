@@ -15,7 +15,7 @@ export const ScrollAnimation = ({
   children,
   className,
   delay = 0,
-  duration = 0.5,
+  duration = 0.6,
   yOffset = 24,
 }: ScrollAnimationProps) => {
   const ref = useRef(null);

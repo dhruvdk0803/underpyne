@@ -21,12 +21,12 @@ const chartData = [
 
 export const CapacityCeiling = () => {
   return (
-    <section className="py-14 md:py-20 lg:py-24 bg-infra-black">
-      <div className="container px-4 mx-auto">
+    <section className="py-[72px] md:py-[90px] lg:py-[120px] bg-infra-black border-t border-white/5">
+      <div className="container px-4 mx-auto max-w-[1200px]">
         <div className="grid items-center gap-12 md:grid-cols-2 lg:gap-24">
           <ScrollAnimation>
             <div className="space-y-6">
-              <h2 className="text-4xl font-bold tracking-tighter md:text-5xl">
+              <h2 className="text-4xl font-semibold tracking-tight text-primary-text md:text-5xl">
                 The Capacity Ceiling
               </h2>
               <div className="space-y-4 text-lg text-muted-text">

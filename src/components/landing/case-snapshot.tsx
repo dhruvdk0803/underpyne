@@ -9,10 +9,11 @@ const metrics = [
 
 export const CaseSnapshot = () => {
   return (
-    <section id="snapshot" className="py-14 md:py-20 lg:py-24" style={{ backgroundColor: '#1A103D' }}>
-      <div className="container px-4 mx-auto">
+    <section id="snapshot" className="relative py-[72px] md:py-[90px] lg:py-[120px] bg-infra-black border-t border-white/5">
+      <div className="absolute inset-0 bg-gradient-to-b from-[rgba(91,95,246,0.05)] to-transparent"></div>
+      <div className="container relative px-4 mx-auto max-w-[1200px]">
         <ScrollAnimation>
-          <h2 className="mb-12 text-4xl font-bold text-center tracking-tighter md:text-5xl">
+          <h2 className="mb-12 text-4xl font-semibold tracking-tight text-center text-primary-text md:text-5xl max-w-[820px] mx-auto">
             Capacity in Practice
           </h2>
         </ScrollAnimation>
@@ -25,16 +26,17 @@ export const CaseSnapshot = () => {
             </div>
           </ScrollAnimation>
           <ScrollAnimation delay={0.2}>
-            <div className="relative p-10 border rounded-lg bg-infra-black/50 border-white/10 backdrop-blur-sm shadow-2xl">
+            <div className="relative p-12 border rounded-lg bg-infra-black/50 border-white/10 backdrop-blur-sm shadow-2xl">
               <div className="absolute inset-0 rounded-lg shadow-[inset_0_1px_0_0_rgba(255,255,255,0.05)]"></div>
               <div className="grid grid-cols-1 gap-8 text-center md:grid-cols-3">
                 {metrics.map((metric) => (
                   <div key={metric.label}>
-                    <p className="text-5xl font-bold text-accent-highlight">
+                    <p className="text-[56px] font-bold text-primary-text">
                       {metric.label.includes("Client") && "+"}
                       <AnimatedNumber value={metric.value} decimals={metric.decimals} suffix={metric.suffix} />
                     </p>
-                    <p className="mt-2 text-muted-text">{metric.label}</p>
+                    <div className="w-1/4 h-px mx-auto mt-2 bg-accent-highlight"></div>
+                    <p className="mt-4 text-muted-text/70">{metric.label}</p>
                   </div>
                 ))}
               </div>

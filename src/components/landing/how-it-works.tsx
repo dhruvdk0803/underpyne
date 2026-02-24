@@ -1,8 +1,6 @@
 "use client";
 
 import { ScrollAnimation } from "../scroll-animation";
-import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
 
 const steps = [
   {
@@ -27,50 +25,34 @@ const steps = [
   },
 ];
 
-const Step = ({ step, title, description, progress, range }: any) => {
-  const opacity = useTransform(progress, range, [0.3, 1, 0.3]);
-  const color = useTransform(progress, range, ["#94A3B8", "#E2E8F0", "#94A3B8"]);
-  const numberColor = useTransform(progress, range, ["rgba(44, 54, 71, 0.2)", "rgba(91, 95, 246, 0.8)", "rgba(44, 54, 71, 0.2)"]);
-  const underlineScale = useTransform(progress, range, [0, 1, 0]);
-
-  return (
-    <motion.div style={{ opacity }} className="relative">
-      <motion.div style={{ color: numberColor }} className="absolute -top-8 -left-2 text-8xl font-bold -z-0 transition-colors">{step}</motion.div>
-      <div className="relative z-10">
-        <motion.h3 style={{ color }} className="mb-4 text-2xl font-bold transition-colors">{title}</motion.h3>
-        <motion.div style={{ scaleX: underlineScale }} className="h-[1px] bg-accent-highlight w-1/4 mb-4 origin-left" />
-        <p className="text-muted-text">{description}</p>
-      </div>
-    </motion.div>
-  );
-};
-
 export const HowItWorks = () => {
-  const targetRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: targetRef,
-    offset: ["start center", "end center"],
-  });
-
-  const lineScaleX = useTransform(scrollYProgress, [0, 1], [0, 1]);
-
   return (
-    <section id="process" ref={targetRef} className="py-14 md:py-20 lg:py-24 bg-structured-slate">
-      <div className="container px-4 mx-auto">
+    <section id="process" className="py-[72px] md:py-[90px] lg:py-[120px] bg-structured-slate border-t border-white/5">
+      <div className="container px-4 mx-auto max-w-[1200px]">
         <ScrollAnimation>
-          <h2 className="mb-16 text-4xl font-bold text-center tracking-tighter md:text-5xl">
+          <h2 className="mb-24 text-4xl font-semibold tracking-tight text-center text-primary-text md:text-5xl max-w-[820px] mx-auto">
             How It Works
           </h2>
         </ScrollAnimation>
+        
         <div className="relative">
-          <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
-            <Step step="01" title="Audit" description={steps[0].description} progress={scrollYProgress} range={[0, 0.125, 0.25]} />
-            <Step step="02" title="Design" description={steps[1].description} progress={scrollYProgress} range={[0.25, 0.375, 0.5]} />
-            <Step step="03" title="Deploy" description={steps[2].description} progress={scrollYProgress} range={[0.5, 0.625, 0.75]} />
-            <Step step="04" title="Operate" description={steps[3].description} progress={scrollYProgress} range={[0.75, 0.875, 1]} />
-          </div>
-          <div className="absolute top-1/2 -translate-y-1/2 left-0 w-full h-px bg-border-divider hidden lg:block">
-            <motion.div style={{ scaleX: lineScaleX }} className="h-full bg-accent-highlight origin-left" />
+          <div className="absolute top-4 left-0 w-full h-px bg-border-divider hidden lg:block"></div>
+          <div className="grid grid-cols-1 gap-16 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+            {steps.map((step, index) => (
+              <ScrollAnimation key={index} delay={index * 0.1}>
+                <div className="relative text-center lg:text-left">
+                  <div className="absolute -top-10 left-1/2 -translate-x-1/2 lg:left-0 lg:translate-x-0 w-full flex justify-center lg:justify-start items-center">
+                    <div className="w-8 h-8 rounded-full bg-structured-slate border border-border-divider flex items-center justify-center z-10">
+                      <span className="text-xs font-mono text-muted-text">{step.step}</span>
+                    </div>
+                  </div>
+                  <div className="p-8 border rounded-2xl bg-infra-black border-border-divider h-full">
+                    <h3 className="mb-2 text-xl font-semibold text-primary-text">{step.title}</h3>
+                    <p className="text-muted-text">{step.description}</p>
+                  </div>
+                </div>
+              </ScrollAnimation>
+            ))}
           </div>
         </div>
       </div>
