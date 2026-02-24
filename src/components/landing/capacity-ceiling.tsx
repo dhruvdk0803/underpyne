@@ -41,13 +41,6 @@ export const CapacityCeiling = () => {
           <ScrollAnimation delay={0.2}>
             {/* Clean Container */}
             <div className="border rounded-[8px] bg-[#151A22] border-[#2A313C] shadow-none overflow-hidden flex flex-col h-[340px]">
-              {/* Minimal Header */}
-              <div className="h-10 border-b border-[#2A313C] bg-[#1C222C] flex items-center px-4">
-                <div className="text-[10px] font-mono text-[#7E8794] tracking-widest">
-                  CAPACITY_PROJECTION
-                </div>
-              </div>
-              
               {/* Chart Area */}
               <div className="p-6 flex-1">
                 <ResponsiveContainer width="100%" height="100%">
