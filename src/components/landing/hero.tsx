@@ -2,7 +2,8 @@
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { motion, Variants } from "framer-motion";
+import { motion, useScroll, useTransform, Variants } from "framer-motion";
+import { useRef } from "react";
 
 const containerVariants: Variants = {
   hidden: { opacity: 0 },
@@ -16,7 +17,7 @@ const containerVariants: Variants = {
 };
 
 const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 20 },
+  hidden: { opacity: 0, y: 12 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } },
 };
 
@@ -37,10 +38,23 @@ const wordVariant: Variants = {
 };
 
 export const Hero = () => {
+  const targetRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: targetRef,
+    offset: ["end end", "end start"],
+  });
+  const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
+  const scale = useTransform(scrollYProgress, [0, 0.5], [1, 0.9]);
+  const backgroundY = useTransform(scrollYProgress, [0, 1], ["0%", "10%"]);
+
   return (
-    <section className="relative flex items-center justify-center min-h-screen bg-infra-black text-primary-text">
-      <div className="absolute inset-0 w-full h-full bg-[linear-gradient(to_right,#2C3647_1px,transparent_1px),linear-gradient(to_bottom,#2C3647_1px,transparent_1px)] bg-[size:4rem_4rem] opacity-[0.05]"></div>
+    <section ref={targetRef} className="relative flex items-center justify-center min-h-screen bg-infra-black text-primary-text">
       <motion.div
+        style={{ y: backgroundY }}
+        className="absolute inset-0 w-full h-full bg-[linear-gradient(to_right,#2C3647_1px,transparent_1px),linear-gradient(to_bottom,#2C3647_1px,transparent_1px)] bg-[size:4rem_4rem] opacity-[0.05]"
+      ></motion.div>
+      <motion.div
+        style={{ opacity, scale }}
         className="relative z-10 flex flex-col items-center max-w-5xl px-4 mx-auto text-center pt-20"
         variants={containerVariants}
         initial="hidden"
@@ -53,7 +67,6 @@ export const Hero = () => {
           Scale. Deliver. Repeat.
         </motion.p>
         <motion.h1
-          variants={itemVariants}
           className="text-5xl font-bold md:text-7xl lg:text-8xl tracking-tighter text-primary-text"
         >
           <motion.span
@@ -94,7 +107,7 @@ export const Hero = () => {
           <Input
             type="text"
             placeholder="Ask how we increase delivery capacity"
-            className="w-full text-center bg-structured-slate border-border-divider h-12 placeholder:text-muted-text focus:ring-accent-highlight focus:ring-1"
+            className="w-full text-center bg-structured-slate border-border-divider h-12 placeholder:text-muted-text focus:ring-accent-core focus:ring-1"
           />
         </motion.div>
       </motion.div>
