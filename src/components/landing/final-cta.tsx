@@ -11,8 +11,7 @@ export const FinalCta = () => {
               Build Infrastructure That Scales With You.
             </h2>
             <div className="relative inline-flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <div className="absolute w-96 h-32 bg-accent-core/10 rounded-full blur-3xl -z-10"></div>
-              <Button size="lg" className="font-semibold text-white bg-cta-gradient hover:opacity-90 transition-opacity px-8 py-6">
+              <Button size="lg" className="font-semibold text-white bg-accent-highlight hover:bg-accent-core transition-colors px-8 py-6">
                 Request Infrastructure Assessment
               </Button>
               <Button size="lg" variant="link" className="text-muted-text hover:text-primary-text">

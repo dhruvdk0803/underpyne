@@ -38,7 +38,7 @@ export const InteractivePreview = () => {
                 </SelectContent>
               </Select>
             </div>
-            <Button onClick={calculateCapacity} size="lg" className="w-full font-semibold text-white bg-cta-gradient h-12">
+            <Button onClick={calculateCapacity} size="lg" className="w-full font-semibold text-white bg-accent-highlight hover:bg-accent-core transition-colors h-12">
               Calculate Capacity
             </Button>
             <AnimatePresence>

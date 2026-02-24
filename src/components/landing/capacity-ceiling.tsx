@@ -54,7 +54,7 @@ export const CapacityCeiling = () => {
                   <Line
                     type="monotone"
                     dataKey="revenue"
-                    stroke="#5B5FF6"
+                    stroke="#2C4BFF"
                     strokeWidth={2}
                     dot={false}
                     name="Revenue"

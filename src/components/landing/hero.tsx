@@ -55,8 +55,8 @@ export const Hero = () => {
           variants={itemVariants}
           className="flex flex-col gap-4 mt-10 sm:flex-row"
         >
-          <Button size="lg" className="relative font-semibold text-white transition-all duration-200 bg-cta-gradient px-8 py-6 shadow-[0_0_15px_0_rgba(91,95,246,0.12)] hover:shadow-[0_0_25px_5px_rgba(91,95,246,0.18)] hover:scale-[1.02]">
-            <div className="absolute top-0 left-0 w-full h-full border-t border-white/8 rounded-lg"></div>
+          <Button size="lg" className="relative font-semibold text-white transition-all duration-200 bg-accent-highlight hover:bg-accent-core px-8 py-6 shadow-enterprise">
+            <div className="absolute top-0 left-0 w-full h-full border-t border-white/10 rounded-lg"></div>
             Request Infrastructure Assessment
           </Button>
           <Button size="lg" variant="outline" className="font-semibold border-border-divider bg-transparent hover:bg-structured-slate/50 px-8 py-6">

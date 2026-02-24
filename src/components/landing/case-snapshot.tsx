@@ -9,8 +9,7 @@ const metrics = [
 
 export const CaseSnapshot = () => {
   return (
-    <section id="snapshot" className="relative py-[72px] md:py-[90px] lg:py-[120px] bg-infra-black border-t border-white/5">
-      <div className="absolute inset-0 bg-gradient-to-b from-[rgba(91,95,246,0.05)] to-transparent"></div>
+    <section id="snapshot" className="relative py-[72px] md:py-[90px] lg:py-[120px] bg-infra-black border-t border-white/[0.04]">
       <div className="container relative px-4 mx-auto max-w-[1200px]">
         <ScrollAnimation>
           <h2 className="mb-12 text-4xl font-semibold tracking-tight text-center text-primary-text md:text-5xl max-w-[820px] mx-auto">
@@ -35,7 +34,7 @@ export const CaseSnapshot = () => {
                       {metric.label.includes("Client") && "+"}
                       <AnimatedNumber value={metric.value} decimals={metric.decimals} suffix={metric.suffix} />
                     </p>
-                    <div className="w-1/4 h-px mx-auto mt-2 bg-accent-highlight"></div>
+                    <div className="w-1/4 h-[2px] mx-auto mt-2 bg-accent-highlight"></div>
                     <p className="mt-4 text-muted-text/70">{metric.label}</p>
                   </div>
                 ))}

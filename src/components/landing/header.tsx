@@ -32,7 +32,7 @@ export const Header = () => {
           <a href="#process" className="relative transition-colors hover:text-primary-text hover:opacity-100 after:absolute after:bottom-[-4px] after:left-0 after:h-[2px] after:w-full after:bg-accent-highlight after:origin-left after:scale-x-0 after:transition-transform after:duration-300 hover:after:scale-x-100">Process</a>
           <a href="#snapshot" className="relative transition-colors hover:text-primary-text hover:opacity-100 after:absolute after:bottom-[-4px] after:left-0 after:h-[2px] after:w-full after:bg-accent-highlight after:origin-left after:scale-x-0 after:transition-transform after:duration-300 hover:after:scale-x-100">Snapshot</a>
         </nav>
-        <Button size="sm" className="font-semibold text-white bg-cta-gradient hover:opacity-90 transition-opacity">
+        <Button size="sm" className="font-semibold text-white bg-accent-highlight hover:bg-accent-core transition-colors">
           Request Assessment
         </Button>
       </div>

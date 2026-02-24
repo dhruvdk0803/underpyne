@@ -60,7 +60,7 @@ export const InfrastructureCapabilities = () => {
             <ScrollAnimation key={index} delay={index * 0.1}>
               <motion.div 
                 variants={{
-                  hover: { y: -6, borderColor: 'rgba(91, 95, 246, 0.3)' }
+                  hover: { y: -6, borderColor: '#334155' }
                 }}
                 whileHover="hover"
                 transition={{ duration: 0.3, ease: "easeOut" }}

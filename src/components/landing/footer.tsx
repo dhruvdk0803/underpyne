@@ -35,7 +35,7 @@ export const Footer = () => {
               <p className="mt-2 text-sm text-muted-text">Get insights on scaling agency operations.</p>
               <div className="flex gap-2 mt-4">
                 <Input type="email" placeholder="Enter your email" className="bg-infra-black border-border-divider h-10 focus-visible:ring-accent-highlight" />
-                <Button size="sm" className="font-semibold text-white bg-cta-gradient hover:opacity-90 transition-opacity h-10">
+                <Button size="sm" className="font-semibold text-white bg-accent-highlight hover:bg-accent-core transition-colors h-10">
                   Subscribe
                 </Button>
               </div>

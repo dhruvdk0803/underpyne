@@ -29,7 +29,7 @@ const nodeVariants: Variants = {
 };
 
 const Tag = ({ label }: { label: string }) => (
-  <div className="text-xs text-muted-text/70 px-2 py-1 bg-infra-black/50 rounded-sm border border-border-divider/50">
+  <div className="text-xs text-muted-text/70 px-2 py-1 bg-[#0F172A] rounded-sm border border-border-divider/50">
     {label}
   </div>
 );
@@ -37,10 +37,6 @@ const Tag = ({ label }: { label: string }) => (
 export const InfrastructureModel = () => {
   return (
     <section id="model" className="relative py-[72px] md:py-[90px] lg:py-[120px] bg-infra-black border-t border-white/5 overflow-hidden">
-      <div className="absolute inset-0 flex items-center justify-center -z-10">
-        <div className="w-[800px] h-[800px] bg-[radial-gradient(circle,rgba(91,95,246,0.06)_0%,transparent_60%)]"></div>
-      </div>
-
       <div className="container px-4 mx-auto text-center max-w-[1200px]">
         <motion.h2
           initial={{ opacity: 0 }}
@@ -69,8 +65,7 @@ export const InfrastructureModel = () => {
             className="absolute w-px origin-top bg-border-divider"
           >
             <motion.div
-              className="absolute left-1/2 -translate-x-1/2 w-1 h-8 bg-accent-highlight rounded-full"
-              style={{ boxShadow: '0 0 12px rgba(91, 95, 246, 0.8)' }}
+              className="absolute left-1/2 -translate-x-1/2 w-[2px] h-8 bg-accent-highlight rounded-full"
               animate={{ y: [0, 211] }}
               transition={{
                 duration: 4,
@@ -88,14 +83,14 @@ export const InfrastructureModel = () => {
           </motion.div>
 
           <motion.div variants={nodeVariants} className="absolute top-[75px] z-20">
-            <div className="w-2 h-2 border rounded-full border-accent-highlight bg-infra-black" style={{ boxShadow: '0 0 10px rgba(91,95,246,0.12)' }}></div>
+            <div className="w-2 h-2 border rounded-full border-[#334155] bg-infra-black"></div>
           </motion.div>
 
           <motion.div variants={itemVariants} className="absolute top-[113px] z-10">
-            <div className="relative w-full max-w-[480px] p-6 text-center border rounded-lg border-[rgba(91,95,246,0.6)] bg-layer-bg shadow-vertical overflow-hidden">
+            <div className="relative w-full max-w-[480px] p-6 text-center border rounded-lg border-[#334155] bg-layer-bg shadow-vertical overflow-hidden">
               <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-white/5 to-transparent opacity-50"></div>
               <div className="relative z-10">
-                <span className="font-bold text-accent-highlight">Underpyne Infrastructure Layer</span>
+                <span className="font-bold text-primary-text">Underpyne Infrastructure Layer</span>
                 <div className="w-full h-px my-4 bg-border-divider"></div>
                 <div className="flex items-center justify-center gap-2">
                   <Tag label="Automation" />
@@ -107,7 +102,7 @@ export const InfrastructureModel = () => {
           </motion.div>
 
           <motion.div variants={nodeVariants} className="absolute top-[280px] z-20">
-            <div className="w-2 h-2 border rounded-full border-accent-highlight bg-infra-black" style={{ boxShadow: '0 0 10px rgba(91,95,246,0.12)' }}></div>
+            <div className="w-2 h-2 border rounded-full border-[#334155] bg-infra-black"></div>
           </motion.div>
 
           <motion.div variants={itemVariants} className="absolute top-[318px] z-10">

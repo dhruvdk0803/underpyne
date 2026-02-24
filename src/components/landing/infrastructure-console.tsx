@@ -75,7 +75,7 @@ export const InfrastructureConsole = () => {
         transition={{ duration: 0.6, delay: 0.6 }}
         className="relative"
       >
-        <div className={`relative flex items-center w-full h-16 p-2 bg-console-bg border rounded-xl shadow-inner-light transition-all duration-300 ${isTyping ? 'border-accent-core' : 'border-border-divider'}`}>
+        <div className={`relative flex items-center w-full h-16 p-2 bg-console-bg border rounded-xl shadow-inner-light transition-all duration-300 ${isTyping ? 'border-accent-highlight/50' : 'border-border-divider'}`}>
           <div className="w-2 h-2 mx-4 rounded-full bg-accent-highlight animate-soft-pulse" />
           <Input
             type="text"
@@ -88,7 +88,7 @@ export const InfrastructureConsole = () => {
           />
           <Button
             onClick={handleAnalyze}
-            className="px-5 py-2 text-sm font-semibold text-white transition-transform duration-200 rounded-md h-11 bg-cta-gradient hover:scale-105"
+            className="px-5 py-2 text-sm font-semibold text-white transition-colors duration-200 rounded-md h-11 bg-accent-highlight hover:bg-accent-core"
           >
             Analyze
           </Button>
@@ -109,7 +109,7 @@ export const InfrastructureConsole = () => {
             <div className="space-y-4 text-center">
               <p className="font-semibold text-primary-text">Would you like a full infrastructure assessment?</p>
               <div className="flex flex-col gap-4 sm:flex-row sm:justify-center">
-                <Button size="lg" className="font-semibold text-white bg-cta-gradient">Request Infrastructure Assessment</Button>
+                <Button size="lg" className="font-semibold text-white bg-accent-highlight hover:bg-accent-core">Request Infrastructure Assessment</Button>
                 <Button size="lg" variant="outline" className="font-semibold border-border-divider bg-transparent hover:bg-infra-black/50">Download Capacity Report</Button>
               </div>
             </div>
@@ -173,7 +173,7 @@ export const InfrastructureConsole = () => {
                   </FormItem>
                 )}
               />
-              <Button type="submit" className="w-full font-semibold text-white bg-cta-gradient">Unlock Full Report</Button>
+              <Button type="submit" className="w-full font-semibold text-white bg-accent-highlight hover:bg-accent-core">Unlock Full Report</Button>
             </form>
           </Form>
         </DialogContent>
