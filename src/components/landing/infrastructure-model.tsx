@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, Variants } from "framer-motion";
+import { ChevronDown } from "lucide-react";
 
 const containerVariants: Variants = {
   hidden: { opacity: 0 },
@@ -21,6 +22,25 @@ const fadeVariants: Variants = {
 const Tag = ({ label }: { label: string }) => (
   <div className="text-xs text-[#A3ACB9] px-2.5 py-1 bg-[#0F172A] rounded-[4px] border border-border-divider">
     {label}
+  </div>
+);
+
+const CascadingArrows = () => (
+  <div className="flex flex-col items-center -space-y-2.5 py-6">
+    {[0, 1, 2].map((i) => (
+      <motion.div
+        key={i}
+        animate={{ opacity: [0.1, 0.8, 0.1], y: [0, 2, 0] }}
+        transition={{
+          duration: 1.5,
+          repeat: Infinity,
+          delay: i * 0.2,
+          ease: "easeInOut",
+        }}
+      >
+        <ChevronDown className="w-6 h-6 text-muted-text" strokeWidth={1.5} />
+      </motion.div>
+    ))}
   </div>
 );
 
@@ -45,18 +65,17 @@ export const InfrastructureModel = () => {
           whileInView="visible"
           viewport={{ once: true, amount: 0.3 }}
         >
-          {/* Center Vertical Axis Line */}
-          <motion.div
-            variants={fadeVariants}
-            className="absolute top-0 bottom-0 left-1/2 w-px bg-border-divider -translate-x-1/2 z-0"
-          />
-
-          <div className="flex flex-col items-center w-full gap-[60px]">
+          <div className="flex flex-col items-center w-full">
             {/* Top Node */}
             <motion.div variants={fadeVariants} className="relative z-10 w-full max-w-[260px]">
               <div className="p-4 border rounded-[8px] border-border-divider bg-structured-slate text-center shadow-none">
                 <span className="text-[15px] font-semibold text-primary-text">Client Growth</span>
               </div>
+            </motion.div>
+
+            {/* Flow Indicator 1 */}
+            <motion.div variants={fadeVariants}>
+              <CascadingArrows />
             </motion.div>
 
             {/* Middle Node (Infrastructure) */}
@@ -70,6 +89,11 @@ export const InfrastructureModel = () => {
                   <Tag label="Operational Intelligence" />
                 </div>
               </div>
+            </motion.div>
+
+            {/* Flow Indicator 2 */}
+            <motion.div variants={fadeVariants}>
+              <CascadingArrows />
             </motion.div>
 
             {/* Bottom Node */}
