@@ -5,15 +5,15 @@ import Image from "next/image";
 
 export const Header = () => {
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-infra-black border-b border-section-divider">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-infra-black/80 backdrop-blur-md border-b border-section-divider">
       <div className="container mx-auto flex items-center justify-between h-20 px-4 max-w-[1200px]">
-        <a href="#" className="flex items-center">
+        <a href="#" className="flex items-center h-full">
           <Image 
             src="/logo.png" 
             alt="Underpyne" 
             width={600} 
             height={160} 
-            className="h-12 md:h-14 w-auto object-contain scale-[3] md:scale-[4.5] origin-left -ml-4 md:-ml-8"
+            className="h-12 md:h-14 w-auto object-contain scale-[3] md:scale-[4.5] origin-left -ml-4 md:-ml-8 translate-y-[4px] md:translate-y-[8px]"
             priority
           />
         </a>
