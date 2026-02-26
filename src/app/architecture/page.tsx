@@ -276,40 +276,88 @@ export default function ArchitecturePage() {
         </section>
 
         {/* SECTION 5 — Security & Reliability */}
-        <section className="py-[120px] border-b border-[#2C3647]">
+        <section className="py-[120px] border-b border-[#2C3647] overflow-hidden">
           <div className="container px-6 mx-auto max-w-[1100px]">
-            <ScrollAnimation>
-              <div className="max-w-[680px]">
-                <h2 className="text-[28px] font-semibold text-primary-text mb-6">
-                  Security & Operational Stability
-                </h2>
-                <p className="text-[16px] text-[#AAB2BF] mb-8">
-                  Operational stability is foundational.
-                </p>
+            <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.4fr] gap-[60px] lg:gap-0 relative">
+              
+              {/* Subtle Vertical Divider */}
+              <div className="hidden lg:block absolute left-[41.666%] top-0 bottom-0 w-px bg-[#2C3647]" />
+
+              {/* Left Column: Text */}
+              <ScrollAnimation className="lg:pr-[60px] flex flex-col justify-between">
+                <div>
+                  <h2 className="text-[28px] font-semibold text-primary-text mb-2">
+                    Security & Operational Stability
+                  </h2>
+                  <div className="text-[12px] text-[#7E8794] font-mono uppercase tracking-wider mb-8">
+                    Foundational Infrastructure Controls
+                  </div>
+                  
+                  <div className="space-y-2 text-[16px] text-[#AAB2BF] leading-relaxed">
+                    <p>Operational stability is not optional.</p>
+                    <p>It is engineered.</p>
+                  </div>
+                </div>
+
+                <div className="mt-12 pt-8 border-t border-[#2C3647]">
+                  <p className="text-[18px] font-semibold text-[#E6EAF0] leading-snug">
+                    Infrastructure must scale without compromising control.
+                  </p>
+                </div>
+              </ScrollAnimation>
+
+              {/* Right Column: Grid */}
+              <ScrollAnimation delay={0.2} className="relative lg:pl-[60px] py-4 lg:py-0">
+                {/* Faint Grid Background */}
+                <div 
+                  className="absolute inset-0 opacity-[0.06] pointer-events-none" 
+                  style={{ 
+                    backgroundImage: 'linear-gradient(#E6EAF0 1px, transparent 1px), linear-gradient(90deg, #E6EAF0 1px, transparent 1px)', 
+                    backgroundSize: '32px 32px',
+                    backgroundPosition: 'center center'
+                  }} 
+                />
                 
-                <ul className="space-y-4 mb-10">
-                  <li className="flex items-start text-[16px] text-[#AAB2BF]">
-                    <span className="mr-3 text-[#4B5563]">—</span> Secure system architecture
-                  </li>
-                  <li className="flex items-start text-[16px] text-[#AAB2BF]">
-                    <span className="mr-3 text-[#4B5563]">—</span> Role-based access controls
-                  </li>
-                  <li className="flex items-start text-[16px] text-[#AAB2BF]">
-                    <span className="mr-3 text-[#4B5563]">—</span> Redundant infrastructure layers
-                  </li>
-                  <li className="flex items-start text-[16px] text-[#AAB2BF]">
-                    <span className="mr-3 text-[#4B5563]">—</span> Continuous monitoring
-                  </li>
-                  <li className="flex items-start text-[16px] text-[#AAB2BF]">
-                    <span className="mr-3 text-[#4B5563]">—</span> Ongoing optimization
-                  </li>
-                </ul>
-                
-                <p className="text-[16px] font-medium text-[#E6EAF0]">
-                  Infrastructure must support scale without introducing risk.
-                </p>
-              </div>
-            </ScrollAnimation>
+                <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {/* Block 1 */}
+                  <div className="bg-[#151A22] border border-[#2C3647] p-6 rounded-[4px]">
+                    <div className="text-[11px] text-[#7E8794] font-mono uppercase tracking-wider mb-3">Secure Architecture</div>
+                    <p className="text-[14px] text-[#AAB2BF] leading-relaxed">System design built with layered protection and isolation.</p>
+                  </div>
+                  
+                  {/* Block 2 */}
+                  <div className="bg-[#151A22] border border-[#2C3647] p-6 rounded-[4px]">
+                    <div className="text-[11px] text-[#7E8794] font-mono uppercase tracking-wider mb-3">Access Controls</div>
+                    <p className="text-[14px] text-[#AAB2BF] leading-relaxed">Granular role-based permissions across environments.</p>
+                  </div>
+                  
+                  {/* Block 3 */}
+                  <div className="bg-[#151A22] border border-[#2C3647] p-6 rounded-[4px]">
+                    <div className="text-[11px] text-[#7E8794] font-mono uppercase tracking-wider mb-3">Redundancy</div>
+                    <p className="text-[14px] text-[#AAB2BF] leading-relaxed">Multi-layer infrastructure resilience.</p>
+                  </div>
+                  
+                  {/* Block 4 */}
+                  <div className="bg-[#151A22] border border-[#2C3647] p-6 rounded-[4px]">
+                    <div className="text-[11px] text-[#7E8794] font-mono uppercase tracking-wider mb-3">Monitoring</div>
+                    <p className="text-[14px] text-[#AAB2BF] leading-relaxed">Continuous system health visibility.</p>
+                  </div>
+                  
+                  {/* Block 5 */}
+                  <div className="bg-[#151A22] border border-[#2C3647] p-6 rounded-[4px]">
+                    <div className="text-[11px] text-[#7E8794] font-mono uppercase tracking-wider mb-3">Optimization</div>
+                    <p className="text-[14px] text-[#AAB2BF] leading-relaxed">Performance and security tuning cycles.</p>
+                  </div>
+                  
+                  {/* Block 6 */}
+                  <div className="bg-[#151A22] border border-[#2C3647] p-6 rounded-[4px]">
+                    <div className="text-[11px] text-[#7E8794] font-mono uppercase tracking-wider mb-3">Infrastructure Audits</div>
+                    <p className="text-[14px] text-[#AAB2BF] leading-relaxed">Ongoing validation and review protocols.</p>
+                  </div>
+                </div>
+              </ScrollAnimation>
+
+            </div>
           </div>
         </section>
 
