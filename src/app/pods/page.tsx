@@ -8,7 +8,7 @@ import { motion } from "framer-motion";
 
 export default function PodsPage() {
   return (
-    <div className="bg-infra-black min-h-screen selection:bg-[#2C3647] selection:text-white">
+    <div className="bg-infra-black min-h-screen selection:bg-[#2C3647] selection:text-white relative overflow-x-hidden">
       <Header />
       
       <main className="pt-[80px]">
@@ -300,63 +300,65 @@ export default function PodsPage() {
         </section>
 
         {/* SECTION 5 — Structured Comparison Table */}
-        <section className="py-[120px] border-b border-[#2C3647] overflow-x-auto">
-          <div className="container px-6 mx-auto max-w-[1200px] min-w-[900px]">
+        <section className="py-[120px] border-b border-[#2C3647]">
+          <div className="container px-6 mx-auto max-w-[1200px]">
             <ScrollAnimation>
               <h2 className="text-[28px] font-semibold text-primary-text mb-[60px]">
                 Architecture Comparison
               </h2>
               
-              <div className="border border-[#2C3647] rounded-[4px] bg-[#151A22]">
-                {/* Header */}
-                <div className="grid grid-cols-4 border-b border-[#2C3647] bg-[#1B2433]">
-                  <div className="p-5 text-[12px] text-[#7E8794] font-mono uppercase tracking-wider">System Layer</div>
-                  <div className="p-5 text-[14px] font-medium text-[#E6EAF0] border-l border-[#2C3647]">Core Pod</div>
-                  <div className="p-5 text-[14px] font-medium text-[#E6EAF0] border-l border-[#2C3647]">Growth Pod</div>
-                  <div className="p-5 text-[14px] font-medium text-[#E6EAF0] border-l border-[#2C3647]">Dedicated Pod</div>
-                </div>
-                
-                {/* Rows */}
-                <div className="grid grid-cols-4 border-b border-[#2C3647]">
-                  <div className="p-5 text-[14px] text-[#AAB2BF]">Automation Depth</div>
-                  <div className="p-5 text-[14px] text-[#AAB2BF] border-l border-[#2C3647]">Basic</div>
-                  <div className="p-5 text-[14px] text-[#AAB2BF] border-l border-[#2C3647]">Advanced</div>
-                  <div className="p-5 text-[14px] text-[#AAB2BF] border-l border-[#2C3647]">Full Architecture</div>
-                </div>
-                
-                <div className="grid grid-cols-4 border-b border-[#2C3647]">
-                  <div className="p-5 text-[14px] text-[#AAB2BF]">Development Capacity</div>
-                  <div className="p-5 text-[14px] text-[#AAB2BF] border-l border-[#2C3647]">Shared Support</div>
-                  <div className="p-5 text-[14px] text-[#AAB2BF] border-l border-[#2C3647]">Custom Builds</div>
-                  <div className="p-5 text-[14px] text-[#AAB2BF] border-l border-[#2C3647]">Dedicated Capacity</div>
-                </div>
-                
-                <div className="grid grid-cols-4 border-b border-[#2C3647]">
-                  <div className="p-5 text-[14px] text-[#AAB2BF]">Performance Systems</div>
-                  <div className="p-5 text-[14px] text-[#AAB2BF] border-l border-[#2C3647]">Foundational</div>
-                  <div className="p-5 text-[14px] text-[#AAB2BF] border-l border-[#2C3647]">Advanced Tracking</div>
-                  <div className="p-5 text-[14px] text-[#AAB2BF] border-l border-[#2C3647]">Full Performance Architecture</div>
-                </div>
-                
-                <div className="grid grid-cols-4 border-b border-[#2C3647]">
-                  <div className="p-5 text-[14px] text-[#AAB2BF]">Creative Infrastructure</div>
-                  <div className="p-5 text-[14px] text-[#AAB2BF] border-l border-[#2C3647]">Workflow Systems</div>
-                  <div className="p-5 text-[14px] text-[#AAB2BF] border-l border-[#2C3647]">Production Pipelines</div>
-                  <div className="p-5 text-[14px] text-[#AAB2BF] border-l border-[#2C3647]">Integrated Creative Systems</div>
-                </div>
-                
-                <div className="grid grid-cols-4 border-b border-[#2C3647]">
-                  <div className="p-5 text-[14px] text-[#AAB2BF]">Retention Systems</div>
-                  <div className="p-5 text-[14px] text-[#AAB2BF] border-l border-[#2C3647]">Basic Automation</div>
-                  <div className="p-5 text-[14px] text-[#AAB2BF] border-l border-[#2C3647]">Lifecycle Systems</div>
-                  <div className="p-5 text-[14px] text-[#AAB2BF] border-l border-[#2C3647]">Full Retention Infrastructure</div>
-                </div>
-                
-                <div className="grid grid-cols-4">
-                  <div className="p-5 text-[14px] text-[#AAB2BF]">Operational Support</div>
-                  <div className="p-5 text-[14px] text-[#AAB2BF] border-l border-[#2C3647]">Oversight</div>
-                  <div className="p-5 text-[14px] text-[#AAB2BF] border-l border-[#2C3647]">Embedded Support</div>
-                  <div className="p-5 text-[14px] text-[#AAB2BF] border-l border-[#2C3647]">Dedicated Pod Team</div>
+              <div className="w-full overflow-x-auto pb-4">
+                <div className="min-w-[800px] border border-[#2C3647] rounded-[4px] bg-[#151A22]">
+                  {/* Header */}
+                  <div className="grid grid-cols-4 border-b border-[#2C3647] bg-[#1B2433]">
+                    <div className="p-5 text-[12px] text-[#7E8794] font-mono uppercase tracking-wider">System Layer</div>
+                    <div className="p-5 text-[14px] font-medium text-[#E6EAF0] border-l border-[#2C3647]">Core Pod</div>
+                    <div className="p-5 text-[14px] font-medium text-[#E6EAF0] border-l border-[#2C3647]">Growth Pod</div>
+                    <div className="p-5 text-[14px] font-medium text-[#E6EAF0] border-l border-[#2C3647]">Dedicated Pod</div>
+                  </div>
+                  
+                  {/* Rows */}
+                  <div className="grid grid-cols-4 border-b border-[#2C3647]">
+                    <div className="p-5 text-[14px] text-[#AAB2BF]">Automation Depth</div>
+                    <div className="p-5 text-[14px] text-[#AAB2BF] border-l border-[#2C3647]">Basic</div>
+                    <div className="p-5 text-[14px] text-[#AAB2BF] border-l border-[#2C3647]">Advanced</div>
+                    <div className="p-5 text-[14px] text-[#AAB2BF] border-l border-[#2C3647]">Full Architecture</div>
+                  </div>
+                  
+                  <div className="grid grid-cols-4 border-b border-[#2C3647]">
+                    <div className="p-5 text-[14px] text-[#AAB2BF]">Development Capacity</div>
+                    <div className="p-5 text-[14px] text-[#AAB2BF] border-l border-[#2C3647]">Shared Support</div>
+                    <div className="p-5 text-[14px] text-[#AAB2BF] border-l border-[#2C3647]">Custom Builds</div>
+                    <div className="p-5 text-[14px] text-[#AAB2BF] border-l border-[#2C3647]">Dedicated Capacity</div>
+                  </div>
+                  
+                  <div className="grid grid-cols-4 border-b border-[#2C3647]">
+                    <div className="p-5 text-[14px] text-[#AAB2BF]">Performance Systems</div>
+                    <div className="p-5 text-[14px] text-[#AAB2BF] border-l border-[#2C3647]">Foundational</div>
+                    <div className="p-5 text-[14px] text-[#AAB2BF] border-l border-[#2C3647]">Advanced Tracking</div>
+                    <div className="p-5 text-[14px] text-[#AAB2BF] border-l border-[#2C3647]">Full Performance Architecture</div>
+                  </div>
+                  
+                  <div className="grid grid-cols-4 border-b border-[#2C3647]">
+                    <div className="p-5 text-[14px] text-[#AAB2BF]">Creative Infrastructure</div>
+                    <div className="p-5 text-[14px] text-[#AAB2BF] border-l border-[#2C3647]">Workflow Systems</div>
+                    <div className="p-5 text-[14px] text-[#AAB2BF] border-l border-[#2C3647]">Production Pipelines</div>
+                    <div className="p-5 text-[14px] text-[#AAB2BF] border-l border-[#2C3647]">Integrated Creative Systems</div>
+                  </div>
+                  
+                  <div className="grid grid-cols-4 border-b border-[#2C3647]">
+                    <div className="p-5 text-[14px] text-[#AAB2BF]">Retention Systems</div>
+                    <div className="p-5 text-[14px] text-[#AAB2BF] border-l border-[#2C3647]">Basic Automation</div>
+                    <div className="p-5 text-[14px] text-[#AAB2BF] border-l border-[#2C3647]">Lifecycle Systems</div>
+                    <div className="p-5 text-[14px] text-[#AAB2BF] border-l border-[#2C3647]">Full Retention Infrastructure</div>
+                  </div>
+                  
+                  <div className="grid grid-cols-4">
+                    <div className="p-5 text-[14px] text-[#AAB2BF]">Operational Support</div>
+                    <div className="p-5 text-[14px] text-[#AAB2BF] border-l border-[#2C3647]">Oversight</div>
+                    <div className="p-5 text-[14px] text-[#AAB2BF] border-l border-[#2C3647]">Embedded Support</div>
+                    <div className="p-5 text-[14px] text-[#AAB2BF] border-l border-[#2C3647]">Dedicated Pod Team</div>
+                  </div>
                 </div>
               </div>
             </ScrollAnimation>

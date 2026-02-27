@@ -106,7 +106,7 @@ export default function PracticePage() {
   };
 
   return (
-    <div className="bg-infra-black min-h-screen selection:bg-[#2C3647] selection:text-white">
+    <div className="bg-infra-black min-h-screen selection:bg-[#2C3647] selection:text-white relative overflow-x-hidden">
       <Header />
       
       <main className="pt-[80px]">
@@ -165,7 +165,7 @@ export default function PracticePage() {
               transition={{ duration: 0.4, delay: 0.3, ease: "easeOut" }}
             >
               <Link href="/assessment">
-                <Button className="bg-[#E6EAF0] hover:bg-[#D0D6E0] text-[#0E1116] px-8 h-12 rounded-[4px] font-medium shadow-none border-none transition-colors duration-200">
+                <Button className="bg-accent-highlight hover:bg-accent-core text-white px-8 h-12 rounded-[4px] font-medium shadow-none border-none transition-colors duration-200">
                   Request Infrastructure Assessment
                 </Button>
               </Link>
@@ -349,11 +349,11 @@ export default function PracticePage() {
               
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                 <Link href="/assessment" className="w-full sm:w-auto">
-                  <Button className="w-full bg-[#E6EAF0] hover:bg-[#D0D6E0] text-[#0E1116] px-8 h-12 rounded-[4px] font-medium shadow-none border-none transition-colors duration-200">
+                  <Button className="w-full bg-accent-highlight hover:bg-accent-core text-white px-8 h-12 rounded-[4px] font-medium shadow-none border-none transition-colors duration-200">
                     Request Infrastructure Assessment
                   </Button>
                 </Link>
-                <Button variant="outline" className="w-full sm:w-auto bg-transparent border-[#2C3647] text-[#E6EAF0] hover:bg-[#1B2433] px-8 h-12 rounded-[4px] font-medium shadow-none transition-colors duration-200">
+                <Button variant="outline" className="w-full sm:w-auto bg-transparent border border-[#2C3647] hover:border-[#3A4659] hover:bg-[#141C2B] text-[#E2E8F0] px-8 h-12 rounded-[4px] font-medium shadow-none transition-colors duration-200">
                   Schedule Infrastructure Consultation
                 </Button>
               </div>
