@@ -48,9 +48,11 @@ export const Footer = () => {
         </div>
         <div className="flex flex-col items-center justify-between py-6 border-t sm:flex-row border-section-divider">
           <p className="text-sm text-muted-text">&copy; {new Date().getFullYear()} Underpyne. All rights reserved.</p>
-          <div className="flex gap-6 mt-4 sm:mt-0">
-            <a href="#" className="text-sm text-muted-text hover:text-primary-text transition-colors">Privacy Policy</a>
-            <a href="#" className="text-sm text-muted-text hover:text-primary-text transition-colors">Terms of Service</a>
+          <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 mt-4 sm:mt-0">
+            <Link href="/privacy" className="text-sm text-muted-text hover:text-primary-text transition-colors">Privacy Policy</Link>
+            <Link href="/terms" className="text-sm text-muted-text hover:text-primary-text transition-colors">Terms of Service</Link>
+            <Link href="/cookies" className="text-sm text-muted-text hover:text-primary-text transition-colors">Cookie Policy</Link>
+            <Link href="/disclaimer" className="text-sm text-muted-text hover:text-primary-text transition-colors">Website Disclaimer</Link>
           </div>
         </div>
       </div>
