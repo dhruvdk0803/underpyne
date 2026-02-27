@@ -411,43 +411,62 @@ export default function PodsPage() {
         </section>
 
         {/* SECTION 7 — Deployment Timeline */}
-        <section className="py-[120px] border-b border-[#2C3647] bg-[#151A22]">
+        <section className="py-[96px] border-b border-[#2C3647] bg-[#151A22]">
           <div className="container px-6 mx-auto max-w-[1100px]">
-            <ScrollAnimation>
-              <div className="max-w-[680px] mb-[80px]">
+            <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.2fr] gap-[60px] lg:gap-[100px]">
+              
+              {/* Left Column */}
+              <ScrollAnimation>
+                <div className="text-[12px] text-[#7E8794] font-mono uppercase tracking-wider mb-4">
+                  Deployment Model
+                </div>
                 <h2 className="text-[28px] font-semibold text-primary-text mb-6">
                   Deployment Timeline
                 </h2>
-                <div className="space-y-2 text-[16px] text-[#AAB2BF] leading-relaxed">
+                <div className="space-y-4 text-[16px] text-[#AAB2BF] leading-relaxed">
                   <p>Pods are deployed within 2–6 weeks depending on scope.</p>
                   <p>Initial infrastructure becomes operational upon deployment.</p>
-                  <p className="text-[#E6EAF0] font-medium mt-4">Continuous optimization begins immediately.</p>
+                  <p className="text-[#E6EAF0] font-medium text-[18px] mt-2">
+                    Continuous optimization begins immediately.
+                  </p>
                 </div>
-              </div>
-              
-              {/* Desktop Timeline */}
-              <div className="relative hidden md:block">
-                <div className="absolute top-[5px] left-[12.5%] right-[12.5%] h-px bg-[#2C3647]" />
-                <div className="relative z-10 grid grid-cols-4 gap-4 text-center">
-                  {['Assessment', 'Architecture', 'Deployment', 'Optimization'].map((step, i) => (
-                    <div key={i} className="flex flex-col items-center">
-                      <div className="w-3 h-3 bg-[#4B5563] rounded-[2px] mb-4" />
-                      <span className="text-[12px] text-[#AAB2BF] font-mono uppercase tracking-wider">{step}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
+              </ScrollAnimation>
 
-              {/* Mobile Timeline */}
-              <div className="md:hidden space-y-8 pl-4 border-l border-[#2C3647] ml-2">
-                {['Assessment', 'Architecture', 'Deployment', 'Optimization'].map((step, i) => (
-                  <div key={i} className="relative">
-                    <div className="absolute -left-[21px] top-1.5 w-2.5 h-2.5 bg-[#4B5563] rounded-[2px]" />
-                    <span className="text-[13px] text-[#AAB2BF] font-mono uppercase tracking-wider">{step}</span>
-                  </div>
+              {/* Right Column */}
+              <div className="relative flex flex-col gap-8">
+                {/* Thin connector line */}
+                <div className="absolute left-[5px] top-[5px] bottom-[5px] w-px bg-[#2C3647]" />
+
+                {[
+                  { num: "01", title: "Assessment", desc: "Operational audit and infrastructure mapping.", time: "(Week 1)", isLast: false },
+                  { num: "02", title: "Architecture", desc: "Backend systems design and automation blueprinting.", time: "(Week 2–3)", isLast: false },
+                  { num: "03", title: "Deployment", desc: "Infrastructure integration and system activation.", time: "(Week 3–6 depending on scope)", isLast: false },
+                  { num: "04", title: "Optimization", desc: "Continuous refinement and operational tuning.", time: "(Ongoing)", isLast: true },
+                ].map((phase, i) => (
+                  <ScrollAnimation key={i} delay={i * 0.1}>
+                    <div className="relative flex items-start gap-6">
+                      {/* Node */}
+                      <div className={`relative z-10 w-3 h-3 mt-1.5 shrink-0 border border-[#4B5563] ${phase.isLast ? 'bg-[#4B5563]' : 'bg-[#151A22]'}`} />
+
+                      {/* Content */}
+                      <div className="flex flex-col">
+                        <div className="flex items-baseline gap-3 mb-1">
+                          <span className="text-[12px] text-[#7E8794] font-mono uppercase tracking-wider">Phase {phase.num}</span>
+                          <span className="text-[16px] font-medium text-[#E6EAF0]">— {phase.title}</span>
+                        </div>
+                        <p className="text-[15px] text-[#AAB2BF] leading-relaxed mb-1">
+                          {phase.desc}
+                        </p>
+                        <span className="text-[13px] text-[#7E8794] font-mono">
+                          {phase.time}
+                        </span>
+                      </div>
+                    </div>
+                  </ScrollAnimation>
                 ))}
               </div>
-            </ScrollAnimation>
+
+            </div>
           </div>
         </section>
 
