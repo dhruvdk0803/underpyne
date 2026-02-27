@@ -29,7 +29,7 @@ export const Footer = () => {
               <ul className="mt-4 space-y-3 text-sm">
                 <li><Link href="/about" className="text-muted-text hover:text-primary-text transition-colors">About</Link></li>
                 <li><Link href="/security" className="text-muted-text hover:text-primary-text transition-colors">Security</Link></li>
-                <li><Link href="/assessment" className="text-muted-text hover:text-primary-text transition-colors">Assessment</Link></li>
+                <li><Link href="/contact" className="text-muted-text hover:text-primary-text transition-colors">Contact</Link></li>
               </ul>
             </div>
             <div className="col-span-2">
