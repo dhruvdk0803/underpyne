@@ -1,23 +1,15 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { StepProps } from "./types";
 
 export const OperationsStep = ({ formData, setFormData, onNext, onPrev }: StepProps) => {
   return (
-    <motion.div
-      key="step2"
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -10 }}
-      transition={{ duration: 0.3 }}
-      className="flex-grow flex flex-col"
-    >
+    <div className="flex-grow flex flex-col w-full">
       <div className="space-y-8 flex-grow">
         <div className="space-y-3">
           <label className="text-[13px] text-[#AAB2BF] font-medium">Automation Usage</label>
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             {["Structured", "Partial", "Minimal"].map((opt) => (
               <button
                 key={opt}
@@ -36,7 +28,7 @@ export const OperationsStep = ({ formData, setFormData, onNext, onPrev }: StepPr
 
         <div className="space-y-3">
           <label className="text-[13px] text-[#AAB2BF] font-medium">Internal Development</label>
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             {["Dedicated", "Limited", "None"].map((opt) => (
               <button
                 key={opt}
@@ -79,7 +71,8 @@ export const OperationsStep = ({ formData, setFormData, onNext, onPrev }: StepPr
         </div>
       </div>
 
-      <div className="mt-10 pt-6 border-t border-[#2C3647] flex items-center justify-between">
+      {/* Desktop Footer */}
+      <div className="hidden md:flex mt-10 pt-6 border-t border-[#2C3647] items-center justify-between">
         <span className="text-[12px] text-[#7E8794] font-mono">Phase 2: Operational Friction</span>
         <div className="flex gap-3">
           <Button variant="outline" onClick={onPrev} className="bg-transparent border-[#2C3647] text-[#AAB2BF] hover:bg-[#1B2433] hover:text-white px-4 h-10 rounded-[4px] shadow-none">
@@ -90,6 +83,6 @@ export const OperationsStep = ({ formData, setFormData, onNext, onPrev }: StepPr
           </Button>
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 };

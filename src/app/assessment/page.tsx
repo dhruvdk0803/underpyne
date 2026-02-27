@@ -21,7 +21,7 @@ export default function AssessmentPage() {
   };
 
   return (
-    <div className="bg-infra-black min-h-screen selection:bg-[#2C3647] selection:text-white relative">
+    <div className="bg-infra-black min-h-screen selection:bg-[#2C3647] selection:text-white relative overflow-x-hidden">
       <Header />
       
       {/* Subtle Page Dimming Overlay */}
@@ -151,9 +151,9 @@ export default function AssessmentPage() {
         </section>
 
         {/* SECTION 3 — Operational Diagnostic Console */}
-        <section ref={formRef} className="relative z-40 py-[120px] border-b border-[#2C3647] bg-[#0A0C10]">
-          <div className="container px-6 mx-auto max-w-[720px]">
-            <div className="mb-8 text-center">
+        <section ref={formRef} className="relative z-40 py-[80px] md:py-[120px] border-b border-[#2C3647] bg-[#0A0C10]">
+          <div className="w-full md:container md:px-6 mx-auto max-w-[720px]">
+            <div className="mb-6 md:mb-8 text-center px-5 md:px-0">
               <h2 className="text-[20px] font-semibold text-primary-text">Operational Diagnostic Console</h2>
             </div>
             <AssessmentForm />

@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -8,14 +7,7 @@ import { StepProps } from "./types";
 
 export const ContactStep = ({ formData, setFormData, onPrev, onSubmit }: StepProps) => {
   return (
-    <motion.div
-      key="step4"
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -10 }}
-      transition={{ duration: 0.3 }}
-      className="flex-grow flex flex-col"
-    >
+    <div className="flex-grow flex flex-col w-full">
       <div className="space-y-6 flex-grow">
         <div className="space-y-2">
           <label className="text-[13px] text-[#AAB2BF] font-medium">Name</label>
@@ -62,7 +54,8 @@ export const ContactStep = ({ formData, setFormData, onPrev, onSubmit }: StepPro
         </div>
       </div>
 
-      <div className="mt-10 pt-6 border-t border-[#2C3647] flex items-center justify-between">
+      {/* Desktop Footer */}
+      <div className="hidden md:flex mt-10 pt-6 border-t border-[#2C3647] items-center justify-between">
         <Button variant="outline" onClick={onPrev} className="bg-transparent border-[#2C3647] text-[#AAB2BF] hover:bg-[#1B2433] hover:text-white px-4 h-10 rounded-[4px] shadow-none">
           Back
         </Button>
@@ -70,6 +63,6 @@ export const ContactStep = ({ formData, setFormData, onPrev, onSubmit }: StepPro
           Submit Diagnostic
         </Button>
       </div>
-    </motion.div>
+    </div>
   );
 };

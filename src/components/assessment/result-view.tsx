@@ -12,7 +12,7 @@ export const ResultView = ({ efficiencyScore }: ResultViewProps) => {
       initial={{ opacity: 0, scale: 0.98 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.5, ease: "easeOut" }}
-      className="border border-[#2C3647] bg-[#151A22] rounded-[4px] p-8 md:p-12 text-center shadow-[0_8px_30px_rgba(0,0,0,0.4)]"
+      className="md:border md:border-[#2C3647] bg-[#151A22] md:rounded-[4px] p-6 md:p-12 text-center md:shadow-[0_8px_30px_rgba(0,0,0,0.4)]"
     >
       <div className="w-12 h-12 border border-[#4B5563] bg-[#0E1116] rounded-[4px] flex items-center justify-center mx-auto mb-6">
         <div className="w-2 h-2 bg-[#E6EAF0] rounded-sm" />
