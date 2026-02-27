@@ -240,7 +240,7 @@ export default function CareersPage() {
               
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                 <Link href="/contact" className="w-full sm:w-auto">
-                  <Button className="w-full bg-[#E6EAF0] hover:bg-[#D0D6E0] text-[#0E1116] px-8 h-12 rounded-[4px] font-medium shadow-none border-none transition-colors duration-200">
+                  <Button className="w-full bg-accent-highlight hover:bg-accent-core text-white px-8 h-12 rounded-[4px] font-medium shadow-none border-none transition-colors duration-200">
                     Submit Application
                   </Button>
                 </Link>
