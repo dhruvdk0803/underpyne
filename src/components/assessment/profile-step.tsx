@@ -61,7 +61,7 @@ export const ProfileStep = ({ formData, setFormData, onNext }: StepProps) => {
               <SelectValue placeholder="Select range" />
             </SelectTrigger>
             <SelectContent className="bg-[#151A22] border-[#2C3647] text-[#E6EAF0]">
-              <SelectItem value="<1M">< $1M ARR</SelectItem>
+              <SelectItem value="under-1m">{"< $1M ARR"}</SelectItem>
               <SelectItem value="1M-3M">$1M – $3M ARR</SelectItem>
               <SelectItem value="3M-10M">$3M – $10M ARR</SelectItem>
               <SelectItem value="10M+">$10M+ ARR</SelectItem>
