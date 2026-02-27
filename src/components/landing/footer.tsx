@@ -2,6 +2,7 @@
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import Link from "next/link";
 
 export const Footer = () => {
   return (
@@ -9,26 +10,26 @@ export const Footer = () => {
       <div className="container px-4 mx-auto max-w-[1100px] relative z-10">
         <div className="grid gap-12 py-16 md:grid-cols-12">
           <div className="md:col-span-4 flex flex-col items-start">
-            <a href="#" className="text-2xl font-semibold tracking-tight text-primary-text mb-2">
+            <Link href="/" className="text-2xl font-semibold tracking-tight text-primary-text mb-2">
               Underpyne
-            </a>
+            </Link>
             <p className="text-sm text-muted-text">Infrastructure for Scale.</p>
           </div>
           <div className="grid grid-cols-2 gap-8 md:col-span-8 md:grid-cols-4">
             <div>
               <h4 className="text-sm font-semibold text-primary-text">Model</h4>
               <ul className="mt-4 space-y-3 text-sm">
-                <li><a href="#" className="text-muted-text hover:text-primary-text transition-colors">Capabilities</a></li>
-                <li><a href="#" className="text-muted-text hover:text-primary-text transition-colors">Process</a></li>
-                <li><a href="#" className="text-muted-text hover:text-primary-text transition-colors">Snapshot</a></li>
+                <li><Link href="/architecture" className="text-muted-text hover:text-primary-text transition-colors">Architecture</Link></li>
+                <li><Link href="/pods" className="text-muted-text hover:text-primary-text transition-colors">Pods</Link></li>
+                <li><Link href="/practice" className="text-muted-text hover:text-primary-text transition-colors">Practice</Link></li>
               </ul>
             </div>
             <div>
               <h4 className="text-sm font-semibold text-primary-text">Company</h4>
               <ul className="mt-4 space-y-3 text-sm">
-                <li><a href="#" className="text-muted-text hover:text-primary-text transition-colors">About</a></li>
-                <li><a href="#" className="text-muted-text hover:text-primary-text transition-colors">Careers</a></li>
-                <li><a href="#" className="text-muted-text hover:text-primary-text transition-colors">Contact</a></li>
+                <li><Link href="/about" className="text-muted-text hover:text-primary-text transition-colors">About</Link></li>
+                <li><Link href="/security" className="text-muted-text hover:text-primary-text transition-colors">Security</Link></li>
+                <li><Link href="/assessment" className="text-muted-text hover:text-primary-text transition-colors">Assessment</Link></li>
               </ul>
             </div>
             <div className="col-span-2">
