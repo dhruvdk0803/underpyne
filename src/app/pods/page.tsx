@@ -411,56 +411,77 @@ export default function PodsPage() {
         </section>
 
         {/* SECTION 7 — Deployment Timeline */}
-        <section className="py-[96px] border-b border-[#2C3647] bg-[#151A22]">
+        <section className="py-[80px] border-b border-[#2C3647] bg-[#151A22]">
           <div className="container px-6 mx-auto max-w-[1100px]">
-            <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.2fr] gap-[60px] lg:gap-[100px]">
+            <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.2fr] gap-[60px] lg:gap-[100px] items-start">
               
               {/* Left Column */}
               <ScrollAnimation>
+                <div className="w-8 h-px bg-[#3A4659] mb-6" />
                 <div className="text-[12px] text-[#7E8794] font-mono uppercase tracking-wider mb-4">
                   Deployment Model
                 </div>
-                <h2 className="text-[28px] font-semibold text-primary-text mb-6">
-                  Deployment Timeline
-                </h2>
-                <div className="space-y-4 text-[16px] text-[#AAB2BF] leading-relaxed">
+                
+                <div className="flex items-center gap-6 mb-6">
+                  <h2 className="text-[28px] font-semibold text-primary-text whitespace-nowrap">
+                    Deployment Timeline
+                  </h2>
+                  {/* Horizontal Guide Line */}
+                  <div className="hidden lg:block h-px bg-[#2C3647] flex-grow translate-y-[2px]" />
+                </div>
+                
+                <div className="space-y-4 text-[15px] text-[#AAB2BF] leading-relaxed max-w-[420px]">
                   <p>Pods are deployed within 2–6 weeks depending on scope.</p>
                   <p>Initial infrastructure becomes operational upon deployment.</p>
-                  <p className="text-[#E6EAF0] font-medium text-[18px] mt-2">
+                  <p className="text-[#E6EAF0] font-medium text-[16px] mt-4">
                     Continuous optimization begins immediately.
                   </p>
                 </div>
               </ScrollAnimation>
 
               {/* Right Column */}
-              <div className="relative flex flex-col gap-8">
-                {/* Thin connector line */}
-                <div className="absolute left-[5px] top-[5px] bottom-[5px] w-px bg-[#2C3647]" />
+              <div className="relative flex flex-col mt-2 lg:mt-0">
+                {/* Base Spine */}
+                <div className="absolute left-[5px] top-[-24px] bottom-[-24px] w-[2px] bg-[#232A35]" />
 
                 {[
-                  { num: "01", title: "Assessment", desc: "Operational audit and infrastructure mapping.", time: "(Week 1)", isLast: false },
-                  { num: "02", title: "Architecture", desc: "Backend systems design and automation blueprinting.", time: "(Week 2–3)", isLast: false },
-                  { num: "03", title: "Deployment", desc: "Infrastructure integration and system activation.", time: "(Week 3–6 depending on scope)", isLast: false },
-                  { num: "04", title: "Optimization", desc: "Continuous refinement and operational tuning.", time: "(Ongoing)", isLast: true },
-                ].map((phase, i) => (
-                  <ScrollAnimation key={i} delay={i * 0.1}>
-                    <div className="relative flex items-start gap-6">
-                      {/* Node */}
-                      <div className={`relative z-10 w-3 h-3 mt-1.5 shrink-0 border border-[#4B5563] ${phase.isLast ? 'bg-[#4B5563]' : 'bg-[#151A22]'}`} />
+                  { num: "01", title: "Assessment", desc: "Operational audit and infrastructure mapping.", time: "(Week 1)" },
+                  { num: "02", title: "Architecture", desc: "Backend systems design and automation blueprinting.", time: "(Week 2–3)" },
+                  { num: "03", title: "Deployment", desc: "Infrastructure integration and system activation.", time: "(Week 3–6 depending on scope)" },
+                  { num: "04", title: "Optimization", desc: "Continuous refinement and operational tuning.", time: "(Ongoing)" },
+                ].map((phase, i, arr) => (
+                  <ScrollAnimation key={i} delay={i * 0.15} className="relative flex items-start gap-8 pb-12 last:pb-0 group">
+                    
+                    {/* Active Spine Segment (draws from this node to the next) */}
+                    {i < arr.length - 1 && (
+                      <motion.div
+                        initial={{ scaleY: 0 }}
+                        whileInView={{ scaleY: 1 }}
+                        viewport={{ once: true, margin: "-20% 0px -20% 0px" }}
+                        transition={{ duration: 0.6, delay: 0.2, ease: "easeInOut" }}
+                        className="absolute left-[5px] top-[14px] bottom-0 w-[2px] bg-[#3A4659] origin-top"
+                      />
+                    )}
 
-                      {/* Content */}
-                      <div className="flex flex-col">
-                        <div className="flex items-baseline gap-3 mb-1">
-                          <span className="text-[12px] text-[#7E8794] font-mono uppercase tracking-wider">Phase {phase.num}</span>
-                          <span className="text-[16px] font-medium text-[#E6EAF0]">— {phase.title}</span>
-                        </div>
-                        <p className="text-[15px] text-[#AAB2BF] leading-relaxed mb-1">
-                          {phase.desc}
-                        </p>
-                        <span className="text-[13px] text-[#7E8794] font-mono">
-                          {phase.time}
-                        </span>
-                      </div>
+                    {/* Node */}
+                    <motion.div
+                      initial={{ backgroundColor: "#151A22", borderColor: "#3A4659" }}
+                      whileInView={{ backgroundColor: "#4B5563", borderColor: "#4B5563" }}
+                      viewport={{ once: true, margin: "-20% 0px -20% 0px" }}
+                      transition={{ duration: 0.3 }}
+                      className="relative z-10 w-3 h-3 mt-1.5 shrink-0 border-[2px]"
+                    />
+
+                    {/* Content */}
+                    <div className="flex flex-col pt-0">
+                      <span className="text-[10px] text-[#7E8794] font-mono uppercase tracking-wider mb-1.5 block">Phase {phase.num}</span>
+                      <span className="text-[16px] font-semibold text-[#E6EAF0] mb-3 block">{phase.title}</span>
+                      <p className="text-[14px] text-[#AAB2BF] leading-relaxed mb-1.5">
+                        {phase.desc}
+                      </p>
+                      <span className="text-[12px] text-[#6B7280] font-mono block">
+                        {phase.time}
+                      </span>
                     </div>
                   </ScrollAnimation>
                 ))}
