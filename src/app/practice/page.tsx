@@ -98,6 +98,39 @@ const caseStudies = [
   }
 ];
 
+const patterns = [
+  {
+    num: "01",
+    title: "Delivery Ceilings at 10–20 Active Clients",
+    body: "As client volume increases, operational coordination complexity rises faster than delivery systems can support.",
+    impact: "Execution strain + hiring pressure"
+  },
+  {
+    num: "02",
+    title: "Hiring Scales Cost Before Efficiency",
+    body: "Adding headcount to solve delivery bottlenecks increases fixed costs and coordination overhead before yielding operational leverage.",
+    impact: "Margin compression + onboarding drag"
+  },
+  {
+    num: "03",
+    title: "Manual Reporting Consumes Capacity",
+    body: "High-value team members spend disproportionate hours aggregating data rather than executing strategic client work.",
+    impact: "Reduced output + delayed insights"
+  },
+  {
+    num: "04",
+    title: "Automation Gaps Reduce Speed",
+    body: "Fragmented toolchains and manual handoffs create friction, slowing down campaign deployment and asset delivery.",
+    impact: "Slower execution + higher error rates"
+  },
+  {
+    num: "05",
+    title: "Infrastructure Increases Leverage",
+    body: "Deploying structured backend systems allows existing teams to manage higher client volumes without proportional effort.",
+    impact: "Scalable capacity + margin expansion"
+  }
+];
+
 export default function PracticePage() {
   const [activeCaseId, setActiveCaseId] = useState<string | null>(null);
 
@@ -304,38 +337,54 @@ export default function PracticePage() {
 
         {/* SECTION 4 — PATTERN RECOGNITION BLOCK */}
         <section className="py-[120px] border-b border-[#2C3647]">
-          <div className="container px-6 mx-auto max-w-[1000px]">
-            <ScrollAnimation>
-              <h2 className="text-[24px] font-semibold text-[#E6EAF0] mb-6">
-                Common Patterns We See
-              </h2>
-              <p className="text-[16px] text-[#AAB2BF] mb-10 max-w-[600px]">
-                Across agencies, similar structural constraints emerge.
-              </p>
-              
-              <ul className="space-y-6">
-                <li className="text-[16px] text-[#AAB2BF] flex items-start">
-                  <span className="mr-4 text-[#4B5563]">•</span>
-                  Delivery ceilings appear at 10–20 active clients
-                </li>
-                <li className="text-[16px] text-[#AAB2BF] flex items-start">
-                  <span className="mr-4 text-[#4B5563]">•</span>
-                  Hiring increases fixed cost before efficiency improves
-                </li>
-                <li className="text-[16px] text-[#AAB2BF] flex items-start">
-                  <span className="mr-4 text-[#4B5563]">•</span>
-                  Manual reporting consumes operational capacity
-                </li>
-                <li className="text-[16px] text-[#AAB2BF] flex items-start">
-                  <span className="mr-4 text-[#4B5563]">•</span>
-                  Lack of automation reduces execution speed
-                </li>
-                <li className="text-[16px] text-[#AAB2BF] flex items-start">
-                  <span className="mr-4 text-[#4B5563]">•</span>
-                  Infrastructure increases leverage across teams
-                </li>
-              </ul>
+          <div className="container px-6 mx-auto max-w-[1100px]">
+            <ScrollAnimation yOffset={8}>
+              <div className="mb-[60px] md:mb-[80px] max-w-[720px]">
+                <div className="text-[12px] text-[#7E8794] font-mono uppercase tracking-wider mb-4">
+                  Structural Analysis
+                </div>
+                <h2 className="text-[28px] md:text-[36px] font-semibold text-[#E6EAF0] mb-5 tracking-tight leading-[1.2]">
+                  Common Operational Patterns Across Scaling Agencies
+                </h2>
+                <p className="text-[16px] md:text-[18px] text-[#AAB2BF] leading-relaxed">
+                  Across agencies, similar infrastructure constraints emerge during growth phases.
+                </p>
+              </div>
             </ScrollAnimation>
+
+            <div className="relative pl-5 md:pl-8">
+              {/* Structural Spine */}
+              <div className="absolute left-0 top-2 bottom-2 w-px bg-[#2C3647]" />
+              
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+                {patterns.map((pattern, index) => (
+                  <ScrollAnimation key={pattern.num} delay={index * 0.08} yOffset={8}>
+                    <div className="group relative bg-[#161E2B] border border-[#2C3647] hover:border-[#4B5563] rounded-[10px] p-[28px] md:p-[32px] transition-colors duration-300 flex flex-col h-full">
+                      <div className="text-[11px] text-[#7E8794] font-mono uppercase tracking-wider mb-6">
+                        Pattern {pattern.num}
+                      </div>
+                      
+                      <div className="flex items-start gap-4 mb-4">
+                        <div className="w-2 h-2 mt-1.5 bg-[#4B5563] group-hover:bg-[#3A5CCC] transition-colors duration-300 shrink-0 rounded-[1px]" />
+                        <h3 className="text-[18px] font-medium text-[#E6EAF0] leading-snug">
+                          {pattern.title}
+                        </h3>
+                      </div>
+                      
+                      <p className="text-[15px] text-[#AAB2BF] leading-relaxed mb-8 flex-grow pl-6">
+                        {pattern.body}
+                      </p>
+                      
+                      <div className="pt-5 border-t border-[#2C3647] ml-6">
+                        <span className="text-[12px] text-[#7E8794] font-mono">
+                          Impact: <span className="text-[#AAB2BF]">{pattern.impact}</span>
+                        </span>
+                      </div>
+                    </div>
+                  </ScrollAnimation>
+                ))}
+              </div>
+            </div>
           </div>
         </section>
 
