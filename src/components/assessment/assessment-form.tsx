@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { useRef, useState } from "react";
+import { AnimatePresence, motion, useInView } from "framer-motion";
 import { AssessmentFormData } from "./types";
 import { ProfileStep } from "./profile-step";
 import { OperationsStep } from "./operations-step";
@@ -32,6 +32,10 @@ export const AssessmentForm = () => {
   const [direction, setDirection] = useState(0);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [efficiencyScore, setEfficiencyScore] = useState(0);
+
+  const containerRef = useRef<HTMLDivElement>(null);
+  // Only show the sticky footer when the form is actually in the viewport
+  const isInView = useInView(containerRef, { margin: "-10% 0px -10% 0px" });
 
   const [formData, setFormData] = useState<AssessmentFormData>({
     agencySize: "",
@@ -79,7 +83,10 @@ export const AssessmentForm = () => {
   }
 
   return (
-    <div className="w-full md:border md:border-[#2C3647] md:bg-[#151A22] md:rounded-[4px] overflow-hidden md:shadow-[0_8px_30px_rgba(0,0,0,0.4)]">
+    <div 
+      ref={containerRef}
+      className="w-full md:border md:border-[#2C3647] md:bg-[#151A22] md:rounded-[4px] overflow-hidden md:shadow-[0_8px_30px_rgba(0,0,0,0.4)]"
+    >
       
       {/* Desktop Progress Bar (Hidden on Mobile) */}
       <div className="hidden md:flex items-center border-b border-[#2C3647] bg-[#0E1116]">
@@ -153,24 +160,34 @@ export const AssessmentForm = () => {
         </AnimatePresence>
       </div>
 
-      {/* Mobile Sticky Footer (Hidden on Desktop) */}
-      <div className="md:hidden fixed bottom-0 left-0 w-full p-4 pb-6 bg-[#0E1116] border-t border-[#2C3647] z-50 flex gap-3">
-        {step > 1 && (
-          <Button 
-            variant="outline" 
-            onClick={handlePrev} 
-            className="bg-transparent border-[#2C3647] text-[#AAB2BF] hover:bg-[#1B2433] hover:text-white px-5 h-12 rounded-[4px] shadow-none"
+      {/* Mobile Sticky Footer (Hidden on Desktop) - Only visible when form is in view */}
+      <AnimatePresence>
+        {isInView && (
+          <motion.div 
+            initial={{ y: "100%" }}
+            animate={{ y: 0 }}
+            exit={{ y: "100%" }}
+            transition={{ duration: 0.3, ease: "easeOut" }}
+            className="md:hidden fixed bottom-0 left-0 w-full p-4 pb-6 bg-[#0E1116] border-t border-[#2C3647] z-50 flex gap-3"
           >
-            Back
-          </Button>
+            {step > 1 && (
+              <Button 
+                variant="outline" 
+                onClick={handlePrev} 
+                className="bg-transparent border-[#2C3647] text-[#AAB2BF] hover:bg-[#1B2433] hover:text-white px-5 h-12 rounded-[4px] shadow-none"
+              >
+                Back
+              </Button>
+            )}
+            <Button 
+              onClick={step === 4 ? handleSubmit : handleNext} 
+              className="flex-1 bg-[#E6EAF0] hover:bg-white text-[#0E1116] h-12 rounded-[4px] font-medium shadow-none border-none"
+            >
+              {step === 4 ? "Submit Diagnostic" : "Next"}
+            </Button>
+          </motion.div>
         )}
-        <Button 
-          onClick={step === 4 ? handleSubmit : handleNext} 
-          className="flex-1 bg-[#E6EAF0] hover:bg-white text-[#0E1116] h-12 rounded-[4px] font-medium shadow-none border-none"
-        >
-          {step === 4 ? "Submit Diagnostic" : "Next"}
-        </Button>
-      </div>
+      </AnimatePresence>
 
     </div>
   );
