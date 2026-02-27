@@ -29,8 +29,8 @@ export const MaturityStep = ({ formData, setFormData, onNext, onPrev }: StepProp
 
         {[
           { key: "automation", label: "Automation depth" },
-          { key: "reporting", label: "Reporting systems" },
-          { key: "tooling", label: "Internal tooling" },
+          { key: "reporting", label: "Reporting clarity" },
+          { key: "tooling", label: "Internal tooling sophistication" },
           { key: "predictability", label: "Delivery predictability" },
         ].map((metric) => (
           <div key={metric.key} className="space-y-3">
@@ -55,13 +55,13 @@ export const MaturityStep = ({ formData, setFormData, onNext, onPrev }: StepProp
       </div>
 
       <div className="mt-10 pt-6 border-t border-[#2C3647] flex items-center justify-between">
-        <span className="text-[12px] text-[#7E8794] font-mono">Measuring structural readiness.</span>
+        <span className="text-[12px] text-[#7E8794] font-mono">Phase 3: Infrastructure Maturity</span>
         <div className="flex gap-3">
           <Button variant="outline" onClick={onPrev} className="bg-transparent border-[#2C3647] text-[#AAB2BF] hover:bg-[#1B2433] hover:text-white px-4 h-10 rounded-[4px] shadow-none">
             Back
           </Button>
           <Button onClick={onNext} className="bg-[#2C3647] hover:bg-[#3A4659] text-white px-6 h-10 rounded-[4px] shadow-none border-none">
-            Next Step
+            Next
           </Button>
         </div>
       </div>

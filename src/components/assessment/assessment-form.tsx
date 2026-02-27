@@ -49,14 +49,14 @@ export const AssessmentForm = () => {
   }
 
   return (
-    <div className="border border-[#2C3647] bg-[#151A22] rounded-[4px] overflow-hidden">
+    <div className="border border-[#2C3647] bg-[#151A22] rounded-[4px] overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.4)]">
       {/* Progress Bar */}
       <div className="flex items-center border-b border-[#2C3647] bg-[#0E1116] overflow-x-auto hide-scrollbar">
         {[
           { num: "01", label: "Profile" },
           { num: "02", label: "Operations" },
-          { num: "03", label: "Maturity" },
-          { num: "04", label: "Contact" }
+          { num: "03", label: "Infrastructure" },
+          { num: "04", label: "Strategy" }
         ].map((s, i) => {
           const isActive = step === i + 1;
           const isPast = step > i + 1;

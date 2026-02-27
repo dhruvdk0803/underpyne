@@ -18,7 +18,7 @@ export const ContactStep = ({ formData, setFormData, onPrev, onSubmit }: StepPro
     >
       <div className="space-y-6 flex-grow">
         <div className="space-y-2">
-          <label className="text-[13px] text-[#AAB2BF] font-medium">Full Name</label>
+          <label className="text-[13px] text-[#AAB2BF] font-medium">Name</label>
           <Input
             type="text"
             value={formData.name}
@@ -67,7 +67,7 @@ export const ContactStep = ({ formData, setFormData, onPrev, onSubmit }: StepPro
           Back
         </Button>
         <Button onClick={onSubmit} className="bg-[#E6EAF0] hover:bg-white text-[#0E1116] px-6 h-10 rounded-[4px] font-medium shadow-none border-none">
-          Submit Infrastructure Assessment
+          Submit Diagnostic
         </Button>
       </div>
     </motion.div>

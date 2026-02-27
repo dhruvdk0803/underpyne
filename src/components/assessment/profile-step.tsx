@@ -18,7 +18,7 @@ export const ProfileStep = ({ formData, setFormData, onNext }: StepProps) => {
     >
       <div className="space-y-6 flex-grow">
         <div className="space-y-2">
-          <label className="text-[13px] text-[#AAB2BF] font-medium">Agency Size</label>
+          <label className="text-[13px] text-[#AAB2BF] font-medium">Team Size</label>
           <Select value={formData.agencySize} onValueChange={(v) => setFormData({ ...formData, agencySize: v })}>
             <SelectTrigger className="h-12 bg-[#0E1116] border-[#2C3647] text-[#E6EAF0] rounded-[4px] shadow-none focus:ring-1 focus:ring-[#4B5563]">
               <SelectValue placeholder="Select size" />
@@ -33,7 +33,7 @@ export const ProfileStep = ({ formData, setFormData, onNext }: StepProps) => {
         </div>
 
         <div className="space-y-2">
-          <label className="text-[13px] text-[#AAB2BF] font-medium">Monthly Client Volume</label>
+          <label className="text-[13px] text-[#AAB2BF] font-medium">Active Client Count</label>
           <Input
             type="number"
             placeholder="e.g. 15"
@@ -44,7 +44,7 @@ export const ProfileStep = ({ formData, setFormData, onNext }: StepProps) => {
         </div>
 
         <div className="space-y-2">
-          <label className="text-[13px] text-[#AAB2BF] font-medium">Core Service Focus</label>
+          <label className="text-[13px] text-[#AAB2BF] font-medium">Primary Service Model</label>
           <Input
             type="text"
             placeholder="e.g. SEO, Paid Media, Full Service"
@@ -71,9 +71,9 @@ export const ProfileStep = ({ formData, setFormData, onNext }: StepProps) => {
       </div>
 
       <div className="mt-10 pt-6 border-t border-[#2C3647] flex items-center justify-between">
-        <span className="text-[12px] text-[#7E8794] font-mono">Establishing operational scale.</span>
+        <span className="text-[12px] text-[#7E8794] font-mono">Phase 1: Agency Profile</span>
         <Button onClick={onNext} className="bg-[#2C3647] hover:bg-[#3A4659] text-white px-6 h-10 rounded-[4px] shadow-none border-none">
-          Next Step
+          Next
         </Button>
       </div>
     </motion.div>

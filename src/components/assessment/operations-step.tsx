@@ -16,9 +16,9 @@ export const OperationsStep = ({ formData, setFormData, onNext, onPrev }: StepPr
     >
       <div className="space-y-8 flex-grow">
         <div className="space-y-3">
-          <label className="text-[14px] text-[#E6EAF0] font-medium">Do you use automation?</label>
+          <label className="text-[13px] text-[#AAB2BF] font-medium">Automation Usage</label>
           <div className="grid grid-cols-3 gap-3">
-            {["Yes", "Partial", "No"].map((opt) => (
+            {["Structured", "Partial", "Minimal"].map((opt) => (
               <button
                 key={opt}
                 onClick={() => setFormData({ ...formData, automationUsage: opt })}
@@ -35,9 +35,9 @@ export const OperationsStep = ({ formData, setFormData, onNext, onPrev }: StepPr
         </div>
 
         <div className="space-y-3">
-          <label className="text-[14px] text-[#E6EAF0] font-medium">Do you have internal development resources?</label>
+          <label className="text-[13px] text-[#AAB2BF] font-medium">Internal Development</label>
           <div className="grid grid-cols-3 gap-3">
-            {["Yes", "Limited", "No"].map((opt) => (
+            {["Dedicated", "Limited", "None"].map((opt) => (
               <button
                 key={opt}
                 onClick={() => setFormData({ ...formData, devResources: opt })}
@@ -54,13 +54,13 @@ export const OperationsStep = ({ formData, setFormData, onNext, onPrev }: StepPr
         </div>
 
         <div className="space-y-3">
-          <label className="text-[14px] text-[#E6EAF0] font-medium">Primary operational bottleneck:</label>
+          <label className="text-[13px] text-[#AAB2BF] font-medium">Primary Friction</label>
           <div className="flex flex-col gap-2">
             {[
-              "Hiring",
+              "Hiring strain",
               "Workflow inefficiency",
-              "Client delivery delays",
-              "Technical limitations",
+              "Delivery delays",
+              "Technical bottlenecks",
               "Reporting complexity"
             ].map((opt) => (
               <button
@@ -80,13 +80,13 @@ export const OperationsStep = ({ formData, setFormData, onNext, onPrev }: StepPr
       </div>
 
       <div className="mt-10 pt-6 border-t border-[#2C3647] flex items-center justify-between">
-        <span className="text-[12px] text-[#7E8794] font-mono">Identifying structural friction.</span>
+        <span className="text-[12px] text-[#7E8794] font-mono">Phase 2: Operational Friction</span>
         <div className="flex gap-3">
           <Button variant="outline" onClick={onPrev} className="bg-transparent border-[#2C3647] text-[#AAB2BF] hover:bg-[#1B2433] hover:text-white px-4 h-10 rounded-[4px] shadow-none">
             Back
           </Button>
           <Button onClick={onNext} className="bg-[#2C3647] hover:bg-[#3A4659] text-white px-6 h-10 rounded-[4px] shadow-none border-none">
-            Next Step
+            Next
           </Button>
         </div>
       </div>

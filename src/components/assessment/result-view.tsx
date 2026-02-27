@@ -12,7 +12,7 @@ export const ResultView = ({ efficiencyScore }: ResultViewProps) => {
       initial={{ opacity: 0, scale: 0.98 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.5, ease: "easeOut" }}
-      className="border border-[#2C3647] bg-[#151A22] rounded-[4px] p-8 md:p-12 text-center"
+      className="border border-[#2C3647] bg-[#151A22] rounded-[4px] p-8 md:p-12 text-center shadow-[0_8px_30px_rgba(0,0,0,0.4)]"
     >
       <div className="w-12 h-12 border border-[#4B5563] bg-[#0E1116] rounded-[4px] flex items-center justify-center mx-auto mb-6">
         <div className="w-2 h-2 bg-[#E6EAF0] rounded-sm" />
@@ -27,10 +27,10 @@ export const ResultView = ({ efficiencyScore }: ResultViewProps) => {
           Based on your inputs, your agency may be operating at approximately <span className="text-[#E6EAF0] font-mono font-medium">{efficiencyScore}%</span> delivery efficiency.
         </p>
         <p>
-          This indicates available capacity within your current structure.
+          This suggests available operational capacity within your current structure.
         </p>
         <p>
-          A full infrastructure analysis will be reviewed manually.
+          A full infrastructure review will be conducted manually.
         </p>
         <p>
           If alignment exists, a strategy discussion will be scheduled.
@@ -39,7 +39,7 @@ export const ResultView = ({ efficiencyScore }: ResultViewProps) => {
 
       <div className="mt-10 pt-6 border-t border-[#2C3647]">
         <span className="text-[12px] text-[#7E8794] font-mono uppercase tracking-wider">
-          Infrastructure assessments are selective.
+          This assessment is reviewed selectively.
         </span>
       </div>
     </motion.div>
