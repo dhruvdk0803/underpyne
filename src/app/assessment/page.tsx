@@ -1,16 +1,19 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { Header } from "@/components/landing/header";
 import { Footer } from "@/components/landing/footer";
-import { Button } from "@/components/ui/button";
 import { ScrollAnimation } from "@/components/scroll-animation";
 import { AssessmentForm } from "@/components/assessment/assessment-form";
+import { motion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
 
 export default function AssessmentPage() {
   const formRef = useRef<HTMLDivElement>(null);
+  const [isDimmed, setIsDimmed] = useState(false);
 
   const scrollToForm = () => {
+    setIsDimmed(true);
     if (formRef.current) {
       const y = formRef.current.getBoundingClientRect().top + window.scrollY - 100;
       window.scrollTo({ top: y, behavior: "smooth" });
@@ -18,15 +21,22 @@ export default function AssessmentPage() {
   };
 
   return (
-    <div className="bg-infra-black min-h-screen selection:bg-[#2C3647] selection:text-white">
+    <div className="bg-infra-black min-h-screen selection:bg-[#2C3647] selection:text-white relative">
       <Header />
       
+      {/* Subtle Page Dimming Overlay */}
+      <div 
+        className={`fixed inset-0 bg-[#0E1116] pointer-events-none z-30 transition-opacity duration-700 ease-out ${
+          isDimmed ? "opacity-60" : "opacity-0"
+        }`} 
+      />
+
       <main className="pt-[80px]">
         {/* SECTION 1 — HERO */}
-        <section className="pt-[140px] pb-[120px] relative overflow-hidden border-b border-[#2C3647]">
+        <section className="relative flex flex-col items-center justify-center h-[75vh] min-h-[500px] border-b border-[#2C3647] overflow-hidden">
           {/* Minimalist grid background */}
           <div 
-            className="absolute inset-0 opacity-[0.05] pointer-events-none" 
+            className="absolute inset-0 opacity-[0.03] blur-[1px] pointer-events-none" 
             style={{ 
               backgroundImage: 'linear-gradient(#E6EAF0 1px, transparent 1px), linear-gradient(90deg, #E6EAF0 1px, transparent 1px)', 
               backgroundSize: '64px 64px',
@@ -34,37 +44,71 @@ export default function AssessmentPage() {
             }} 
           />
           
-          <div className="container relative z-10 px-6 mx-auto max-w-[800px] text-center">
-            <ScrollAnimation>
-              <div className="text-[11px] text-[#7E8794] font-mono uppercase tracking-wider mb-6">
-                System Diagnostic
-              </div>
-              <h1 className="text-[40px] md:text-[52px] font-semibold text-primary-text tracking-tight mb-6 leading-[1.1]">
-                Infrastructure Assessment
-              </h1>
-              <p className="text-[18px] md:text-[20px] text-[#E6EAF0] leading-relaxed mb-4">
-                A structured operational diagnostic for agencies scaling beyond internal execution limits.
-              </p>
-              <p className="text-[15px] text-[#7E8794] mb-10">
-                Designed to identify delivery strain, automation gaps, and infrastructure leverage.
-              </p>
-              <div className="flex flex-col items-center gap-4">
-                <Button 
-                  onClick={scrollToForm}
-                  className="bg-[#E6EAF0] hover:bg-white text-[#0E1116] px-[32px] py-[16px] h-auto rounded-[4px] font-medium transition-colors duration-180 shadow-none border-none"
-                >
-                  Begin Diagnostic
-                </Button>
-                <span className="text-[12px] text-[#7E8794] font-mono">
-                  Estimated completion time: 4–6 minutes.
-                </span>
-              </div>
-            </ScrollAnimation>
+          <div className="container relative z-10 px-6 mx-auto max-w-[720px] text-center flex flex-col items-center">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.4, ease: "easeOut" }}
+              className="text-[13px] text-[#7E8794] font-mono uppercase tracking-[0.15em] mb-[12px]"
+            >
+              System Diagnostic
+            </motion.div>
+            
+            <motion.h1
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.5, delay: 0.1, ease: "easeOut" }}
+              className="text-[40px] md:text-[48px] font-bold text-[#E6EAF0] tracking-tight mb-[20px] leading-[1.1]"
+            >
+              Infrastructure Assessment
+            </motion.h1>
+            
+            <motion.p
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.5, delay: 0.2, ease: "easeOut" }}
+              className="text-[18px] font-medium text-[#C0C8D4] leading-snug mb-[16px]"
+            >
+              A structured operational diagnostic for agencies scaling beyond internal execution limits.
+            </motion.p>
+            
+            <motion.p
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.5, delay: 0.3, ease: "easeOut" }}
+              className="text-[15px] text-[#7E8794] leading-relaxed mb-[28px] opacity-80"
+            >
+              Designed to identify delivery strain, automation gaps, and infrastructure leverage.
+            </motion.p>
+            
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, delay: 0.4, ease: "easeOut" }}
+              className="flex flex-col items-center"
+            >
+              <button 
+                onClick={scrollToForm}
+                className="group relative inline-flex items-center justify-center h-[48px] px-[24px] bg-[#E6EAF0] hover:bg-[#D0D6E0] text-[#0E1116] text-[15px] font-medium rounded-[6px] border border-transparent hover:border-[#AAB2BF] transition-all duration-200 ease-out"
+              >
+                Begin Diagnostic
+                <ArrowRight className="w-4 h-4 ml-2 transition-transform duration-200 ease-out group-hover:translate-x-1" />
+              </button>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.3, delay: 0.5, ease: "easeOut" }}
+              className="text-[13px] text-[#7E8794] font-mono mt-[12px]"
+            >
+              Estimated completion time: 4–6 minutes.
+            </motion.div>
           </div>
         </section>
 
         {/* SECTION 2 — Why This Exists */}
-        <section className="py-[120px] border-b border-[#2C3647]">
+        <section className="relative z-10 py-[120px] border-b border-[#2C3647]">
           <div className="container px-6 mx-auto max-w-[1100px]">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-[80px]">
               <ScrollAnimation>
@@ -107,7 +151,7 @@ export default function AssessmentPage() {
         </section>
 
         {/* SECTION 3 — Operational Diagnostic Console */}
-        <section ref={formRef} className="py-[120px] border-b border-[#2C3647] bg-[#0A0C10]">
+        <section ref={formRef} className="relative z-40 py-[120px] border-b border-[#2C3647] bg-[#0A0C10]">
           <div className="container px-6 mx-auto max-w-[720px]">
             <div className="mb-8 text-center">
               <h2 className="text-[20px] font-semibold text-primary-text">Operational Diagnostic Console</h2>
@@ -117,7 +161,7 @@ export default function AssessmentPage() {
         </section>
 
         {/* SECTION 5 — Review Protocol */}
-        <section className="py-[120px]">
+        <section className="relative z-10 py-[120px]">
           <div className="container px-6 mx-auto max-w-[680px] text-center">
             <ScrollAnimation>
               <div className="w-12 h-px bg-[#4B5563] mx-auto mb-8" />
