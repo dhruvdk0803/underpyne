@@ -25,12 +25,14 @@ export const Header = () => {
           <Link href="/#model" className="transition-colors hover:text-primary-text">Model</Link>
           <Link href="/#process" className="transition-colors hover:text-primary-text">Process</Link>
         </nav>
-        <Button 
-          variant="outline"
-          className="h-9 px-4 text-xs font-medium text-primary-text bg-transparent border-border-divider hover:bg-structured-slate transition-colors rounded-md shadow-none"
-        >
-          Request Assessment
-        </Button>
+        <Link href="/assessment">
+          <Button 
+            variant="outline"
+            className="h-9 px-4 text-xs font-medium text-primary-text bg-transparent border-border-divider hover:bg-structured-slate transition-colors rounded-md shadow-none"
+          >
+            Request Assessment
+          </Button>
+        </Link>
       </div>
     </header>
   );
