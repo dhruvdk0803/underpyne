@@ -14,9 +14,9 @@ export const Header = () => {
     { name: "Architecture", href: "/architecture" },
     { name: "Pods", href: "/pods" },
     { name: "Practice", href: "/practice" },
+    { name: "Security", href: "/security" },
     { name: "Capabilities", href: "/#capabilities" },
     { name: "Model", href: "/#model" },
-    { name: "Assessment", href: "/assessment" },
   ];
 
   return (
