@@ -28,6 +28,7 @@ export const Footer = () => {
               <h4 className="text-sm font-semibold text-primary-text">Company</h4>
               <ul className="mt-4 space-y-3 text-sm">
                 <li><Link href="/about" className="text-muted-text hover:text-primary-text transition-colors">About</Link></li>
+                <li><Link href="/partners" className="text-muted-text hover:text-primary-text transition-colors">Partners</Link></li>
                 <li><Link href="/security" className="text-muted-text hover:text-primary-text transition-colors">Security</Link></li>
                 <li><Link href="/careers" className="text-muted-text hover:text-primary-text transition-colors">Careers</Link></li>
                 <li><Link href="/contact" className="text-muted-text hover:text-primary-text transition-colors">Contact</Link></li>
