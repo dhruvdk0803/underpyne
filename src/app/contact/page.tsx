@@ -207,36 +207,64 @@ export default function ContactPage() {
           </div>
         </section>
 
-        {/* SECTION 3 — ALTERNATIVE CONTACT OPTIONS */}
-        <section className="py-[100px] border-b border-[#2C3647]">
-          <div className="container px-6 mx-auto max-w-[800px]">
-            <ScrollAnimation>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-8">
-                <div className="flex flex-col">
-                  <h3 className="text-[18px] font-medium text-[#E6EAF0] mb-6">
-                    Prefer a Direct Consultation?
-                  </h3>
-                  <div className="border-t border-[#2C3647] py-4">
-                    <a href="#" className="text-[15px] text-[#AAB2BF] hover:text-[#E6EAF0] transition-colors">
-                      Schedule Infrastructure Consultation
-                    </a>
-                  </div>
-                  <div className="border-t border-[#2C3647] py-4">
-                    <span className="text-[15px] text-[#7E8794]">General Inquiries</span>
-                  </div>
-                </div>
+        {/* SECTION 3 — STRUCTURED ENGAGEMENT GATEWAY */}
+        <section className="py-[120px] border-b border-[#2C3647]">
+          <div className="container px-6 mx-auto max-w-[1100px]">
+            <div className="relative grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-[80px] items-stretch">
+              
+              {/* Vertical Accent Line (Desktop Only) */}
+              <div className="hidden lg:block absolute left-1/2 top-0 bottom-0 w-px bg-[#2C3647] -translate-x-1/2" />
 
-                <div className="flex flex-col md:pt-[52px]">
-                  <div className="border-t border-[#2C3647] py-4">
-                    <span className="text-[15px] text-[#AAB2BF]">contact@underpyne.com</span>
+              {/* LEFT PANEL — Consultation Block */}
+              <ScrollAnimation yOffset={6}>
+                <div className="bg-[#161E2B] border border-[#2C3647] hover:border-[#4B5563] transition-colors duration-300 p-8 md:p-[40px] rounded-[12px] h-full flex flex-col">
+                  <div className="text-[11px] text-[#7E8794] font-mono uppercase tracking-wider mb-6">
+                    Consultation Option
                   </div>
-                  <div className="border-t border-[#2C3647] py-4">
-                    <span className="text-[15px] text-[#AAB2BF]">New York / Global Remote</span>
+                  <h3 className="text-[24px] font-semibold text-[#E6EAF0] mb-3">
+                    Schedule Infrastructure Consultation
+                  </h3>
+                  <p className="text-[15px] text-[#AAB2BF] mb-10 flex-grow">
+                    For structured operational discussions and infrastructure alignment.
+                  </p>
+                  <Button className="w-full h-[52px] bg-[#E6EAF0] hover:bg-[#D0D6E0] text-[#0E1116] font-medium rounded-[4px] shadow-none border-none transition-colors duration-200">
+                    Schedule Consultation
+                  </Button>
+                </div>
+              </ScrollAnimation>
+
+              {/* RIGHT PANEL — Direct Contact Details */}
+              <ScrollAnimation delay={0.1} yOffset={6}>
+                <div className="bg-[#1B2433] border border-[#2C3647] hover:border-[#4B5563] transition-colors duration-300 p-8 md:p-[40px] rounded-[12px] h-full flex flex-col">
+                  <div className="text-[11px] text-[#7E8794] font-mono uppercase tracking-wider mb-6">
+                    Direct Contact
                   </div>
-                  <div className="border-t border-[#2C3647] py-4">
-                    <span className="text-[15px] text-[#7E8794]">Operating Hours: 9AM - 6PM EST</span>
+                  
+                  <div className="flex flex-col flex-grow">
+                    <div className="py-4 border-b border-[#2C3647] first:pt-0">
+                      <div className="text-[12px] text-[#7E8794] mb-1">Email</div>
+                      <div className="text-[15px] text-[#E6EAF0]">contact@underpyne.com</div>
+                    </div>
+                    <div className="py-4 border-b border-[#2C3647]">
+                      <div className="text-[12px] text-[#7E8794] mb-1">Location</div>
+                      <div className="text-[15px] text-[#E6EAF0]">New York / Global Remote</div>
+                    </div>
+                    <div className="py-4 border-b border-[#2C3647] border-b-transparent">
+                      <div className="text-[12px] text-[#7E8794] mb-1">Operating Hours</div>
+                      <div className="text-[15px] text-[#E6EAF0]">9AM – 6PM EST</div>
+                    </div>
                   </div>
                 </div>
+              </ScrollAnimation>
+
+            </div>
+
+            {/* Enterprise Touch */}
+            <ScrollAnimation delay={0.2} yOffset={6}>
+              <div className="mt-10 text-center">
+                <p className="text-[13px] text-[#7E8794] font-mono">
+                  All consultations are structured and reviewed prior to scheduling.
+                </p>
               </div>
             </ScrollAnimation>
           </div>
