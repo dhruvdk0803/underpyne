@@ -88,37 +88,87 @@ export default function PodsPage() {
         </section>
 
         {/* SECTION 3 — Pod Structure Overview */}
-        <section className="py-[120px] border-b border-[#2C3647] bg-[#151A22]">
-          <div className="container px-6 mx-auto max-w-[800px] text-center">
-            <ScrollAnimation>
-              <div className="flex flex-col items-center mb-16">
-                <div className="w-full max-w-[320px] border border-[#2C3647] bg-[#0E1116] p-4 text-center rounded-[4px]">
-                  <span className="text-[13px] text-[#AAB2BF] font-mono tracking-wide uppercase">Your Agency</span>
-                </div>
-                
-                <div className="w-px h-12 bg-[#4B5563] relative">
-                  <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1.5 h-1.5 border-b border-r border-[#4B5563] transform rotate-45" />
-                </div>
-                
-                <div className="w-full max-w-[360px] border border-[#4B5563] bg-[#1B2433] p-6 text-center rounded-[4px]">
-                  <span className="text-[15px] text-[#E6EAF0] font-medium">Underpyne Infrastructure Pod</span>
-                </div>
-                
-                <div className="w-px h-12 bg-[#4B5563] relative">
-                  <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1.5 h-1.5 border-b border-r border-[#4B5563] transform rotate-45" />
-                </div>
-                
-                <div className="w-full max-w-[320px] border border-[#2C3647] bg-[#0E1116] p-4 text-center rounded-[4px]">
-                  <span className="text-[13px] text-[#AAB2BF] font-mono tracking-wide uppercase">Expanded Delivery Capacity</span>
-                </div>
-              </div>
+        <section className="py-[96px] border-b border-[#2C3647] bg-[#151A22]">
+          <div className="container px-6 mx-auto max-w-[1100px]">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-[60px] lg:gap-[80px] items-center">
+              
+              {/* Left Column: Diagram */}
+              <ScrollAnimation>
+                <div className="grid grid-cols-[auto_1fr] gap-x-4 w-full max-w-[540px] mx-auto lg:mx-0">
+                  {/* Row 1 */}
+                  <div className="hidden sm:block"></div>
+                  <div className="flex justify-center w-full max-w-[360px] col-span-2 sm:col-span-1">
+                    <div className="w-full max-w-[280px] border border-[#2C3647] bg-[#0E1116] p-4 text-center rounded-[4px]">
+                      <span className="text-[13px] text-[#AAB2BF] font-mono tracking-wide uppercase">Your Agency</span>
+                    </div>
+                  </div>
 
-              <div className="space-y-4 text-[16px] text-[#AAB2BF] leading-relaxed max-w-[500px] mx-auto">
-                <p>The pod absorbs operational load.</p>
-                <p>Your team focuses on strategy and client relationships.</p>
-                <p className="text-[#E6EAF0] font-medium mt-6">Delivery capacity increases without expanding internal staff.</p>
-              </div>
-            </ScrollAnimation>
+                  {/* Row 2 */}
+                  <div className="hidden sm:block"></div>
+                  <div className="flex justify-center w-full max-w-[360px] col-span-2 sm:col-span-1">
+                    <div className="w-px h-8 bg-[#4B5563] relative">
+                      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1.5 h-1.5 border-b border-r border-[#4B5563] transform rotate-45" />
+                    </div>
+                  </div>
+
+                  {/* Row 3 */}
+                  <div className="hidden sm:flex flex-col justify-center gap-4 text-right pr-2">
+                    <div className="text-[11px] text-[#7E8794] font-mono uppercase tracking-wider flex items-center justify-end gap-2">
+                      Operational Load <span className="text-[#4B5563]">→</span>
+                    </div>
+                    <div className="text-[11px] text-[#7E8794] font-mono uppercase tracking-wider flex items-center justify-end gap-2">
+                      Coordination <span className="text-[#4B5563]">→</span>
+                    </div>
+                    <div className="text-[11px] text-[#7E8794] font-mono uppercase tracking-wider flex items-center justify-end gap-2">
+                      Technical Execution <span className="text-[#4B5563]">→</span>
+                    </div>
+                    <div className="text-[11px] text-[#7E8794] font-mono uppercase tracking-wider flex items-center justify-end gap-2">
+                      Reporting <span className="text-[#4B5563]">→</span>
+                    </div>
+                  </div>
+                  <div className="flex justify-center w-full max-w-[360px] col-span-2 sm:col-span-1">
+                    <div className="w-full border border-[#4B5563] bg-[#1C222C] p-8 text-center rounded-[6px] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.05),0_8px_24px_rgba(0,0,0,0.4)]">
+                      <span className="text-[16px] text-[#E6EAF0] font-medium block mb-3">Underpyne Infrastructure Pod</span>
+                      <span className="text-[10px] text-[#7E8794] font-mono tracking-wide uppercase">Automation • Systems • Performance • Lifecycle</span>
+                    </div>
+                  </div>
+
+                  {/* Row 4 */}
+                  <div className="hidden sm:block"></div>
+                  <div className="flex justify-center w-full max-w-[360px] col-span-2 sm:col-span-1">
+                    <div className="w-px h-8 bg-[#4B5563] relative">
+                      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1.5 h-1.5 border-b border-r border-[#4B5563] transform rotate-45" />
+                    </div>
+                  </div>
+
+                  {/* Row 5 */}
+                  <div className="hidden sm:block"></div>
+                  <div className="flex justify-center w-full max-w-[360px] col-span-2 sm:col-span-1">
+                    <div className="w-full max-w-[280px] border border-[#2C3647] bg-[#0E1116] p-4 text-center rounded-[4px]">
+                      <span className="text-[13px] text-[#AAB2BF] font-mono tracking-wide uppercase">Expanded Delivery Capacity</span>
+                    </div>
+                  </div>
+                </div>
+              </ScrollAnimation>
+
+              {/* Right Column: Copy */}
+              <ScrollAnimation delay={0.2}>
+                <div className="space-y-6 text-[16px] text-[#AAB2BF] leading-relaxed">
+                  <p>
+                    The Pod absorbs operational load across automation, backend systems, performance infrastructure, and lifecycle execution.
+                  </p>
+                  <p>
+                    Your internal team focuses on strategy and client relationships.
+                  </p>
+                  <div className="pt-4">
+                    <p className="text-[#E6EAF0] font-medium text-[18px]">
+                      Delivery capacity increases without expanding internal headcount.
+                    </p>
+                  </div>
+                </div>
+              </ScrollAnimation>
+
+            </div>
           </div>
         </section>
 
