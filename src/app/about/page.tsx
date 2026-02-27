@@ -55,35 +55,75 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* SECTION 2 — The Structural Challenge */}
-        <section className="py-[120px] border-b border-[#2C3647]">
-          <div className="container px-6 mx-auto max-w-[900px]">
-            <ScrollAnimation>
-              <div className="pl-6 md:pl-8 border-l-2 border-[#4B5563]">
-                <h2 className="text-[24px] md:text-[28px] font-semibold text-[#E6EAF0] mb-8">
-                  The Structural Challenge
-                </h2>
-                
-                <div className="space-y-8 text-[16px] md:text-[18px] text-[#AAB2BF] leading-relaxed">
-                  <p>
+        {/* SECTION 2 — The Structural Challenge (Redesigned) */}
+        <section className="pt-[120px] pb-[100px] border-b border-[#2C3647]">
+          <div className="container px-6 mx-auto max-w-[1100px]">
+            <div className="grid grid-cols-1 lg:grid-cols-[40%_60%] gap-[60px] lg:gap-[80px] items-start">
+              
+              {/* LEFT COLUMN — STATEMENT BLOCK */}
+              <ScrollAnimation>
+                <div className="relative pl-6 md:pl-8">
+                  {/* Structural Spine */}
+                  <div className="absolute left-0 top-0 bottom-0 w-1 bg-[#2C3647]" />
+                  
+                  <div className="text-[12px] text-[#7E8794] font-mono uppercase tracking-wider mb-4">
+                    Structural Constraint
+                  </div>
+                  <h2 className="text-[28px] md:text-[36px] font-semibold text-[#E6EAF0] mb-6 leading-[1.2]">
+                    The Structural Challenge
+                  </h2>
+                  <p className="text-[18px] md:text-[20px] text-[#AAB2BF] leading-relaxed">
                     Most companies scale revenue faster than operations scale delivery.
                   </p>
-                  
-                  <div className="space-y-3 py-2">
-                    <p className="text-[#E6EAF0]">Client demand increases.</p>
-                    <p className="text-[#E6EAF0]">Execution systems lag.</p>
-                    <p className="text-[#E6EAF0]">Manual coordination multiplies.</p>
-                    <p className="text-[#E6EAF0]">Hiring becomes the default response.</p>
-                  </div>
-                  
-                  <p className="pt-4">
-                    This creates fragility.
-                  </p>
-                  
-                  <p>
-                    Infrastructure is often addressed only after strain becomes visible.
-                  </p>
                 </div>
+              </ScrollAnimation>
+
+              {/* RIGHT COLUMN — STRUCTURED PROGRESSION GRID */}
+              <div className="relative">
+                {/* Premium Upgrade: Connecting Blueprint Lines (Desktop Only) */}
+                <div className="hidden sm:block absolute inset-0 pointer-events-none z-0">
+                  <div className="absolute top-1/2 left-[10%] right-[10%] h-px bg-[#2C3647] -translate-y-1/2" />
+                  <div className="absolute left-1/2 top-[10%] bottom-[10%] w-px bg-[#2C3647] -translate-x-1/2" />
+                  {/* Center Node */}
+                  <div className="absolute top-1/2 left-1/2 w-2 h-2 border border-[#4B5563] bg-[#0E1116] -translate-x-1/2 -translate-y-1/2 rotate-45" />
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 relative z-10">
+                  {[
+                    { phase: "01", title: "Client Demand Increases", desc: "Growth accelerates faster than operational structure adapts." },
+                    { phase: "02", title: "Execution Systems Lag", desc: "Existing workflows strain under new volume requirements." },
+                    { phase: "03", title: "Manual Coordination Multiplies", desc: "Team members spend more time managing work than doing it." },
+                    { phase: "04", title: "Hiring Becomes Default", desc: "Headcount is added to solve system problems, compressing margins." }
+                  ].map((card, i) => (
+                    <ScrollAnimation key={i} delay={i * 0.1} yOffset={8}>
+                      <div className="bg-[#161E2B] border border-[#2C3647] p-6 rounded-[10px] h-full flex flex-col transition-colors duration-300 hover:border-[#4B5563]">
+                        <div className="text-[11px] text-[#7E8794] font-mono uppercase tracking-wider mb-4">
+                          Phase {card.phase}
+                        </div>
+                        <h3 className="text-[16px] font-medium text-[#E6EAF0] mb-2">
+                          {card.title}
+                        </h3>
+                        <p className="text-[14px] text-[#AAB2BF] leading-relaxed">
+                          {card.desc}
+                        </p>
+                      </div>
+                    </ScrollAnimation>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* FULL WIDTH EMPHASIS BLOCK */}
+            <ScrollAnimation delay={0.4} yOffset={8}>
+              <div className="mt-[80px] flex flex-col items-center text-center">
+                <div className="bg-[#0A0C10] border border-[#2C3647] px-8 py-5 rounded-[6px] mb-6 w-full max-w-[600px]">
+                  <span className="text-[20px] md:text-[22px] font-medium text-[#E6EAF0]">
+                    This creates fragility.
+                  </span>
+                </div>
+                <p className="text-[15px] md:text-[16px] text-[#7E8794]">
+                  Infrastructure is often addressed only after strain becomes visible.
+                </p>
               </div>
             </ScrollAnimation>
           </div>
