@@ -1,0 +1,428 @@
+"use client";
+
+import { Header } from "@/components/landing/header";
+import { Footer } from "@/components/landing/footer";
+import { Button } from "@/components/ui/button";
+import { ScrollAnimation } from "@/components/scroll-animation";
+import { motion } from "framer-motion";
+
+export default function PodsPage() {
+  return (
+    <div className="bg-infra-black min-h-screen selection:bg-[#2C3647] selection:text-white">
+      <Header />
+      
+      <main className="pt-[80px]">
+        {/* SECTION 1 — HERO */}
+        <section className="pt-[120px] pb-[100px] border-b border-[#2C3647] relative overflow-hidden">
+          {/* Faint grid background */}
+          <div 
+            className="absolute inset-0 opacity-[0.15] pointer-events-none" 
+            style={{ 
+              backgroundImage: 'linear-gradient(#2C3647 1px, transparent 1px), linear-gradient(90deg, #2C3647 1px, transparent 1px)', 
+              backgroundSize: '48px 48px',
+              backgroundPosition: 'center center'
+            }} 
+          />
+          
+          <div className="container relative z-10 px-6 mx-auto max-w-[1100px] text-center">
+            <ScrollAnimation>
+              <h1 className="text-[42px] md:text-[56px] font-semibold text-primary-text tracking-tight mb-6 leading-[1.1]">
+                Backend Infrastructure Pods
+              </h1>
+              <p className="text-[18px] md:text-[20px] text-[#AAB2BF] max-w-[720px] mx-auto leading-relaxed mb-10">
+                Dedicated operational capacity deployed directly into your agency’s delivery system.
+              </p>
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-[18px]">
+                <Button className="w-full sm:w-auto bg-accent-highlight hover:bg-accent-core text-white px-[28px] py-[16px] h-auto rounded-[4px] font-medium transition-colors duration-180 shadow-none border-none">
+                  Request Infrastructure Assessment
+                </Button>
+                <Button variant="outline" className="w-full sm:w-auto bg-transparent border border-[#2C3647] hover:border-[#3A4659] hover:bg-[#141C2B] text-[#E2E8F0] px-[28px] py-[16px] h-auto rounded-[4px] font-medium transition-colors duration-180 shadow-none">
+                  Schedule Infrastructure Consultation
+                </Button>
+              </div>
+            </ScrollAnimation>
+          </div>
+        </section>
+
+        {/* SECTION 2 — What Is a Backend Pod? */}
+        <section className="py-[120px] border-b border-[#2C3647]">
+          <div className="container px-6 mx-auto max-w-[1100px]">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-[80px] items-center">
+              <ScrollAnimation>
+                <div className="space-y-6 text-[16px] text-[#AAB2BF] leading-relaxed">
+                  <p className="text-[#E6EAF0] font-medium text-[20px] mb-8">
+                    A Backend Pod is a dedicated infrastructure unit.
+                  </p>
+                  <p>It combines automation systems, backend development, performance architecture, and operational support.</p>
+                  <p>Each pod expands delivery capacity without increasing headcount.</p>
+                  <p>It integrates with your internal team.</p>
+                  <div className="pt-4">
+                    <p className="text-[#E6EAF0] font-medium">It does not replace leadership.</p>
+                    <p className="text-[#E6EAF0] font-medium">It strengthens execution.</p>
+                  </div>
+                </div>
+              </ScrollAnimation>
+
+              <ScrollAnimation delay={0.2}>
+                <div className="relative w-full aspect-square sm:aspect-[4/3] bg-[#151A22] border border-[#2C3647] rounded-[4px] p-8 flex items-center justify-center">
+                  <div className="w-full max-w-[320px] border border-[#4B5563] p-6 flex flex-col gap-3 bg-[#0E1116]">
+                    <div className="text-[11px] text-[#7E8794] font-mono uppercase tracking-wider mb-3">Pod Architecture</div>
+                    
+                    <div className="h-11 border border-[#2C3647] bg-[#1B2433] flex items-center px-4 text-[13px] text-[#AAB2BF]">
+                      Automation Systems
+                    </div>
+                    <div className="h-11 border border-[#2C3647] bg-[#1B2433] flex items-center px-4 text-[13px] text-[#AAB2BF]">
+                      Backend Development
+                    </div>
+                    <div className="h-11 border border-[#2C3647] bg-[#1B2433] flex items-center px-4 text-[13px] text-[#AAB2BF]">
+                      Performance Architecture
+                    </div>
+                    <div className="h-11 border border-[#2C3647] bg-[#1B2433] flex items-center px-4 text-[13px] text-[#AAB2BF]">
+                      Operational Support
+                    </div>
+                  </div>
+                </div>
+              </ScrollAnimation>
+            </div>
+          </div>
+        </section>
+
+        {/* SECTION 3 — Pod Structure Overview */}
+        <section className="py-[120px] border-b border-[#2C3647] bg-[#151A22]">
+          <div className="container px-6 mx-auto max-w-[800px] text-center">
+            <ScrollAnimation>
+              <div className="flex flex-col items-center mb-16">
+                <div className="w-full max-w-[320px] border border-[#2C3647] bg-[#0E1116] p-4 text-center rounded-[4px]">
+                  <span className="text-[13px] text-[#AAB2BF] font-mono tracking-wide uppercase">Your Agency</span>
+                </div>
+                
+                <div className="w-px h-12 bg-[#4B5563] relative">
+                  <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1.5 h-1.5 border-b border-r border-[#4B5563] transform rotate-45" />
+                </div>
+                
+                <div className="w-full max-w-[360px] border border-[#4B5563] bg-[#1B2433] p-6 text-center rounded-[4px]">
+                  <span className="text-[15px] text-[#E6EAF0] font-medium">Underpyne Infrastructure Pod</span>
+                </div>
+                
+                <div className="w-px h-12 bg-[#4B5563] relative">
+                  <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1.5 h-1.5 border-b border-r border-[#4B5563] transform rotate-45" />
+                </div>
+                
+                <div className="w-full max-w-[320px] border border-[#2C3647] bg-[#0E1116] p-4 text-center rounded-[4px]">
+                  <span className="text-[13px] text-[#AAB2BF] font-mono tracking-wide uppercase">Expanded Delivery Capacity</span>
+                </div>
+              </div>
+
+              <div className="space-y-4 text-[16px] text-[#AAB2BF] leading-relaxed max-w-[500px] mx-auto">
+                <p>The pod absorbs operational load.</p>
+                <p>Your team focuses on strategy and client relationships.</p>
+                <p className="text-[#E6EAF0] font-medium mt-6">Delivery capacity increases without expanding internal staff.</p>
+              </div>
+            </ScrollAnimation>
+          </div>
+        </section>
+
+        {/* SECTION 4 — Pod Tiers */}
+        <section className="py-[120px] border-b border-[#2C3647]">
+          <div className="container px-6 mx-auto max-w-[1200px]">
+            <ScrollAnimation>
+              <h2 className="text-[28px] font-semibold text-primary-text mb-[60px]">
+                Infrastructure Pod Tiers
+              </h2>
+            </ScrollAnimation>
+
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              {/* Core Pod */}
+              <ScrollAnimation delay={0.1}>
+                <div className="bg-[#1B2433] border border-[#2C3647] p-8 rounded-[4px] h-full flex flex-col">
+                  <h3 className="text-[20px] font-medium text-[#E6EAF0] mb-4">Core Infrastructure Pod</h3>
+                  <p className="text-[14px] text-[#AAB2BF] mb-8 min-h-[42px]">
+                    Designed for agencies beginning to experience operational strain.
+                  </p>
+                  
+                  <div className="text-[11px] text-[#7E8794] font-mono uppercase tracking-wider mb-4">Includes</div>
+                  <ul className="space-y-3 mb-10 flex-grow">
+                    <li className="flex items-start text-[14px] text-[#AAB2BF]">
+                      <div className="w-1 h-1 bg-[#4B5563] mt-2 mr-3 shrink-0" /> Workflow automation systems
+                    </li>
+                    <li className="flex items-start text-[14px] text-[#AAB2BF]">
+                      <div className="w-1 h-1 bg-[#4B5563] mt-2 mr-3 shrink-0" /> Technical backend support
+                    </li>
+                    <li className="flex items-start text-[14px] text-[#AAB2BF]">
+                      <div className="w-1 h-1 bg-[#4B5563] mt-2 mr-3 shrink-0" /> Foundational SEO infrastructure
+                    </li>
+                    <li className="flex items-start text-[14px] text-[#AAB2BF]">
+                      <div className="w-1 h-1 bg-[#4B5563] mt-2 mr-3 shrink-0" /> Reporting automation
+                    </li>
+                    <li className="flex items-start text-[14px] text-[#AAB2BF]">
+                      <div className="w-1 h-1 bg-[#4B5563] mt-2 mr-3 shrink-0" /> Operational oversight
+                    </li>
+                  </ul>
+                  
+                  <div className="pt-6 border-t border-[#2C3647]">
+                    <div className="text-[11px] text-[#7E8794] font-mono uppercase tracking-wider mb-2">Best For</div>
+                    <p className="text-[14px] text-[#E6EAF0]">10–20 employee agencies increasing client volume.</p>
+                  </div>
+                </div>
+              </ScrollAnimation>
+
+              {/* Growth Pod */}
+              <ScrollAnimation delay={0.2}>
+                <div className="bg-[#1B2433] border border-[#2C3647] p-8 rounded-[4px] h-full flex flex-col">
+                  <h3 className="text-[20px] font-medium text-[#E6EAF0] mb-4">Growth Infrastructure Pod</h3>
+                  <p className="text-[14px] text-[#AAB2BF] mb-8 min-h-[42px]">
+                    Designed for agencies actively scaling delivery.
+                  </p>
+                  
+                  <div className="text-[11px] text-[#7E8794] font-mono uppercase tracking-wider mb-4">Includes</div>
+                  <ul className="space-y-3 mb-10 flex-grow">
+                    <li className="flex items-start text-[14px] text-[#AAB2BF]">
+                      <div className="w-1 h-1 bg-[#4B5563] mt-2 mr-3 shrink-0" /> Advanced automation architecture
+                    </li>
+                    <li className="flex items-start text-[14px] text-[#AAB2BF]">
+                      <div className="w-1 h-1 bg-[#4B5563] mt-2 mr-3 shrink-0" /> Custom backend development
+                    </li>
+                    <li className="flex items-start text-[14px] text-[#AAB2BF]">
+                      <div className="w-1 h-1 bg-[#4B5563] mt-2 mr-3 shrink-0" /> Funnel and performance systems
+                    </li>
+                    <li className="flex items-start text-[14px] text-[#AAB2BF]">
+                      <div className="w-1 h-1 bg-[#4B5563] mt-2 mr-3 shrink-0" /> Creative production workflows
+                    </li>
+                    <li className="flex items-start text-[14px] text-[#AAB2BF]">
+                      <div className="w-1 h-1 bg-[#4B5563] mt-2 mr-3 shrink-0" /> Lifecycle automation
+                    </li>
+                  </ul>
+                  
+                  <div className="pt-6 border-t border-[#2C3647]">
+                    <div className="text-[11px] text-[#7E8794] font-mono uppercase tracking-wider mb-2">Best For</div>
+                    <p className="text-[14px] text-[#E6EAF0]">Agencies expanding services or increasing multi-client complexity.</p>
+                  </div>
+                </div>
+              </ScrollAnimation>
+
+              {/* Dedicated Pod */}
+              <ScrollAnimation delay={0.3}>
+                <div className="bg-[#1B2433] border border-[#2C3647] p-8 rounded-[4px] h-full flex flex-col">
+                  <h3 className="text-[20px] font-medium text-[#E6EAF0] mb-4">Dedicated Infrastructure Pod</h3>
+                  <p className="text-[14px] text-[#AAB2BF] mb-8 min-h-[42px]">
+                    Full backend infrastructure deployment.
+                  </p>
+                  
+                  <div className="text-[11px] text-[#7E8794] font-mono uppercase tracking-wider mb-4">Includes</div>
+                  <ul className="space-y-3 mb-10 flex-grow">
+                    <li className="flex items-start text-[14px] text-[#AAB2BF]">
+                      <div className="w-1 h-1 bg-[#4B5563] mt-2 mr-3 shrink-0" /> Dedicated development capacity
+                    </li>
+                    <li className="flex items-start text-[14px] text-[#AAB2BF]">
+                      <div className="w-1 h-1 bg-[#4B5563] mt-2 mr-3 shrink-0" /> AI system implementation
+                    </li>
+                    <li className="flex items-start text-[14px] text-[#AAB2BF]">
+                      <div className="w-1 h-1 bg-[#4B5563] mt-2 mr-3 shrink-0" /> Comprehensive automation layer
+                    </li>
+                    <li className="flex items-start text-[14px] text-[#AAB2BF]">
+                      <div className="w-1 h-1 bg-[#4B5563] mt-2 mr-3 shrink-0" /> Performance and SEO infrastructure
+                    </li>
+                    <li className="flex items-start text-[14px] text-[#AAB2BF]">
+                      <div className="w-1 h-1 bg-[#4B5563] mt-2 mr-3 shrink-0" /> Retention and lifecycle systems
+                    </li>
+                    <li className="flex items-start text-[14px] text-[#AAB2BF]">
+                      <div className="w-1 h-1 bg-[#4B5563] mt-2 mr-3 shrink-0" /> Continuous optimization
+                    </li>
+                  </ul>
+                  
+                  <div className="pt-6 border-t border-[#2C3647]">
+                    <div className="text-[11px] text-[#7E8794] font-mono uppercase tracking-wider mb-2">Best For</div>
+                    <p className="text-[14px] text-[#E6EAF0]">Agencies operating at high scale with sustained demand growth.</p>
+                  </div>
+                </div>
+              </ScrollAnimation>
+            </div>
+          </div>
+        </section>
+
+        {/* SECTION 5 — Structured Comparison Table */}
+        <section className="py-[120px] border-b border-[#2C3647] overflow-x-auto">
+          <div className="container px-6 mx-auto max-w-[1200px] min-w-[900px]">
+            <ScrollAnimation>
+              <h2 className="text-[28px] font-semibold text-primary-text mb-[60px]">
+                Architecture Comparison
+              </h2>
+              
+              <div className="border border-[#2C3647] rounded-[4px] bg-[#151A22]">
+                {/* Header */}
+                <div className="grid grid-cols-4 border-b border-[#2C3647] bg-[#1B2433]">
+                  <div className="p-5 text-[12px] text-[#7E8794] font-mono uppercase tracking-wider">System Layer</div>
+                  <div className="p-5 text-[14px] font-medium text-[#E6EAF0] border-l border-[#2C3647]">Core Pod</div>
+                  <div className="p-5 text-[14px] font-medium text-[#E6EAF0] border-l border-[#2C3647]">Growth Pod</div>
+                  <div className="p-5 text-[14px] font-medium text-[#E6EAF0] border-l border-[#2C3647]">Dedicated Pod</div>
+                </div>
+                
+                {/* Rows */}
+                <div className="grid grid-cols-4 border-b border-[#2C3647]">
+                  <div className="p-5 text-[14px] text-[#AAB2BF]">Automation Depth</div>
+                  <div className="p-5 text-[14px] text-[#AAB2BF] border-l border-[#2C3647]">Basic</div>
+                  <div className="p-5 text-[14px] text-[#AAB2BF] border-l border-[#2C3647]">Advanced</div>
+                  <div className="p-5 text-[14px] text-[#AAB2BF] border-l border-[#2C3647]">Full Architecture</div>
+                </div>
+                
+                <div className="grid grid-cols-4 border-b border-[#2C3647]">
+                  <div className="p-5 text-[14px] text-[#AAB2BF]">Development Capacity</div>
+                  <div className="p-5 text-[14px] text-[#AAB2BF] border-l border-[#2C3647]">Shared Support</div>
+                  <div className="p-5 text-[14px] text-[#AAB2BF] border-l border-[#2C3647]">Custom Builds</div>
+                  <div className="p-5 text-[14px] text-[#AAB2BF] border-l border-[#2C3647]">Dedicated Capacity</div>
+                </div>
+                
+                <div className="grid grid-cols-4 border-b border-[#2C3647]">
+                  <div className="p-5 text-[14px] text-[#AAB2BF]">Performance Systems</div>
+                  <div className="p-5 text-[14px] text-[#AAB2BF] border-l border-[#2C3647]">Foundational</div>
+                  <div className="p-5 text-[14px] text-[#AAB2BF] border-l border-[#2C3647]">Advanced Tracking</div>
+                  <div className="p-5 text-[14px] text-[#AAB2BF] border-l border-[#2C3647]">Full Performance Architecture</div>
+                </div>
+                
+                <div className="grid grid-cols-4 border-b border-[#2C3647]">
+                  <div className="p-5 text-[14px] text-[#AAB2BF]">Creative Infrastructure</div>
+                  <div className="p-5 text-[14px] text-[#AAB2BF] border-l border-[#2C3647]">Workflow Systems</div>
+                  <div className="p-5 text-[14px] text-[#AAB2BF] border-l border-[#2C3647]">Production Pipelines</div>
+                  <div className="p-5 text-[14px] text-[#AAB2BF] border-l border-[#2C3647]">Integrated Creative Systems</div>
+                </div>
+                
+                <div className="grid grid-cols-4 border-b border-[#2C3647]">
+                  <div className="p-5 text-[14px] text-[#AAB2BF]">Retention Systems</div>
+                  <div className="p-5 text-[14px] text-[#AAB2BF] border-l border-[#2C3647]">Basic Automation</div>
+                  <div className="p-5 text-[14px] text-[#AAB2BF] border-l border-[#2C3647]">Lifecycle Systems</div>
+                  <div className="p-5 text-[14px] text-[#AAB2BF] border-l border-[#2C3647]">Full Retention Infrastructure</div>
+                </div>
+                
+                <div className="grid grid-cols-4">
+                  <div className="p-5 text-[14px] text-[#AAB2BF]">Operational Support</div>
+                  <div className="p-5 text-[14px] text-[#AAB2BF] border-l border-[#2C3647]">Oversight</div>
+                  <div className="p-5 text-[14px] text-[#AAB2BF] border-l border-[#2C3647]">Embedded Support</div>
+                  <div className="p-5 text-[14px] text-[#AAB2BF] border-l border-[#2C3647]">Dedicated Pod Team</div>
+                </div>
+              </div>
+            </ScrollAnimation>
+          </div>
+        </section>
+
+        {/* SECTION 6 — Why Pods Replace Hiring */}
+        <section className="py-[120px] border-b border-[#2C3647]">
+          <div className="container px-6 mx-auto max-w-[1100px]">
+            <ScrollAnimation>
+              <div className="mb-[60px]">
+                <h2 className="text-[28px] font-semibold text-primary-text mb-4">
+                  Hiring vs. Infrastructure
+                </h2>
+                <p className="text-[18px] text-[#AAB2BF]">
+                  Hiring scales linearly. <span className="text-[#E6EAF0] font-medium">Infrastructure Pods scale operational leverage.</span>
+                </p>
+              </div>
+              
+              <div className="grid grid-cols-1 md:grid-cols-2 border border-[#2C3647] rounded-[4px] overflow-hidden">
+                {/* Hiring Column */}
+                <div className="p-10 bg-[#151A22] border-b md:border-b-0 md:border-r border-[#2C3647]">
+                  <h3 className="text-[14px] font-mono uppercase tracking-wider text-[#7E8794] mb-8">Hiring</h3>
+                  <ul className="space-y-5">
+                    <li className="flex items-start text-[15px] text-[#AAB2BF]">
+                      <div className="w-1.5 h-1.5 bg-[#4B5563] mt-2 mr-4 shrink-0 rounded-[1px]" /> Fixed salaries
+                    </li>
+                    <li className="flex items-start text-[15px] text-[#AAB2BF]">
+                      <div className="w-1.5 h-1.5 bg-[#4B5563] mt-2 mr-4 shrink-0 rounded-[1px]" /> Recruitment and onboarding time
+                    </li>
+                    <li className="flex items-start text-[15px] text-[#AAB2BF]">
+                      <div className="w-1.5 h-1.5 bg-[#4B5563] mt-2 mr-4 shrink-0 rounded-[1px]" /> HR and compliance overhead
+                    </li>
+                    <li className="flex items-start text-[15px] text-[#AAB2BF]">
+                      <div className="w-1.5 h-1.5 bg-[#4B5563] mt-2 mr-4 shrink-0 rounded-[1px]" /> Role-specific skill limits
+                    </li>
+                  </ul>
+                </div>
+                
+                {/* Infrastructure Column */}
+                <div className="p-10 bg-[#1B2433]">
+                  <h3 className="text-[14px] font-mono uppercase tracking-wider text-[#E6EAF0] mb-8">Infrastructure Pod</h3>
+                  <ul className="space-y-5">
+                    <li className="flex items-start text-[15px] text-[#E6EAF0]">
+                      <div className="w-1.5 h-1.5 bg-[#3A5CCC] mt-2 mr-4 shrink-0 rounded-[1px]" /> Immediate deployment
+                    </li>
+                    <li className="flex items-start text-[15px] text-[#E6EAF0]">
+                      <div className="w-1.5 h-1.5 bg-[#3A5CCC] mt-2 mr-4 shrink-0 rounded-[1px]" /> Scalable operational capacity
+                    </li>
+                    <li className="flex items-start text-[15px] text-[#E6EAF0]">
+                      <div className="w-1.5 h-1.5 bg-[#3A5CCC] mt-2 mr-4 shrink-0 rounded-[1px]" /> No employment overhead
+                    </li>
+                    <li className="flex items-start text-[15px] text-[#E6EAF0]">
+                      <div className="w-1.5 h-1.5 bg-[#3A5CCC] mt-2 mr-4 shrink-0 rounded-[1px]" /> Cross-functional execution
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </ScrollAnimation>
+          </div>
+        </section>
+
+        {/* SECTION 7 — Deployment Timeline */}
+        <section className="py-[120px] border-b border-[#2C3647] bg-[#151A22]">
+          <div className="container px-6 mx-auto max-w-[1100px]">
+            <ScrollAnimation>
+              <div className="max-w-[680px] mb-[80px]">
+                <h2 className="text-[28px] font-semibold text-primary-text mb-6">
+                  Deployment Timeline
+                </h2>
+                <div className="space-y-2 text-[16px] text-[#AAB2BF] leading-relaxed">
+                  <p>Pods are deployed within 2–6 weeks depending on scope.</p>
+                  <p>Initial infrastructure becomes operational upon deployment.</p>
+                  <p className="text-[#E6EAF0] font-medium mt-4">Continuous optimization begins immediately.</p>
+                </div>
+              </div>
+              
+              {/* Desktop Timeline */}
+              <div className="relative hidden md:block">
+                <div className="absolute top-[5px] left-[12.5%] right-[12.5%] h-px bg-[#2C3647]" />
+                <div className="relative z-10 grid grid-cols-4 gap-4 text-center">
+                  {['Assessment', 'Architecture', 'Deployment', 'Optimization'].map((step, i) => (
+                    <div key={i} className="flex flex-col items-center">
+                      <div className="w-3 h-3 bg-[#4B5563] rounded-[2px] mb-4" />
+                      <span className="text-[12px] text-[#AAB2BF] font-mono uppercase tracking-wider">{step}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Mobile Timeline */}
+              <div className="md:hidden space-y-8 pl-4 border-l border-[#2C3647] ml-2">
+                {['Assessment', 'Architecture', 'Deployment', 'Optimization'].map((step, i) => (
+                  <div key={i} className="relative">
+                    <div className="absolute -left-[21px] top-1.5 w-2.5 h-2.5 bg-[#4B5563] rounded-[2px]" />
+                    <span className="text-[13px] text-[#AAB2BF] font-mono uppercase tracking-wider">{step}</span>
+                  </div>
+                ))}
+              </div>
+            </ScrollAnimation>
+          </div>
+        </section>
+
+        {/* SECTION 8 — Final CTA */}
+        <section className="pt-[100px] pb-[120px]">
+          <div className="container px-6 mx-auto max-w-[1100px] text-center">
+            <ScrollAnimation>
+              <h2 className="text-[36px] md:text-[42px] font-semibold text-primary-text mb-[40px] tracking-tight">
+                Deploy Infrastructure That Scales With You.
+              </h2>
+              
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-[18px]">
+                <Button className="w-full sm:w-auto bg-accent-highlight hover:bg-accent-core text-white px-[28px] py-[16px] h-auto rounded-[4px] font-medium transition-colors duration-180 shadow-none border-none">
+                  Request Infrastructure Assessment
+                </Button>
+                <Button variant="outline" className="w-full sm:w-auto bg-transparent border border-[#2C3647] hover:border-[#3A4659] hover:bg-[#141C2B] text-[#E2E8F0] px-[28px] py-[16px] h-auto rounded-[4px] font-medium transition-colors duration-180 shadow-none">
+                  Expand Delivery Capacity
+                </Button>
+              </div>
+            </ScrollAnimation>
+          </div>
+        </section>
+      </main>
+
+      <Footer />
+    </div>
+  );
+}

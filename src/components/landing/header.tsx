@@ -20,6 +20,7 @@ export const Header = () => {
         </Link>
         <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-muted-text">
           <Link href="/architecture" className="transition-colors hover:text-primary-text">Architecture</Link>
+          <Link href="/pods" className="transition-colors hover:text-primary-text">Pods</Link>
           <Link href="/#capabilities" className="transition-colors hover:text-primary-text">Capabilities</Link>
           <Link href="/#model" className="transition-colors hover:text-primary-text">Model</Link>
           <Link href="/#process" className="transition-colors hover:text-primary-text">Process</Link>
