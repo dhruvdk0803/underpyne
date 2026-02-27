@@ -14,7 +14,7 @@ export default function CookiePolicyPage() {
         </Link>
 
         <h1 className="text-4xl md:text-5xl font-semibold mb-4 tracking-tight">Cookie Policy</h1>
-        <p className="text-[#4B5563] mb-12">Last updated: October 24, 2023</p>
+        <p className="text-[#4B5563] mb-12">Last updated: December 24, 2025</p>
         
         <hr className="border-[#E5E7EB] mb-12" />
 
