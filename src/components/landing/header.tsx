@@ -13,9 +13,9 @@ export const Header = () => {
   const navLinks = [
     { name: "Architecture", href: "/architecture" },
     { name: "Pods", href: "/pods" },
+    { name: "Practice", href: "/practice" },
     { name: "Capabilities", href: "/#capabilities" },
     { name: "Model", href: "/#model" },
-    { name: "Process", href: "/#process" },
     { name: "Assessment", href: "/assessment" },
   ];
 
