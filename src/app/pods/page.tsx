@@ -172,121 +172,130 @@ export default function PodsPage() {
           </div>
         </section>
 
-        {/* SECTION 4 — Pod Tiers */}
+        {/* SECTION 4 — Infrastructure Modules */}
         <section className="py-[120px] border-b border-[#2C3647]">
           <div className="container px-6 mx-auto max-w-[1200px]">
             <ScrollAnimation>
               <h2 className="text-[28px] font-semibold text-primary-text mb-[60px]">
-                Infrastructure Pod Tiers
+                Infrastructure Modules
               </h2>
             </ScrollAnimation>
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
               {/* Core Pod */}
               <ScrollAnimation delay={0.1}>
-                <div className="bg-[#1B2433] border border-[#2C3647] p-8 rounded-[4px] h-full flex flex-col">
-                  <h3 className="text-[20px] font-medium text-[#E6EAF0] mb-4">Core Infrastructure Pod</h3>
-                  <p className="text-[14px] text-[#AAB2BF] mb-8 min-h-[42px]">
-                    Designed for agencies beginning to experience operational strain.
+                <div className="bg-[#0A0C10] border border-[#2C3647] border-t-[2px] border-t-[#3A4659] p-8 rounded-[2px] h-full flex flex-col">
+                  <div className="text-[10px] text-[#7E8794] font-mono uppercase tracking-wider mb-2">Deployment Unit 01</div>
+                  <h3 className="text-[18px] font-medium text-[#E6EAF0] mb-3">Core Infrastructure Pod</h3>
+                  <p className="text-[14px] text-[#AAB2BF] mb-8 leading-relaxed min-h-[60px]">
+                    Structured automation and backend systems designed to relieve early operational strain.
                   </p>
                   
-                  <div className="text-[11px] text-[#7E8794] font-mono uppercase tracking-wider mb-4">Includes</div>
+                  <div className="text-[11px] text-[#7E8794] font-mono uppercase tracking-wider mb-4 border-b border-[#2C3647] pb-2">Operational Scope</div>
                   <ul className="space-y-3 mb-10 flex-grow">
                     <li className="flex items-start text-[14px] text-[#AAB2BF]">
-                      <div className="w-1 h-1 bg-[#4B5563] mt-2 mr-3 shrink-0" /> Workflow automation systems
+                      <span className="mr-3 text-[#4B5563] mt-[2px]">—</span> Workflow automation systems
                     </li>
                     <li className="flex items-start text-[14px] text-[#AAB2BF]">
-                      <div className="w-1 h-1 bg-[#4B5563] mt-2 mr-3 shrink-0" /> Technical backend support
+                      <span className="mr-3 text-[#4B5563] mt-[2px]">—</span> Technical backend support
                     </li>
                     <li className="flex items-start text-[14px] text-[#AAB2BF]">
-                      <div className="w-1 h-1 bg-[#4B5563] mt-2 mr-3 shrink-0" /> Foundational SEO infrastructure
+                      <span className="mr-3 text-[#4B5563] mt-[2px]">—</span> Foundational SEO infrastructure
                     </li>
                     <li className="flex items-start text-[14px] text-[#AAB2BF]">
-                      <div className="w-1 h-1 bg-[#4B5563] mt-2 mr-3 shrink-0" /> Reporting automation
+                      <span className="mr-3 text-[#4B5563] mt-[2px]">—</span> Reporting automation
                     </li>
                     <li className="flex items-start text-[14px] text-[#AAB2BF]">
-                      <div className="w-1 h-1 bg-[#4B5563] mt-2 mr-3 shrink-0" /> Operational oversight
+                      <span className="mr-3 text-[#4B5563] mt-[2px]">—</span> Operational oversight
                     </li>
                   </ul>
                   
                   <div className="pt-6 border-t border-[#2C3647]">
-                    <div className="text-[11px] text-[#7E8794] font-mono uppercase tracking-wider mb-2">Best For</div>
-                    <p className="text-[14px] text-[#E6EAF0]">10–20 employee agencies increasing client volume.</p>
+                    <div className="text-[11px] text-[#7E8794] font-mono uppercase tracking-wider mb-3">Best Fit</div>
+                    <p className="text-[13px] text-[#AAB2BF] leading-relaxed">Agencies with 10–20 team members increasing client volume and coordination complexity.</p>
                   </div>
                 </div>
               </ScrollAnimation>
 
               {/* Growth Pod */}
               <ScrollAnimation delay={0.2}>
-                <div className="bg-[#1B2433] border border-[#2C3647] p-8 rounded-[4px] h-full flex flex-col">
-                  <h3 className="text-[20px] font-medium text-[#E6EAF0] mb-4">Growth Infrastructure Pod</h3>
-                  <p className="text-[14px] text-[#AAB2BF] mb-8 min-h-[42px]">
-                    Designed for agencies actively scaling delivery.
+                <div className="bg-[#0A0C10] border border-[#2C3647] border-t-[2px] border-t-[#3A4659] p-8 rounded-[2px] h-full flex flex-col">
+                  <div className="text-[10px] text-[#7E8794] font-mono uppercase tracking-wider mb-2">Deployment Unit 02</div>
+                  <h3 className="text-[18px] font-medium text-[#E6EAF0] mb-3">Growth Infrastructure Pod</h3>
+                  <p className="text-[14px] text-[#AAB2BF] mb-8 leading-relaxed min-h-[60px]">
+                    Advanced backend architecture designed to support multi-client scaling and service expansion.
                   </p>
                   
-                  <div className="text-[11px] text-[#7E8794] font-mono uppercase tracking-wider mb-4">Includes</div>
+                  <div className="text-[11px] text-[#7E8794] font-mono uppercase tracking-wider mb-4 border-b border-[#2C3647] pb-2">Operational Scope</div>
                   <ul className="space-y-3 mb-10 flex-grow">
                     <li className="flex items-start text-[14px] text-[#AAB2BF]">
-                      <div className="w-1 h-1 bg-[#4B5563] mt-2 mr-3 shrink-0" /> Advanced automation architecture
+                      <span className="mr-3 text-[#4B5563] mt-[2px]">—</span> Advanced automation architecture
                     </li>
                     <li className="flex items-start text-[14px] text-[#AAB2BF]">
-                      <div className="w-1 h-1 bg-[#4B5563] mt-2 mr-3 shrink-0" /> Custom backend development
+                      <span className="mr-3 text-[#4B5563] mt-[2px]">—</span> Custom backend development
                     </li>
                     <li className="flex items-start text-[14px] text-[#AAB2BF]">
-                      <div className="w-1 h-1 bg-[#4B5563] mt-2 mr-3 shrink-0" /> Funnel and performance systems
+                      <span className="mr-3 text-[#4B5563] mt-[2px]">—</span> Funnel and performance systems
                     </li>
                     <li className="flex items-start text-[14px] text-[#AAB2BF]">
-                      <div className="w-1 h-1 bg-[#4B5563] mt-2 mr-3 shrink-0" /> Creative production workflows
+                      <span className="mr-3 text-[#4B5563] mt-[2px]">—</span> Creative production workflows
                     </li>
                     <li className="flex items-start text-[14px] text-[#AAB2BF]">
-                      <div className="w-1 h-1 bg-[#4B5563] mt-2 mr-3 shrink-0" /> Lifecycle automation
+                      <span className="mr-3 text-[#4B5563] mt-[2px]">—</span> Lifecycle automation
                     </li>
                   </ul>
                   
                   <div className="pt-6 border-t border-[#2C3647]">
-                    <div className="text-[11px] text-[#7E8794] font-mono uppercase tracking-wider mb-2">Best For</div>
-                    <p className="text-[14px] text-[#E6EAF0]">Agencies expanding services or increasing multi-client complexity.</p>
+                    <div className="text-[11px] text-[#7E8794] font-mono uppercase tracking-wider mb-3">Best Fit</div>
+                    <p className="text-[13px] text-[#AAB2BF] leading-relaxed">Agencies expanding services or increasing delivery complexity across multiple client accounts.</p>
                   </div>
                 </div>
               </ScrollAnimation>
 
               {/* Dedicated Pod */}
               <ScrollAnimation delay={0.3}>
-                <div className="bg-[#1B2433] border border-[#2C3647] p-8 rounded-[4px] h-full flex flex-col">
-                  <h3 className="text-[20px] font-medium text-[#E6EAF0] mb-4">Dedicated Infrastructure Pod</h3>
-                  <p className="text-[14px] text-[#AAB2BF] mb-8 min-h-[42px]">
-                    Full backend infrastructure deployment.
+                <div className="bg-[#0A0C10] border border-[#2C3647] border-t-[2px] border-t-[#3A4659] p-8 rounded-[2px] h-full flex flex-col">
+                  <div className="text-[10px] text-[#7E8794] font-mono uppercase tracking-wider mb-2">Deployment Unit 03</div>
+                  <h3 className="text-[18px] font-medium text-[#E6EAF0] mb-3">Dedicated Infrastructure Pod</h3>
+                  <p className="text-[14px] text-[#AAB2BF] mb-8 leading-relaxed min-h-[60px]">
+                    Full backend infrastructure deployment with continuous optimization and dedicated capacity.
                   </p>
                   
-                  <div className="text-[11px] text-[#7E8794] font-mono uppercase tracking-wider mb-4">Includes</div>
+                  <div className="text-[11px] text-[#7E8794] font-mono uppercase tracking-wider mb-4 border-b border-[#2C3647] pb-2">Operational Scope</div>
                   <ul className="space-y-3 mb-10 flex-grow">
                     <li className="flex items-start text-[14px] text-[#AAB2BF]">
-                      <div className="w-1 h-1 bg-[#4B5563] mt-2 mr-3 shrink-0" /> Dedicated development capacity
+                      <span className="mr-3 text-[#4B5563] mt-[2px]">—</span> Dedicated development capacity
                     </li>
                     <li className="flex items-start text-[14px] text-[#AAB2BF]">
-                      <div className="w-1 h-1 bg-[#4B5563] mt-2 mr-3 shrink-0" /> AI system implementation
+                      <span className="mr-3 text-[#4B5563] mt-[2px]">—</span> AI system implementation
                     </li>
                     <li className="flex items-start text-[14px] text-[#AAB2BF]">
-                      <div className="w-1 h-1 bg-[#4B5563] mt-2 mr-3 shrink-0" /> Comprehensive automation layer
+                      <span className="mr-3 text-[#4B5563] mt-[2px]">—</span> Comprehensive automation layer
                     </li>
                     <li className="flex items-start text-[14px] text-[#AAB2BF]">
-                      <div className="w-1 h-1 bg-[#4B5563] mt-2 mr-3 shrink-0" /> Performance and SEO infrastructure
+                      <span className="mr-3 text-[#4B5563] mt-[2px]">—</span> Performance and SEO infrastructure
                     </li>
                     <li className="flex items-start text-[14px] text-[#AAB2BF]">
-                      <div className="w-1 h-1 bg-[#4B5563] mt-2 mr-3 shrink-0" /> Retention and lifecycle systems
+                      <span className="mr-3 text-[#4B5563] mt-[2px]">—</span> Retention and lifecycle systems
                     </li>
                     <li className="flex items-start text-[14px] text-[#AAB2BF]">
-                      <div className="w-1 h-1 bg-[#4B5563] mt-2 mr-3 shrink-0" /> Continuous optimization
+                      <span className="mr-3 text-[#4B5563] mt-[2px]">—</span> Continuous optimization
                     </li>
                   </ul>
                   
                   <div className="pt-6 border-t border-[#2C3647]">
-                    <div className="text-[11px] text-[#7E8794] font-mono uppercase tracking-wider mb-2">Best For</div>
-                    <p className="text-[14px] text-[#E6EAF0]">Agencies operating at high scale with sustained demand growth.</p>
+                    <div className="text-[11px] text-[#7E8794] font-mono uppercase tracking-wider mb-3">Best Fit</div>
+                    <p className="text-[13px] text-[#AAB2BF] leading-relaxed">Agencies operating at high scale with sustained demand growth.</p>
                   </div>
                 </div>
               </ScrollAnimation>
             </div>
+
+            <ScrollAnimation delay={0.4}>
+              <p className="text-center text-[13px] text-[#7E8794] font-mono mt-[60px]">
+                Pods are deployed based on operational load and growth trajectory.
+              </p>
+            </ScrollAnimation>
           </div>
         </section>
 
@@ -411,77 +420,56 @@ export default function PodsPage() {
         </section>
 
         {/* SECTION 7 — Deployment Timeline */}
-        <section className="py-[80px] border-b border-[#2C3647] bg-[#151A22]">
+        <section className="py-[96px] border-b border-[#2C3647] bg-[#151A22]">
           <div className="container px-6 mx-auto max-w-[1100px]">
-            <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.2fr] gap-[60px] lg:gap-[100px] items-start">
+            <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.2fr] gap-[60px] lg:gap-[100px]">
               
               {/* Left Column */}
               <ScrollAnimation>
-                <div className="w-8 h-px bg-[#3A4659] mb-6" />
                 <div className="text-[12px] text-[#7E8794] font-mono uppercase tracking-wider mb-4">
                   Deployment Model
                 </div>
-                
-                <div className="flex items-center gap-6 mb-6">
-                  <h2 className="text-[28px] font-semibold text-primary-text whitespace-nowrap">
-                    Deployment Timeline
-                  </h2>
-                  {/* Horizontal Guide Line */}
-                  <div className="hidden lg:block h-px bg-[#2C3647] flex-grow translate-y-[2px]" />
-                </div>
-                
-                <div className="space-y-4 text-[15px] text-[#AAB2BF] leading-relaxed max-w-[420px]">
+                <h2 className="text-[28px] font-semibold text-primary-text mb-6">
+                  Deployment Timeline
+                </h2>
+                <div className="space-y-4 text-[16px] text-[#AAB2BF] leading-relaxed">
                   <p>Pods are deployed within 2–6 weeks depending on scope.</p>
                   <p>Initial infrastructure becomes operational upon deployment.</p>
-                  <p className="text-[#E6EAF0] font-medium text-[16px] mt-4">
+                  <p className="text-[#E6EAF0] font-medium text-[18px] mt-2">
                     Continuous optimization begins immediately.
                   </p>
                 </div>
               </ScrollAnimation>
 
               {/* Right Column */}
-              <div className="relative flex flex-col mt-2 lg:mt-0">
-                {/* Base Spine */}
-                <div className="absolute left-[5px] top-[-24px] bottom-[-24px] w-[2px] bg-[#232A35]" />
+              <div className="relative flex flex-col gap-8">
+                {/* Thin connector line */}
+                <div className="absolute left-[5px] top-[5px] bottom-[5px] w-px bg-[#2C3647]" />
 
                 {[
-                  { num: "01", title: "Assessment", desc: "Operational audit and infrastructure mapping.", time: "(Week 1)" },
-                  { num: "02", title: "Architecture", desc: "Backend systems design and automation blueprinting.", time: "(Week 2–3)" },
-                  { num: "03", title: "Deployment", desc: "Infrastructure integration and system activation.", time: "(Week 3–6 depending on scope)" },
-                  { num: "04", title: "Optimization", desc: "Continuous refinement and operational tuning.", time: "(Ongoing)" },
-                ].map((phase, i, arr) => (
-                  <ScrollAnimation key={i} delay={i * 0.15} className="relative flex items-start gap-8 pb-12 last:pb-0 group">
-                    
-                    {/* Active Spine Segment (draws from this node to the next) */}
-                    {i < arr.length - 1 && (
-                      <motion.div
-                        initial={{ scaleY: 0 }}
-                        whileInView={{ scaleY: 1 }}
-                        viewport={{ once: true, margin: "-20% 0px -20% 0px" }}
-                        transition={{ duration: 0.6, delay: 0.2, ease: "easeInOut" }}
-                        className="absolute left-[5px] top-[14px] bottom-0 w-[2px] bg-[#3A4659] origin-top"
-                      />
-                    )}
+                  { num: "01", title: "Assessment", desc: "Operational audit and infrastructure mapping.", time: "(Week 1)", isLast: false },
+                  { num: "02", title: "Architecture", desc: "Backend systems design and automation blueprinting.", time: "(Week 2–3)", isLast: false },
+                  { num: "03", title: "Deployment", desc: "Infrastructure integration and system activation.", time: "(Week 3–6 depending on scope)", isLast: false },
+                  { num: "04", title: "Optimization", desc: "Continuous refinement and operational tuning.", time: "(Ongoing)", isLast: true },
+                ].map((phase, i) => (
+                  <ScrollAnimation key={i} delay={i * 0.1}>
+                    <div className="relative flex items-start gap-6">
+                      {/* Node */}
+                      <div className={`relative z-10 w-3 h-3 mt-1.5 shrink-0 border border-[#4B5563] ${phase.isLast ? 'bg-[#4B5563]' : 'bg-[#151A22]'}`} />
 
-                    {/* Node */}
-                    <motion.div
-                      initial={{ backgroundColor: "#151A22", borderColor: "#3A4659" }}
-                      whileInView={{ backgroundColor: "#4B5563", borderColor: "#4B5563" }}
-                      viewport={{ once: true, margin: "-20% 0px -20% 0px" }}
-                      transition={{ duration: 0.3 }}
-                      className="relative z-10 w-3 h-3 mt-1.5 shrink-0 border-[2px]"
-                    />
-
-                    {/* Content */}
-                    <div className="flex flex-col pt-0">
-                      <span className="text-[10px] text-[#7E8794] font-mono uppercase tracking-wider mb-1.5 block">Phase {phase.num}</span>
-                      <span className="text-[16px] font-semibold text-[#E6EAF0] mb-3 block">{phase.title}</span>
-                      <p className="text-[14px] text-[#AAB2BF] leading-relaxed mb-1.5">
-                        {phase.desc}
-                      </p>
-                      <span className="text-[12px] text-[#6B7280] font-mono block">
-                        {phase.time}
-                      </span>
+                      {/* Content */}
+                      <div className="flex flex-col">
+                        <div className="flex items-baseline gap-3 mb-1">
+                          <span className="text-[12px] text-[#7E8794] font-mono uppercase tracking-wider">Phase {phase.num}</span>
+                          <span className="text-[16px] font-medium text-[#E6EAF0]">— {phase.title}</span>
+                        </div>
+                        <p className="text-[15px] text-[#AAB2BF] leading-relaxed mb-1">
+                          {phase.desc}
+                        </p>
+                        <span className="text-[13px] text-[#7E8794] font-mono">
+                          {phase.time}
+                        </span>
+                      </div>
                     </div>
                   </ScrollAnimation>
                 ))}
