@@ -4,7 +4,13 @@ import { Button } from "@/components/ui/button";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { InfrastructureConsole } from "./infrastructure-console";
 import { useEffect, useRef } from "react";
-import Spline from '@splinetool/react-spline/next';
+import dynamic from "next/dynamic";
+
+// Dynamically import Spline with SSR disabled to prevent hydration/window errors
+const Spline = dynamic(() => import('@splinetool/react-spline'), { 
+  ssr: false,
+  loading: () => <div className="absolute inset-0 bg-infra-black" />
+});
 
 export const Hero = () => {
   const { scrollY } = useScroll();
@@ -50,7 +56,7 @@ export const Hero = () => {
     <section className="relative flex items-center justify-center min-h-screen overflow-hidden bg-infra-black text-primary-text">
       
       {/* Spline 3D Background */}
-      <div className="absolute inset-0 z-0 opacity-90">
+      <div className="absolute inset-0 z-0 opacity-90 pointer-events-none">
         <Spline scene="https://prod.spline.design/EIE5YLWR8vTLMmEZ/scene.splinecode" />
       </div>
 
