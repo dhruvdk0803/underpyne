@@ -89,7 +89,7 @@ export default function AssessmentPage() {
             >
               <button 
                 onClick={scrollToForm}
-                className="group relative inline-flex items-center justify-center h-[48px] px-[24px] bg-[#E6EAF0] hover:bg-[#D0D6E0] text-[#0E1116] text-[15px] font-medium rounded-[6px] border border-transparent hover:border-[#AAB2BF] transition-all duration-200 ease-out"
+                className="group relative inline-flex items-center justify-center h-[48px] px-[24px] bg-accent-highlight hover:bg-accent-core text-white text-[15px] font-medium rounded-[6px] border-none shadow-none transition-all duration-200 ease-out"
               >
                 Begin Diagnostic
                 <ArrowRight className="w-4 h-4 ml-2 transition-transform duration-200 ease-out group-hover:translate-x-1" />
