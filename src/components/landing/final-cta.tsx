@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { ScrollAnimation } from "../scroll-animation";
+import Link from "next/link";
 
 export const FinalCta = () => {
   return (
@@ -11,9 +12,11 @@ export const FinalCta = () => {
               Build Infrastructure That Scales With You.
             </h2>
             <div className="flex flex-col items-center justify-center gap-6 sm:flex-row">
-              <Button className="h-[44px] px-[22px] text-[15px] font-medium text-white bg-[#2F4AA8] hover:bg-[#263E8F] transition-colors rounded-[6px] shadow-none border-none">
-                Request Infrastructure Assessment
-              </Button>
+              <Link href="/assessment">
+                <Button className="h-[44px] px-[22px] text-[15px] font-medium text-white bg-[#2F4AA8] hover:bg-[#263E8F] transition-colors rounded-[6px] shadow-none border-none">
+                  Request Infrastructure Assessment
+                </Button>
+              </Link>
               <a href="#" className="text-[15px] font-medium text-secondary-text hover:text-primary-text hover:underline underline-offset-4 transition-all">
                 Speak With an Advisor
               </a>

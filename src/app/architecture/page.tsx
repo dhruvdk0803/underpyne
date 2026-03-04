@@ -5,6 +5,7 @@ import { Footer } from "@/components/landing/footer";
 import { Button } from "@/components/ui/button";
 import { ScrollAnimation } from "@/components/scroll-animation";
 import { motion } from "framer-motion";
+import Link from "next/link";
 
 const layers = [
   {
@@ -147,9 +148,11 @@ export default function ArchitecturePage() {
               <p className="text-[18px] md:text-[20px] text-[#AAB2BF] max-w-[720px] leading-relaxed mb-10">
                 A deployable backend layer designed to increase delivery capacity without increasing headcount.
               </p>
-              <Button className="bg-accent-highlight hover:bg-accent-core text-white px-[28px] py-[16px] h-auto rounded-[8px] font-medium transition-colors duration-180 shadow-none border-none">
-                Request Infrastructure Assessment
-              </Button>
+              <Link href="/assessment">
+                <Button className="bg-accent-highlight hover:bg-accent-core text-white px-[28px] py-[16px] h-auto rounded-[8px] font-medium transition-colors duration-180 shadow-none border-none">
+                  Request Infrastructure Assessment
+                </Button>
+              </Link>
             </ScrollAnimation>
           </div>
         </section>
@@ -415,9 +418,11 @@ export default function ArchitecturePage() {
               </h2>
               
               <div className="flex flex-col sm:flex-row items-center justify-center gap-[18px]">
-                <Button className="w-full sm:w-auto bg-accent-highlight hover:bg-accent-core text-white px-[28px] py-[16px] h-auto rounded-[8px] font-medium transition-colors duration-180 shadow-none border-none">
-                  Request Infrastructure Assessment
-                </Button>
+                <Link href="/assessment" className="w-full sm:w-auto">
+                  <Button className="w-full sm:w-auto bg-accent-highlight hover:bg-accent-core text-white px-[28px] py-[16px] h-auto rounded-[8px] font-medium transition-colors duration-180 shadow-none border-none">
+                    Request Infrastructure Assessment
+                  </Button>
+                </Link>
                 <Button variant="outline" className="w-full sm:w-auto bg-transparent border border-[#2C3647] hover:border-[#3A4659] hover:bg-[#141C2B] text-[#E2E8F0] px-[28px] py-[16px] h-auto rounded-[8px] font-medium transition-colors duration-180 shadow-none">
                   Expand Delivery Capacity
                 </Button>

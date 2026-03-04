@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import Link from "next/link";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -101,9 +102,11 @@ export const InfrastructureConsole = () => {
             <div className="space-y-5">
               <p className="text-[15px] font-medium text-primary-text">Would you like a full infrastructure assessment?</p>
               <div className="flex flex-col gap-4 sm:flex-row">
-                <Button className="h-10 px-5 text-[14px] font-medium text-white bg-accent-highlight hover:bg-accent-core rounded-[4px] shadow-none border-none">
-                  Request Assessment
-                </Button>
+                <Link href="/assessment">
+                  <Button className="h-10 px-5 text-[14px] font-medium text-white bg-accent-highlight hover:bg-accent-core rounded-[4px] shadow-none border-none">
+                    Request Assessment
+                  </Button>
+                </Link>
                 <Button variant="outline" className="h-10 px-5 text-[14px] font-medium border-border-divider bg-transparent hover:bg-layer-bg text-primary-text rounded-[4px] shadow-none">
                   Download Report
                 </Button>

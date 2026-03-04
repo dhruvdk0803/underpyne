@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { InfrastructureConsole } from "./infrastructure-console";
 import { useEffect, useRef } from "react";
+import Link from "next/link";
 
 export const Hero = () => {
   const { scrollY } = useScroll();
@@ -131,9 +132,11 @@ export const Hero = () => {
           animate="visible"
           className="flex flex-col sm:flex-row items-center gap-[18px] mt-10 w-full sm:w-auto"
         >
-          <Button className="w-full sm:w-auto h-auto py-[16px] px-[28px] text-[15px] font-medium text-white bg-accent-highlight hover:bg-accent-core transition-colors duration-[180ms] ease-in-out rounded-[8px] shadow-none border-none">
-            Request Infrastructure Assessment
-          </Button>
+          <Link href="/assessment" className="w-full sm:w-auto">
+            <Button className="w-full sm:w-auto h-auto py-[16px] px-[28px] text-[15px] font-medium text-white bg-accent-highlight hover:bg-accent-core transition-colors duration-[180ms] ease-in-out rounded-[8px] shadow-none border-none">
+              Request Infrastructure Assessment
+            </Button>
+          </Link>
           <Button variant="outline" className="w-full sm:w-auto h-auto py-[16px] px-[28px] text-[15px] font-medium text-[#E2E8F0] bg-transparent border border-[#2C3647] hover:border-[#3A4659] hover:bg-[#141C2B] transition-colors duration-[180ms] ease-in-out rounded-[8px] shadow-none">
             Expand Your Capacity
           </Button>

@@ -5,6 +5,7 @@ import { Footer } from "@/components/landing/footer";
 import { Button } from "@/components/ui/button";
 import { ScrollAnimation } from "@/components/scroll-animation";
 import { motion } from "framer-motion";
+import Link from "next/link";
 
 export default function PodsPage() {
   return (
@@ -33,9 +34,11 @@ export default function PodsPage() {
                 Dedicated operational capacity deployed directly into your agency’s delivery system.
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-[18px]">
-                <Button className="w-full sm:w-auto bg-accent-highlight hover:bg-accent-core text-white px-[28px] py-[16px] h-auto rounded-[4px] font-medium transition-colors duration-180 shadow-none border-none">
-                  Request Infrastructure Assessment
-                </Button>
+                <Link href="/assessment" className="w-full sm:w-auto">
+                  <Button className="w-full sm:w-auto bg-accent-highlight hover:bg-accent-core text-white px-[28px] py-[16px] h-auto rounded-[4px] font-medium transition-colors duration-180 shadow-none border-none">
+                    Request Infrastructure Assessment
+                  </Button>
+                </Link>
                 <Button variant="outline" className="w-full sm:w-auto bg-transparent border border-[#2C3647] hover:border-[#3A4659] hover:bg-[#141C2B] text-[#E2E8F0] px-[28px] py-[16px] h-auto rounded-[4px] font-medium transition-colors duration-180 shadow-none">
                   Schedule Infrastructure Consultation
                 </Button>
@@ -490,9 +493,11 @@ export default function PodsPage() {
               </h2>
               
               <div className="flex flex-col sm:flex-row items-center justify-center gap-[18px]">
-                <Button className="w-full sm:w-auto bg-accent-highlight hover:bg-accent-core text-white px-[28px] py-[16px] h-auto rounded-[4px] font-medium transition-colors duration-180 shadow-none border-none">
-                  Request Infrastructure Assessment
-                </Button>
+                <Link href="/assessment" className="w-full sm:w-auto">
+                  <Button className="w-full sm:w-auto bg-accent-highlight hover:bg-accent-core text-white px-[28px] py-[16px] h-auto rounded-[4px] font-medium transition-colors duration-180 shadow-none border-none">
+                    Request Infrastructure Assessment
+                  </Button>
+                </Link>
                 <Button variant="outline" className="w-full sm:w-auto bg-transparent border border-[#2C3647] hover:border-[#3A4659] hover:bg-[#141C2B] text-[#E2E8F0] px-[28px] py-[16px] h-auto rounded-[4px] font-medium transition-colors duration-180 shadow-none">
                   Expand Delivery Capacity
                 </Button>
