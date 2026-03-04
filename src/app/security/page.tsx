@@ -58,16 +58,6 @@ export default function SecurityPage() {
       <main className="pt-[80px]">
         {/* SECTION 1 — HERO */}
         <section className="relative pt-[140px] pb-[100px] flex flex-col items-center text-center border-b border-[#2C3647] overflow-hidden">
-          {/* Subtle architectural grid */}
-          <div 
-            className="absolute inset-0 opacity-[0.05] pointer-events-none" 
-            style={{ 
-              backgroundImage: 'linear-gradient(#E6EAF0 1px, transparent 1px), linear-gradient(90deg, #E6EAF0 1px, transparent 1px)', 
-              backgroundSize: '64px 64px',
-              backgroundPosition: 'center center'
-            }} 
-          />
-          
           <div className="container relative z-10 max-w-[900px] px-6 mx-auto">
             <motion.h1 
               initial={{ opacity: 0 }} 

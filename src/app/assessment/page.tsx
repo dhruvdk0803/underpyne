@@ -34,16 +34,6 @@ export default function AssessmentPage() {
       <main className="pt-[80px]">
         {/* SECTION 1 — HERO */}
         <section className="relative flex flex-col items-center justify-center h-[75vh] min-h-[500px] border-b border-[#2C3647] overflow-hidden">
-          {/* Minimalist grid background */}
-          <div 
-            className="absolute inset-0 opacity-[0.03] blur-[1px] pointer-events-none" 
-            style={{ 
-              backgroundImage: 'linear-gradient(#E6EAF0 1px, transparent 1px), linear-gradient(90deg, #E6EAF0 1px, transparent 1px)', 
-              backgroundSize: '64px 64px',
-              backgroundPosition: 'center center'
-            }} 
-          />
-          
           <div className="container relative z-10 px-6 mx-auto max-w-[720px] text-center flex flex-col items-center">
             <motion.h1
               initial={{ opacity: 0 }}

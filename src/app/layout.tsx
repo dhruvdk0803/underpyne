@@ -26,12 +26,7 @@ export default function RootLayout({
           "antialiased font-sans bg-infra-black text-primary-text relative min-h-screen"
         )}
       >
-        {/* Global Structural Grid Motif (2% opacity) */}
-        <div className="pointer-events-none fixed inset-0 z-0 w-full h-full bg-[linear-gradient(to_right,rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:64px_64px]" />
-        
-        <div className="relative z-10">
-          {children}
-        </div>
+        {children}
       </body>
     </html>
   );
