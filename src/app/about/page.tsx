@@ -26,15 +26,6 @@ export default function AboutPage() {
           />
           
           <div className="container relative z-10 max-w-[850px] px-6 mx-auto">
-            <motion.div 
-              initial={{ opacity: 0 }} 
-              animate={{ opacity: 1 }} 
-              transition={{ duration: 0.6, ease: "easeOut" }} 
-              className="text-[12px] text-[#7E8794] font-mono uppercase tracking-wider mb-6"
-            >
-              Organizational Overview
-            </motion.div>
-            
             <motion.h1 
               initial={{ opacity: 0 }} 
               animate={{ opacity: 1 }} 
@@ -224,9 +215,6 @@ export default function AboutPage() {
                 ].map((block, i) => (
                   <ScrollAnimation key={i} delay={i * 0.1}>
                     <div className="bg-[#151A22] border border-[#2C3647] hover:border-[#4B5563] transition-colors duration-300 p-8 rounded-[4px] h-full flex flex-col">
-                      <div className="text-[10px] text-[#7E8794] font-mono uppercase tracking-wider mb-4">
-                        Differentiator
-                      </div>
                       <h3 className="text-[16px] font-medium text-[#E6EAF0] mb-3">
                         {block.title}
                       </h3>
