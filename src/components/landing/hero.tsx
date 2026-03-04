@@ -137,9 +137,11 @@ export const Hero = () => {
               Request Infrastructure Assessment
             </Button>
           </Link>
-          <Button variant="outline" className="w-full sm:w-auto h-auto py-[16px] px-[28px] text-[15px] font-medium text-[#E2E8F0] bg-transparent border border-[#2C3647] hover:border-[#3A4659] hover:bg-[#141C2B] transition-colors duration-[180ms] ease-in-out rounded-[8px] shadow-none">
-            Expand Your Capacity
-          </Button>
+          <Link href="/contact" className="w-full sm:w-auto">
+            <Button variant="outline" className="w-full sm:w-auto h-auto py-[16px] px-[28px] text-[15px] font-medium text-[#E2E8F0] bg-transparent border border-[#2C3647] hover:border-[#3A4659] hover:bg-[#141C2B] transition-colors duration-[180ms] ease-in-out rounded-[8px] shadow-none">
+              Expand Your Capacity
+            </Button>
+          </Link>
         </motion.div>
         
         <div className="w-full mt-12">

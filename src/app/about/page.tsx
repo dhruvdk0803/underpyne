@@ -276,9 +276,11 @@ export default function AboutPage() {
                     Request Infrastructure Assessment
                   </Button>
                 </Link>
-                <Button variant="outline" className="w-full sm:w-auto bg-transparent border-[#2C3647] text-[#E6EAF0] hover:border-[#4B5563] hover:bg-[#1B2433] px-8 h-12 rounded-[4px] font-medium shadow-none transition-colors duration-200">
-                  Expand Delivery Capacity
-                </Button>
+                <Link href="/contact" className="w-full sm:w-auto">
+                  <Button variant="outline" className="w-full sm:w-auto bg-transparent border-[#2C3647] text-[#E6EAF0] hover:border-[#4B5563] hover:bg-[#1B2433] px-8 h-12 rounded-[4px] font-medium shadow-none transition-colors duration-200">
+                    Expand Delivery Capacity
+                  </Button>
+                </Link>
               </div>
             </ScrollAnimation>
           </div>

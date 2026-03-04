@@ -423,9 +423,11 @@ export default function ArchitecturePage() {
                     Request Infrastructure Assessment
                   </Button>
                 </Link>
-                <Button variant="outline" className="w-full sm:w-auto bg-transparent border border-[#2C3647] hover:border-[#3A4659] hover:bg-[#141C2B] text-[#E2E8F0] px-[28px] py-[16px] h-auto rounded-[8px] font-medium transition-colors duration-180 shadow-none">
-                  Expand Delivery Capacity
-                </Button>
+                <Link href="/contact" className="w-full sm:w-auto">
+                  <Button variant="outline" className="w-full sm:w-auto bg-transparent border border-[#2C3647] hover:border-[#3A4659] hover:bg-[#141C2B] text-[#E2E8F0] px-[28px] py-[16px] h-auto rounded-[8px] font-medium transition-colors duration-180 shadow-none">
+                    Expand Delivery Capacity
+                  </Button>
+                </Link>
               </div>
             </ScrollAnimation>
           </div>

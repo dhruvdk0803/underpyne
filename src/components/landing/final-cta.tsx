@@ -17,9 +17,9 @@ export const FinalCta = () => {
                   Request Infrastructure Assessment
                 </Button>
               </Link>
-              <a href="#" className="text-[15px] font-medium text-secondary-text hover:text-primary-text hover:underline underline-offset-4 transition-all">
+              <Link href="/contact" className="text-[15px] font-medium text-secondary-text hover:text-primary-text hover:underline underline-offset-4 transition-all">
                 Speak With an Advisor
-              </a>
+              </Link>
             </div>
           </div>
         </ScrollAnimation>
