@@ -233,10 +233,6 @@ export default function ContactPage() {
                       <div className="text-[12px] text-[#7E8794] mb-1">Email</div>
                       <div className="text-[15px] text-[#E6EAF0]">contact@underpyne.com</div>
                     </div>
-                    <div className="py-4 border-b border-[#2C3647]">
-                      <div className="text-[12px] text-[#7E8794] mb-1">Deployment Model</div>
-                      <div className="text-[15px] text-[#E6EAF0]">Distributed / Remote-First</div>
-                    </div>
                     <div className="py-4 border-b border-[#2C3647] border-b-transparent">
                       <div className="text-[12px] text-[#7E8794] mb-1">Response Time</div>
                       <div className="text-[15px] text-[#E6EAF0]">Within 24 Hours</div>
