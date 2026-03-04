@@ -85,8 +85,6 @@ export default function ArticlePage() {
               <span className="text-[#E6EAF0]">{article.author.name}</span>
               <span className="text-[#4B5563]">•</span>
               <span>{article.readTime} min read</span>
-              <span className="text-[#4B5563]">•</span>
-              <span>{new Date(article.publishedDate).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</span>
             </div>
           </header>
 

@@ -93,7 +93,7 @@ function InsightsContent() {
       {/* CATEGORY FILTER BAR */}
       <div className="sticky top-[80px] z-40 bg-infra-black/80 backdrop-blur-md border-b border-[#1F2937]">
         <div className="container mx-auto max-w-[1100px] px-6">
-          <div className="flex items-center gap-8 overflow-x-auto no-scrollbar py-4 md:justify-center">
+          <div className="flex items-center gap-8 overflow-x-auto py-4 md:justify-center [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
             <button
               onClick={() => handleCategoryChange("all")}
               className={`whitespace-nowrap text-[14px] font-medium transition-colors relative pb-1 ${
@@ -144,8 +144,6 @@ function InsightsContent() {
                     </p>
                     <div className="flex items-center gap-3 text-[13px] text-[#7E8794] font-mono">
                       <span>{featuredArticle.readTime} min read</span>
-                      <span>•</span>
-                      <span>{new Date(featuredArticle.publishedDate).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</span>
                     </div>
                   </div>
                   <div className="order-1 md:order-2 relative aspect-[4/3] md:aspect-[16/10] overflow-hidden bg-[#151A22] border border-[#2C3647] rounded-[4px]">
@@ -179,8 +177,6 @@ function InsightsContent() {
                   </p>
                   <div className="pt-5 border-t border-[#1F2937] flex items-center gap-3 text-[12px] text-[#7E8794] font-mono mt-auto">
                     <span>{article.readTime} min read</span>
-                    <span>•</span>
-                    <span>{new Date(article.publishedDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</span>
                   </div>
                 </Link>
               </ScrollAnimation>
