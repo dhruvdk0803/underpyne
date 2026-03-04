@@ -15,16 +15,6 @@ export default function PodsPage() {
       <main className="pt-[80px]">
         {/* SECTION 1 — HERO */}
         <section className="pt-[120px] pb-[100px] border-b border-[#2C3647] relative overflow-hidden">
-          {/* Faint grid background */}
-          <div 
-            className="absolute inset-0 opacity-[0.15] pointer-events-none" 
-            style={{ 
-              backgroundImage: 'linear-gradient(#2C3647 1px, transparent 1px), linear-gradient(90deg, #2C3647 1px, transparent 1px)', 
-              backgroundSize: '48px 48px',
-              backgroundPosition: 'center center'
-            }} 
-          />
-          
           <div className="container relative z-10 px-6 mx-auto max-w-[1100px] text-center">
             <ScrollAnimation>
               <h1 className="text-[42px] md:text-[56px] font-semibold text-primary-text tracking-tight mb-6 leading-[1.1]">
