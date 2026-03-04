@@ -45,15 +45,6 @@ export default function AssessmentPage() {
           />
           
           <div className="container relative z-10 px-6 mx-auto max-w-[720px] text-center flex flex-col items-center">
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.4, ease: "easeOut" }}
-              className="text-[13px] text-[#7E8794] font-mono uppercase tracking-[0.15em] mb-[12px]"
-            >
-              System Diagnostic
-            </motion.div>
-            
             <motion.h1
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
