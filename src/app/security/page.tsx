@@ -69,15 +69,6 @@ export default function SecurityPage() {
           />
           
           <div className="container relative z-10 max-w-[900px] px-6 mx-auto">
-            <motion.div 
-              initial={{ opacity: 0 }} 
-              animate={{ opacity: 1 }} 
-              transition={{ duration: 0.4, ease: "easeOut" }} 
-              className="text-[12px] text-[#7E8794] font-mono uppercase tracking-wider mb-6"
-            >
-              Infrastructure Standards
-            </motion.div>
-            
             <motion.h1 
               initial={{ opacity: 0 }} 
               animate={{ opacity: 1 }} 
@@ -228,7 +219,6 @@ export default function SecurityPage() {
               <ScrollAnimation delay={0.0}>
                 <div className="relative bg-[#151A22] border border-[#2C3647] p-8 rounded-[2px] h-full flex flex-col">
                   <div className="absolute left-0 top-0 bottom-0 w-[2px] bg-[#4B5563] opacity-50" />
-                  <div className="text-[10px] text-[#7E8794] font-mono uppercase tracking-wider mb-4">System Control</div>
                   <h3 className="text-[16px] font-medium text-[#E6EAF0] mb-3">Log Monitoring Systems</h3>
                   <p className="text-[14px] text-[#AAB2BF] leading-relaxed">
                     Infrastructure visibility supports early detection of operational strain.
@@ -239,7 +229,6 @@ export default function SecurityPage() {
               <ScrollAnimation delay={0.1}>
                 <div className="relative bg-[#151A22] border border-[#2C3647] p-8 rounded-[2px] h-full flex flex-col">
                   <div className="absolute left-0 top-0 bottom-0 w-[2px] bg-[#4B5563] opacity-50" />
-                  <div className="text-[10px] text-[#7E8794] font-mono uppercase tracking-wider mb-4">System Control</div>
                   <h3 className="text-[16px] font-medium text-[#E6EAF0] mb-3">Performance Metric Tracking</h3>
                   <p className="text-[14px] text-[#AAB2BF] leading-relaxed">
                     Continuous measurement of system throughput and resource utilization.
@@ -250,7 +239,6 @@ export default function SecurityPage() {
               <ScrollAnimation delay={0.2}>
                 <div className="relative bg-[#151A22] border border-[#2C3647] p-8 rounded-[2px] h-full flex flex-col">
                   <div className="absolute left-0 top-0 bottom-0 w-[2px] bg-[#4B5563] opacity-50" />
-                  <div className="text-[10px] text-[#7E8794] font-mono uppercase tracking-wider mb-4">System Control</div>
                   <h3 className="text-[16px] font-medium text-[#E6EAF0] mb-3">System Health Diagnostics</h3>
                   <p className="text-[14px] text-[#AAB2BF] leading-relaxed">
                     Automated evaluation of backend services and database integrity.
@@ -261,7 +249,6 @@ export default function SecurityPage() {
               <ScrollAnimation delay={0.3}>
                 <div className="relative bg-[#151A22] border border-[#2C3647] p-8 rounded-[2px] h-full flex flex-col">
                   <div className="absolute left-0 top-0 bottom-0 w-[2px] bg-[#4B5563] opacity-50" />
-                  <div className="text-[10px] text-[#7E8794] font-mono uppercase tracking-wider mb-4">System Control</div>
                   <h3 className="text-[16px] font-medium text-[#E6EAF0] mb-3">Structured Optimization Cycles</h3>
                   <p className="text-[14px] text-[#AAB2BF] leading-relaxed">
                     Methodical refinement of infrastructure to sustain peak performance.
