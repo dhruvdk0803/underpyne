@@ -44,15 +44,6 @@ export default function ContactPage() {
           />
           
           <div className="container relative z-10 max-w-[850px] px-6 mx-auto flex flex-col items-center">
-            <motion.div 
-              initial={{ opacity: 0 }} 
-              animate={{ opacity: 1 }} 
-              transition={{ duration: 0.6, ease: "easeOut" }} 
-              className="text-[12px] text-[#7E8794] font-mono uppercase tracking-wider mb-6"
-            >
-              Infrastructure Inquiry
-            </motion.div>
-            
             <motion.h1 
               initial={{ opacity: 0 }} 
               animate={{ opacity: 1 }} 
@@ -218,9 +209,6 @@ export default function ContactPage() {
               {/* LEFT PANEL — Consultation Block */}
               <ScrollAnimation yOffset={6}>
                 <div className="bg-[#161E2B] border border-[#2C3647] hover:border-[#4B5563] transition-colors duration-300 p-8 md:p-[40px] rounded-[12px] h-full flex flex-col">
-                  <div className="text-[11px] text-[#7E8794] font-mono uppercase tracking-wider mb-6">
-                    Consultation Option
-                  </div>
                   <h3 className="text-[24px] font-semibold text-[#E6EAF0] mb-3">
                     Schedule Infrastructure Consultation
                   </h3>
