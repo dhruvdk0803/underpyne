@@ -1,5 +1,5 @@
 import { Header } from "@/components/landing/header";
-import { Hero } from "@/components/landing/hero";
+import HeroInfrastructure from "@/components/hero-infrastructure";
 import { CapacityCeiling } from "@/components/landing/capacity-ceiling";
 import { TargetAudience } from "@/components/landing/target-audience";
 import { InfrastructureCapabilities } from "@/components/landing/infrastructure-capabilities";
@@ -15,7 +15,7 @@ export default function Home() {
     <div className="bg-infra-black">
       <Header />
       <main>
-        <Hero />
+        <HeroInfrastructure />
         <CapacityCeiling />
         <TargetAudience />
         <InfrastructureCapabilities />
