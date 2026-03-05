@@ -8,7 +8,6 @@ export default function DataFlow() {
       className="absolute inset-0 w-full h-full opacity-40 pointer-events-none"
       viewBox="0 0 1440 800"
       fill="none"
-      preserveAspectRatio="xMidYMid slice"
     >
       <motion.path
         d="M0 400 C300 300 500 500 900 350 C1100 300 1300 450 1440 380"
@@ -16,7 +15,7 @@ export default function DataFlow() {
         strokeWidth="2"
         initial={{ pathLength: 0 }}
         animate={{ pathLength: 1 }}
-        transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
+        transition={{ duration: 4, repeat: Infinity }}
       />
 
       <motion.path
@@ -25,7 +24,7 @@ export default function DataFlow() {
         strokeWidth="2"
         initial={{ pathLength: 0 }}
         animate={{ pathLength: 1 }}
-        transition={{ duration: 6, repeat: Infinity, ease: "linear" }}
+        transition={{ duration: 6, repeat: Infinity }}
       />
     </svg>
   );

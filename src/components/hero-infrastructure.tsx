@@ -1,22 +1,20 @@
 "use client";
 
-import { useState, useEffect } from "react";
 import InfrastructureGrid from "@/components/ui/infrastructure-grid";
 import DataFlow from "@/components/ui/data-flow";
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { InfrastructureConsole } from "@/components/landing/infrastructure-console";
+import { useEffect, useState } from "react";
 
 export default function HeroInfrastructure() {
   const [mounted, setMounted] = useState(false);
 
-  // Only render particles on the client to prevent hydration mismatches
   useEffect(() => {
     setMounted(true);
   }, []);
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-[#0B1220] pt-[140px] pb-[80px]">
+    <section className="relative h-[90vh] flex items-center justify-center overflow-hidden bg-[#0B1220]">
 
       {/* GRID LAYER */}
       <InfrastructureGrid />
@@ -32,12 +30,12 @@ export default function HeroInfrastructure() {
               key={i}
               className="absolute w-[2px] h-[2px] bg-white rounded-full opacity-40"
               initial={{
-                x: Math.random() * window.innerWidth,
-                y: Math.random() * window.innerHeight,
+                x: Math.random() * 1400,
+                y: Math.random() * 800,
               }}
               animate={{
-                y: [null, Math.random() * window.innerHeight],
-                x: [null, Math.random() * window.innerWidth],
+                y: [null, Math.random() * 800],
+                x: [null, Math.random() * 1400],
               }}
               transition={{
                 duration: 10 + Math.random() * 10,
@@ -50,25 +48,16 @@ export default function HeroInfrastructure() {
       )}
 
       {/* GRADIENT MASK */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#0B1220] via-transparent to-infra-black pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#0B1220] via-transparent to-[#0B1220]" />
 
       {/* HERO CONTENT */}
-      <div className="relative z-10 w-full max-w-[1100px] px-6 mx-auto text-center">
-        
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
-          className="text-[12px] tracking-[0.2em] uppercase text-[#7E8794] mb-[20px] font-medium"
-        >
-          Scale. Deliver. Repeat.
-        </motion.div>
+      <div className="relative z-10 max-w-4xl text-center px-6">
 
         <motion.h1
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
-          className="text-[42px] sm:text-[48px] md:text-[60px] lg:text-[72px] font-semibold leading-[1.05] tracking-[-0.025em] text-white"
+          className="text-5xl md:text-6xl font-semibold text-white"
         >
           Infrastructure for Scale
         </motion.h1>
@@ -77,7 +66,7 @@ export default function HeroInfrastructure() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.3 }}
-          className="mt-6 text-[#A3ACB9] text-[18px] max-w-[700px] mx-auto leading-relaxed"
+          className="mt-6 text-neutral-400 text-lg max-w-2xl mx-auto"
         >
           AI-powered backend systems that increase delivery capacity
           without increasing headcount.
@@ -87,24 +76,20 @@ export default function HeroInfrastructure() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.5 }}
-          className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4"
+          className="mt-10 flex justify-center gap-4"
         >
-          <Link href="/assessment" className="w-full sm:w-auto">
-            <button className="w-full sm:w-auto px-6 py-3.5 rounded-[6px] bg-white text-black font-medium hover:bg-gray-200 transition-colors">
+          <Link href="/assessment">
+            <button className="px-6 py-3 rounded-md bg-white text-black font-medium hover:opacity-90 transition">
               Request Infrastructure Assessment
             </button>
           </Link>
 
-          <Link href="/architecture" className="w-full sm:w-auto">
-            <button className="w-full sm:w-auto px-6 py-3.5 rounded-[6px] border border-white/20 text-white hover:bg-white/5 transition-colors">
+          <Link href="/architecture">
+            <button className="px-6 py-3 rounded-md border border-white/20 text-white hover:bg-white/5 transition">
               Explore the Model
             </button>
           </Link>
         </motion.div>
-
-        <div className="w-full mt-16">
-          <InfrastructureConsole />
-        </div>
 
       </div>
     </section>
