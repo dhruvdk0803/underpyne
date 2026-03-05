@@ -12,6 +12,7 @@ export const OperationsStep = ({ formData, setFormData, onNext, onPrev }: StepPr
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             {["Structured", "Partial", "Minimal"].map((opt) => (
               <button
+                type="button"
                 key={opt}
                 onClick={() => setFormData({ ...formData, automationUsage: opt })}
                 className={`h-12 border rounded-[4px] text-[13px] font-medium transition-colors ${
@@ -31,6 +32,7 @@ export const OperationsStep = ({ formData, setFormData, onNext, onPrev }: StepPr
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             {["Dedicated", "Limited", "None"].map((opt) => (
               <button
+                type="button"
                 key={opt}
                 onClick={() => setFormData({ ...formData, devResources: opt })}
                 className={`h-12 border rounded-[4px] text-[13px] font-medium transition-colors ${
@@ -56,6 +58,7 @@ export const OperationsStep = ({ formData, setFormData, onNext, onPrev }: StepPr
               "Reporting complexity"
             ].map((opt) => (
               <button
+                type="button"
                 key={opt}
                 onClick={() => setFormData({ ...formData, bottleneck: opt })}
                 className={`h-12 px-4 border rounded-[4px] text-[13px] font-medium text-left transition-colors ${
@@ -75,10 +78,10 @@ export const OperationsStep = ({ formData, setFormData, onNext, onPrev }: StepPr
       <div className="hidden md:flex mt-10 pt-6 border-t border-[#2C3647] items-center justify-between">
         <span className="text-[12px] text-[#7E8794] font-mono">Phase 2: Operational Friction</span>
         <div className="flex gap-3">
-          <Button variant="outline" onClick={onPrev} className="bg-transparent border-[#2C3647] text-[#AAB2BF] hover:bg-[#1B2433] hover:text-white px-4 h-10 rounded-[4px] shadow-none">
+          <Button type="button" variant="outline" onClick={onPrev} className="bg-transparent border-[#2C3647] text-[#AAB2BF] hover:bg-[#1B2433] hover:text-white px-4 h-10 rounded-[4px] shadow-none">
             Back
           </Button>
-          <Button onClick={onNext} className="bg-[#2C3647] hover:bg-[#3A4659] text-white px-6 h-10 rounded-[4px] shadow-none border-none">
+          <Button type="button" onClick={onNext} className="bg-[#2C3647] hover:bg-[#3A4659] text-white px-6 h-10 rounded-[4px] shadow-none border-none">
             Next
           </Button>
         </div>

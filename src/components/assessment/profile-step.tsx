@@ -65,7 +65,7 @@ export const ProfileStep = ({ formData, setFormData, onNext }: StepProps) => {
       {/* Desktop Footer */}
       <div className="hidden md:flex mt-10 pt-6 border-t border-[#2C3647] items-center justify-between">
         <span className="text-[12px] text-[#7E8794] font-mono">Phase 1: Agency Profile</span>
-        <Button onClick={onNext} className="bg-[#2C3647] hover:bg-[#3A4659] text-white px-6 h-10 rounded-[4px] shadow-none border-none">
+        <Button type="button" onClick={onNext} className="bg-[#2C3647] hover:bg-[#3A4659] text-white px-6 h-10 rounded-[4px] shadow-none border-none">
           Next
         </Button>
       </div>

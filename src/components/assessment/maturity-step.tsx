@@ -30,6 +30,7 @@ export const MaturityStep = ({ formData, setFormData, onNext, onPrev }: StepProp
             <div className="flex gap-2">
               {[1, 2, 3, 4, 5].map((val) => (
                 <button
+                  type="button"
                   key={val}
                   onClick={() => updateMaturity(metric.key as any, val)}
                   className={`flex-1 h-10 border rounded-[4px] text-[13px] font-mono transition-colors ${
@@ -50,10 +51,10 @@ export const MaturityStep = ({ formData, setFormData, onNext, onPrev }: StepProp
       <div className="hidden md:flex mt-10 pt-6 border-t border-[#2C3647] items-center justify-between">
         <span className="text-[12px] text-[#7E8794] font-mono">Phase 3: Infrastructure Maturity</span>
         <div className="flex gap-3">
-          <Button variant="outline" onClick={onPrev} className="bg-transparent border-[#2C3647] text-[#AAB2BF] hover:bg-[#1B2433] hover:text-white px-4 h-10 rounded-[4px] shadow-none">
+          <Button type="button" variant="outline" onClick={onPrev} className="bg-transparent border-[#2C3647] text-[#AAB2BF] hover:bg-[#1B2433] hover:text-white px-4 h-10 rounded-[4px] shadow-none">
             Back
           </Button>
-          <Button onClick={onNext} className="bg-[#2C3647] hover:bg-[#3A4659] text-white px-6 h-10 rounded-[4px] shadow-none border-none">
+          <Button type="button" onClick={onNext} className="bg-[#2C3647] hover:bg-[#3A4659] text-white px-6 h-10 rounded-[4px] shadow-none border-none">
             Next
           </Button>
         </div>

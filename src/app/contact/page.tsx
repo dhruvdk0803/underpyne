@@ -8,10 +8,11 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 
 export default function ContactPage() {
   const formRef = useRef<HTMLDivElement>(null);
+  const [isSubmitted, setIsSubmitted] = useState(false);
   const [teamSize, setTeamSize] = useState("");
   const [challenge, setChallenge] = useState("");
 
@@ -19,6 +20,24 @@ export default function ContactPage() {
     if (formRef.current) {
       const y = formRef.current.getBoundingClientRect().top + window.scrollY - 100;
       window.scrollTo({ top: y, behavior: "smooth" });
+    }
+  };
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const formData = new FormData(e.currentTarget);
+    
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formData
+      });
+      
+      if (response.ok) {
+        setIsSubmitted(true);
+      }
+    } catch (error) {
+      console.error("Form submission error", error);
     }
   };
 
@@ -83,85 +102,111 @@ export default function ContactPage() {
               </div>
 
               <div className="bg-[#161E2B] border border-[#2C3647] p-8 md:p-[40px] rounded-[12px]">
-                <form action="https://api.web3forms.com/submit" method="POST" className="space-y-5">
-                  {/* Web3Forms Hidden Fields */}
-                  <input type="hidden" name="access_key" value="1610bec9-a47c-4f1c-a4c5-6b1df6eb28c7" />
-                  <input type="hidden" name="redirect" value="https://underpyne.com/thank-you" />
-                  <input type="checkbox" name="botcheck" style={{ display: 'none' }} />
-                  <input type="hidden" name="page_source" value="contact-page" />
-                  
-                  {/* Hidden fields for Select components */}
-                  <input type="hidden" name="team_size" value={teamSize} />
-                  <input type="hidden" name="primary_challenge" value={challenge} />
+                <AnimatePresence mode="wait">
+                  {!isSubmitted ? (
+                    <motion.form
+                      key="form"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.3 }}
+                      onSubmit={handleSubmit}
+                      className="space-y-5"
+                    >
+                      {/* Web3Forms Hidden Fields */}
+                      <input type="hidden" name="access_key" value="1610bec9-a47c-4f1c-a4c5-6b1df6eb28c7" />
+                      <input type="checkbox" name="botcheck" style={{ display: 'none' }} />
+                      <input type="hidden" name="page_source" value="contact-page" />
+                      
+                      {/* Hidden fields for Select components */}
+                      <input type="hidden" name="team_size" value={teamSize} />
+                      <input type="hidden" name="primary_challenge" value={challenge} />
 
-                  <div className="space-y-2">
-                    <label className="text-[13px] text-[#AAB2BF] font-medium">Full Name</label>
-                    <Input name="name" required className="h-[48px] md:h-[52px] bg-[#0E1116] border-[#2C3647] text-[#E6EAF0] rounded-[4px] shadow-none focus-visible:ring-1 focus-visible:ring-[#4B5563] focus-visible:border-[#4B5563] transition-colors" />
-                  </div>
+                      <div className="space-y-2">
+                        <label className="text-[13px] text-[#AAB2BF] font-medium">Full Name</label>
+                        <Input name="name" required className="h-[48px] md:h-[52px] bg-[#0E1116] border-[#2C3647] text-[#E6EAF0] rounded-[4px] shadow-none focus-visible:ring-1 focus-visible:ring-[#4B5563] focus-visible:border-[#4B5563] transition-colors" />
+                      </div>
 
-                  <div className="space-y-2">
-                    <label className="text-[13px] text-[#AAB2BF] font-medium">Work Email</label>
-                    <Input name="email" type="email" required className="h-[48px] md:h-[52px] bg-[#0E1116] border-[#2C3647] text-[#E6EAF0] rounded-[4px] shadow-none focus-visible:ring-1 focus-visible:ring-[#4B5563] focus-visible:border-[#4B5563] transition-colors" />
-                  </div>
+                      <div className="space-y-2">
+                        <label className="text-[13px] text-[#AAB2BF] font-medium">Work Email</label>
+                        <Input name="email" type="email" required className="h-[48px] md:h-[52px] bg-[#0E1116] border-[#2C3647] text-[#E6EAF0] rounded-[4px] shadow-none focus-visible:ring-1 focus-visible:ring-[#4B5563] focus-visible:border-[#4B5563] transition-colors" />
+                      </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                    <div className="space-y-2">
-                      <label className="text-[13px] text-[#AAB2BF] font-medium">Company</label>
-                      <Input name="company" required className="h-[48px] md:h-[52px] bg-[#0E1116] border-[#2C3647] text-[#E6EAF0] rounded-[4px] shadow-none focus-visible:ring-1 focus-visible:ring-[#4B5563] focus-visible:border-[#4B5563] transition-colors" />
-                    </div>
-                    <div className="space-y-2">
-                      <label className="text-[13px] text-[#AAB2BF] font-medium">Role</label>
-                      <Input name="role" required className="h-[48px] md:h-[52px] bg-[#0E1116] border-[#2C3647] text-[#E6EAF0] rounded-[4px] shadow-none focus-visible:ring-1 focus-visible:ring-[#4B5563] focus-visible:border-[#4B5563] transition-colors" />
-                    </div>
-                  </div>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div className="space-y-2">
+                          <label className="text-[13px] text-[#AAB2BF] font-medium">Company</label>
+                          <Input name="company" required className="h-[48px] md:h-[52px] bg-[#0E1116] border-[#2C3647] text-[#E6EAF0] rounded-[4px] shadow-none focus-visible:ring-1 focus-visible:ring-[#4B5563] focus-visible:border-[#4B5563] transition-colors" />
+                        </div>
+                        <div className="space-y-2">
+                          <label className="text-[13px] text-[#AAB2BF] font-medium">Role</label>
+                          <Input name="role" required className="h-[48px] md:h-[52px] bg-[#0E1116] border-[#2C3647] text-[#E6EAF0] rounded-[4px] shadow-none focus-visible:ring-1 focus-visible:ring-[#4B5563] focus-visible:border-[#4B5563] transition-colors" />
+                        </div>
+                      </div>
 
-                  <div className="space-y-2">
-                    <label className="text-[13px] text-[#AAB2BF] font-medium">Team Size</label>
-                    <Select required onValueChange={setTeamSize}>
-                      <SelectTrigger className="h-[48px] md:h-[52px] bg-[#0E1116] border-[#2C3647] text-[#E6EAF0] rounded-[4px] shadow-none focus:ring-1 focus:ring-[#4B5563] focus:border-[#4B5563] transition-colors">
-                        <SelectValue placeholder="Select team size" />
-                      </SelectTrigger>
-                      <SelectContent className="bg-[#151A22] border-[#2C3647] text-[#E6EAF0]">
-                        <SelectItem value="1-10">1–10 Employees</SelectItem>
-                        <SelectItem value="11-25">11–25 Employees</SelectItem>
-                        <SelectItem value="26-50">26–50 Employees</SelectItem>
-                        <SelectItem value="50+">50+ Employees</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
+                      <div className="space-y-2">
+                        <label className="text-[13px] text-[#AAB2BF] font-medium">Team Size</label>
+                        <Select required onValueChange={setTeamSize}>
+                          <SelectTrigger className="h-[48px] md:h-[52px] bg-[#0E1116] border-[#2C3647] text-[#E6EAF0] rounded-[4px] shadow-none focus:ring-1 focus:ring-[#4B5563] focus:border-[#4B5563] transition-colors">
+                            <SelectValue placeholder="Select team size" />
+                          </SelectTrigger>
+                          <SelectContent className="bg-[#151A22] border-[#2C3647] text-[#E6EAF0]">
+                            <SelectItem value="1-10">1–10 Employees</SelectItem>
+                            <SelectItem value="11-25">11–25 Employees</SelectItem>
+                            <SelectItem value="26-50">26–50 Employees</SelectItem>
+                            <SelectItem value="50+">50+ Employees</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
 
-                  <div className="space-y-2">
-                    <label className="text-[13px] text-[#AAB2BF] font-medium">Primary Operational Challenge</label>
-                    <Select required onValueChange={setChallenge}>
-                      <SelectTrigger className="h-[48px] md:h-[52px] bg-[#0E1116] border-[#2C3647] text-[#E6EAF0] rounded-[4px] shadow-none focus:ring-1 focus:ring-[#4B5563] focus:border-[#4B5563] transition-colors">
-                        <SelectValue placeholder="Select primary challenge" />
-                      </SelectTrigger>
-                      <SelectContent className="bg-[#151A22] border-[#2C3647] text-[#E6EAF0]">
-                        <SelectItem value="delivery">Delivery bottlenecks</SelectItem>
-                        <SelectItem value="automation">Automation needs</SelectItem>
-                        <SelectItem value="development">Development capacity</SelectItem>
-                        <SelectItem value="performance">Performance infrastructure</SelectItem>
-                        <SelectItem value="general">General inquiry</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
+                      <div className="space-y-2">
+                        <label className="text-[13px] text-[#AAB2BF] font-medium">Primary Operational Challenge</label>
+                        <Select required onValueChange={setChallenge}>
+                          <SelectTrigger className="h-[48px] md:h-[52px] bg-[#0E1116] border-[#2C3647] text-[#E6EAF0] rounded-[4px] shadow-none focus:ring-1 focus:ring-[#4B5563] focus:border-[#4B5563] transition-colors">
+                            <SelectValue placeholder="Select primary challenge" />
+                          </SelectTrigger>
+                          <SelectContent className="bg-[#151A22] border-[#2C3647] text-[#E6EAF0]">
+                            <SelectItem value="delivery">Delivery bottlenecks</SelectItem>
+                            <SelectItem value="automation">Automation needs</SelectItem>
+                            <SelectItem value="development">Development capacity</SelectItem>
+                            <SelectItem value="performance">Performance infrastructure</SelectItem>
+                            <SelectItem value="general">General inquiry</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
 
-                  <div className="space-y-2">
-                    <label className="text-[13px] text-[#AAB2BF] font-medium">Message</label>
-                    <Textarea 
-                      name="message"
-                      required
-                      placeholder="Brief summary of your operational objective or constraint."
-                      className="min-h-[120px] md:min-h-[140px] resize-none bg-[#0E1116] border-[#2C3647] text-[#E6EAF0] rounded-[4px] shadow-none focus-visible:ring-1 focus-visible:ring-[#4B5563] focus-visible:border-[#4B5563] transition-colors placeholder:text-[#4B5563]"
-                    />
-                  </div>
+                      <div className="space-y-2">
+                        <label className="text-[13px] text-[#AAB2BF] font-medium">Message</label>
+                        <Textarea 
+                          name="message"
+                          required
+                          placeholder="Brief summary of your operational objective or constraint."
+                          className="min-h-[120px] md:min-h-[140px] resize-none bg-[#0E1116] border-[#2C3647] text-[#E6EAF0] rounded-[4px] shadow-none focus-visible:ring-1 focus-visible:ring-[#4B5563] focus-visible:border-[#4B5563] transition-colors placeholder:text-[#4B5563]"
+                        />
+                      </div>
 
-                  <div className="pt-4">
-                    <Button type="submit" className="w-full h-[52px] bg-[#E6EAF0] hover:bg-[#D0D6E0] text-[#0E1116] font-medium rounded-[4px] shadow-none border-none transition-colors duration-200">
-                      Submit Inquiry
-                    </Button>
-                  </div>
-                </form>
+                      <div className="pt-4">
+                        <Button type="submit" className="w-full h-[52px] bg-[#E6EAF0] hover:bg-[#D0D6E0] text-[#0E1116] font-medium rounded-[4px] shadow-none border-none transition-colors duration-200">
+                          Submit Inquiry
+                        </Button>
+                      </div>
+                    </motion.form>
+                  ) : (
+                    <motion.div
+                      key="success"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      transition={{ duration: 0.4 }}
+                      className="flex flex-col items-center justify-center text-center py-12 min-h-[400px]"
+                    >
+                      <h3 className="text-[24px] font-semibold text-[#E6EAF0] mb-6">
+                        Thank you.
+                      </h3>
+                      <div className="space-y-4 text-[16px] text-[#AAB2BF]">
+                        <p>Your message has been received. Our team will review your request and respond shortly.</p>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             </ScrollAnimation>
           </div>

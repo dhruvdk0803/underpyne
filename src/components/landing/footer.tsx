@@ -1,10 +1,31 @@
 "use client";
 
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import Link from "next/link";
 
 export const Footer = () => {
+  const [isSubmitted, setIsSubmitted] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const formData = new FormData(e.currentTarget);
+    
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formData
+      });
+      
+      if (response.ok) {
+        setIsSubmitted(true);
+      }
+    } catch (error) {
+      console.error("Form submission error", error);
+    }
+  };
+
   return (
     <footer className="bg-structured-slate border-t border-section-divider overflow-hidden flex flex-col relative">
       <div className="container px-4 mx-auto max-w-[1100px] relative z-10">
@@ -37,20 +58,26 @@ export const Footer = () => {
             <div className="col-span-2">
               <h4 className="text-sm font-semibold text-primary-text">Stay Updated</h4>
               <p className="mt-2 text-sm text-muted-text">Get insights on scaling agency operations.</p>
-              <form action="https://api.web3forms.com/submit" method="POST" className="flex gap-2 mt-4">
-                {/* Web3Forms Hidden Fields */}
-                <input type="hidden" name="access_key" value="1610bec9-a47c-4f1c-a4c5-6b1df6eb28c7" />
-                <input type="hidden" name="redirect" value="https://underpyne.com/thank-you" />
-                <input type="checkbox" name="botcheck" style={{ display: 'none' }} />
-                <input type="hidden" name="page_source" value="footer-newsletter" />
-                <input type="hidden" name="name" value="Newsletter Subscriber" />
-                <input type="hidden" name="message" value="Newsletter Subscription" />
+              
+              {isSubmitted ? (
+                <p className="mt-4 text-sm text-primary-text font-medium">
+                  Thank you. Your message has been received. Our team will review your request and respond shortly.
+                </p>
+              ) : (
+                <form onSubmit={handleSubmit} className="flex gap-2 mt-4">
+                  {/* Web3Forms Hidden Fields */}
+                  <input type="hidden" name="access_key" value="1610bec9-a47c-4f1c-a4c5-6b1df6eb28c7" />
+                  <input type="checkbox" name="botcheck" style={{ display: 'none' }} />
+                  <input type="hidden" name="page_source" value="footer-newsletter" />
+                  <input type="hidden" name="name" value="Newsletter Subscriber" />
+                  <input type="hidden" name="message" value="Newsletter Subscription" />
 
-                <Input type="email" name="email" required placeholder="Enter your email" className="h-10 bg-infra-black border-border-divider rounded-md text-sm shadow-none" />
-                <Button type="submit" className="h-10 px-4 text-sm font-medium text-white bg-accent-highlight hover:bg-accent-core transition-colors rounded-md shadow-none">
-                  Subscribe
-                </Button>
-              </form>
+                  <Input type="email" name="email" required placeholder="Enter your email" className="h-10 bg-infra-black border-border-divider rounded-md text-sm shadow-none" />
+                  <Button type="submit" className="h-10 px-4 text-sm font-medium text-white bg-accent-highlight hover:bg-accent-core transition-colors rounded-md shadow-none">
+                    Subscribe
+                  </Button>
+                </form>
+              )}
             </div>
           </div>
         </div>

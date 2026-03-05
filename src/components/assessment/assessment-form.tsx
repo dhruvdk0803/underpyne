@@ -29,6 +29,7 @@ const stepLabels = ["Profile", "Operations", "Infrastructure", "Strategy"];
 export const AssessmentForm = () => {
   const [step, setStep] = useState(1);
   const [direction, setDirection] = useState(0);
+  const [isSubmitted, setIsSubmitted] = useState(false);
 
   const containerRef = useRef<HTMLFormElement>(null);
   // Only show the sticky footer when the form is actually in the viewport
@@ -64,16 +65,51 @@ export const AssessmentForm = () => {
     setStep((s) => Math.max(s - 1, 1));
   };
 
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: data
+      });
+      
+      if (response.ok) {
+        setIsSubmitted(true);
+      }
+    } catch (error) {
+      console.error("Form submission error", error);
+    }
+  };
+
+  if (isSubmitted) {
+    return (
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.4 }}
+        className="w-full md:border md:border-[#2C3647] md:bg-[#151A22] md:rounded-[4px] p-12 text-center md:shadow-[0_8px_30px_rgba(0,0,0,0.4)]"
+      >
+        <h3 className="text-[24px] font-semibold text-[#E6EAF0] mb-6">
+          Thank you.
+        </h3>
+        <div className="space-y-4 text-[16px] text-[#AAB2BF]">
+          <p>Your message has been received. Our team will review your request and respond shortly.</p>
+        </div>
+      </motion.div>
+    );
+  }
+
   return (
     <form 
-      action="https://api.web3forms.com/submit" 
-      method="POST"
+      onSubmit={handleSubmit}
       ref={containerRef}
       className="w-full md:border md:border-[#2C3647] md:bg-[#151A22] md:rounded-[4px] overflow-hidden md:shadow-[0_8px_30px_rgba(0,0,0,0.4)]"
     >
       {/* Web3Forms Hidden Fields */}
       <input type="hidden" name="access_key" value="1610bec9-a47c-4f1c-a4c5-6b1df6eb28c7" />
-      <input type="hidden" name="redirect" value="https://underpyne.com/thank-you" />
       <input type="checkbox" name="botcheck" style={{ display: 'none' }} />
       <input type="hidden" name="page_source" value="assessment-page" />
       <input type="hidden" name="message" value="Infrastructure Assessment Submission" />
