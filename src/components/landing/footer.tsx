@@ -37,12 +37,20 @@ export const Footer = () => {
             <div className="col-span-2">
               <h4 className="text-sm font-semibold text-primary-text">Stay Updated</h4>
               <p className="mt-2 text-sm text-muted-text">Get insights on scaling agency operations.</p>
-              <div className="flex gap-2 mt-4">
-                <Input type="email" placeholder="Enter your email" className="h-10 bg-infra-black border-border-divider rounded-md text-sm shadow-none" />
-                <Button className="h-10 px-4 text-sm font-medium text-white bg-accent-highlight hover:bg-accent-core transition-colors rounded-md shadow-none">
+              <form action="https://api.web3forms.com/submit" method="POST" className="flex gap-2 mt-4">
+                {/* Web3Forms Hidden Fields */}
+                <input type="hidden" name="access_key" value="1610bec9-a47c-4f1c-a4c5-6b1df6eb28c7" />
+                <input type="hidden" name="redirect" value="https://underpyne.com/thank-you" />
+                <input type="checkbox" name="botcheck" style={{ display: 'none' }} />
+                <input type="hidden" name="page_source" value="footer-newsletter" />
+                <input type="hidden" name="name" value="Newsletter Subscriber" />
+                <input type="hidden" name="message" value="Newsletter Subscription" />
+
+                <Input type="email" name="email" required placeholder="Enter your email" className="h-10 bg-infra-black border-border-divider rounded-md text-sm shadow-none" />
+                <Button type="submit" className="h-10 px-4 text-sm font-medium text-white bg-accent-highlight hover:bg-accent-core transition-colors rounded-md shadow-none">
                   Subscribe
                 </Button>
-              </div>
+              </form>
             </div>
           </div>
         </div>

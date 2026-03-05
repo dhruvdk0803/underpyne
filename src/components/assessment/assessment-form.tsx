@@ -7,7 +7,6 @@ import { ProfileStep } from "./profile-step";
 import { OperationsStep } from "./operations-step";
 import { MaturityStep } from "./maturity-step";
 import { ContactStep } from "./contact-step";
-import { ResultView } from "./result-view";
 import { Button } from "@/components/ui/button";
 
 const slideVariants = {
@@ -30,10 +29,8 @@ const stepLabels = ["Profile", "Operations", "Infrastructure", "Strategy"];
 export const AssessmentForm = () => {
   const [step, setStep] = useState(1);
   const [direction, setDirection] = useState(0);
-  const [isSubmitted, setIsSubmitted] = useState(false);
-  const [efficiencyScore, setEfficiencyScore] = useState(0);
 
-  const containerRef = useRef<HTMLDivElement>(null);
+  const containerRef = useRef<HTMLFormElement>(null);
   // Only show the sticky footer when the form is actually in the viewport
   const isInView = useInView(containerRef, { margin: "-10% 0px -10% 0px" });
 
@@ -67,27 +64,35 @@ export const AssessmentForm = () => {
     setStep((s) => Math.max(s - 1, 1));
   };
 
-  const handleSubmit = () => {
-    const base = 65;
-    const variance = Math.floor(Math.random() * 15);
-    setEfficiencyScore(base + variance);
-    setIsSubmitted(true);
-  };
-
-  if (isSubmitted) {
-    return (
-      <div className="px-5 md:px-0">
-        <ResultView efficiencyScore={efficiencyScore} />
-      </div>
-    );
-  }
-
   return (
-    <div 
+    <form 
+      action="https://api.web3forms.com/submit" 
+      method="POST"
       ref={containerRef}
       className="w-full md:border md:border-[#2C3647] md:bg-[#151A22] md:rounded-[4px] overflow-hidden md:shadow-[0_8px_30px_rgba(0,0,0,0.4)]"
     >
-      
+      {/* Web3Forms Hidden Fields */}
+      <input type="hidden" name="access_key" value="1610bec9-a47c-4f1c-a4c5-6b1df6eb28c7" />
+      <input type="hidden" name="redirect" value="https://underpyne.com/thank-you" />
+      <input type="checkbox" name="botcheck" style={{ display: 'none' }} />
+      <input type="hidden" name="page_source" value="assessment-page" />
+      <input type="hidden" name="message" value="Infrastructure Assessment Submission" />
+
+      {/* Hidden fields for all assessment data (name and email are in contact-step) */}
+      <input type="hidden" name="agency_size" value={formData.agencySize} />
+      <input type="hidden" name="client_volume" value={formData.clientVolume} />
+      <input type="hidden" name="service_focus" value={formData.serviceFocus} />
+      <input type="hidden" name="revenue_range" value={formData.revenueRange} />
+      <input type="hidden" name="automation_usage" value={formData.automationUsage} />
+      <input type="hidden" name="dev_resources" value={formData.devResources} />
+      <input type="hidden" name="bottleneck" value={formData.bottleneck} />
+      <input type="hidden" name="maturity_automation" value={formData.maturity.automation} />
+      <input type="hidden" name="maturity_reporting" value={formData.maturity.reporting} />
+      <input type="hidden" name="maturity_tooling" value={formData.maturity.tooling} />
+      <input type="hidden" name="maturity_predictability" value={formData.maturity.predictability} />
+      <input type="hidden" name="role" value={formData.role} />
+      <input type="hidden" name="urgency" value={formData.urgency} />
+
       {/* Desktop Progress Bar (Hidden on Mobile) */}
       <div className="hidden md:flex items-center border-b border-[#2C3647] bg-[#0E1116]">
         {[
@@ -154,7 +159,7 @@ export const AssessmentForm = () => {
               <MaturityStep formData={formData} setFormData={setFormData} onNext={handleNext} onPrev={handlePrev} />
             )}
             {step === 4 && (
-              <ContactStep formData={formData} setFormData={setFormData} onPrev={handlePrev} onSubmit={handleSubmit} />
+              <ContactStep formData={formData} setFormData={setFormData} onPrev={handlePrev} />
             )}
           </motion.div>
         </AnimatePresence>
@@ -172,6 +177,7 @@ export const AssessmentForm = () => {
           >
             {step > 1 && (
               <Button 
+                type="button"
                 variant="outline" 
                 onClick={handlePrev} 
                 className="bg-transparent border-[#2C3647] text-[#AAB2BF] hover:bg-[#1B2433] hover:text-white px-5 h-12 rounded-[4px] shadow-none"
@@ -180,7 +186,8 @@ export const AssessmentForm = () => {
               </Button>
             )}
             <Button 
-              onClick={step === 4 ? handleSubmit : handleNext} 
+              type={step === 4 ? "submit" : "button"}
+              onClick={step === 4 ? undefined : handleNext} 
               className="flex-1 bg-[#E6EAF0] hover:bg-white text-[#0E1116] h-12 rounded-[4px] font-medium shadow-none border-none"
             >
               {step === 4 ? "Submit Diagnostic" : "Next"}
@@ -189,6 +196,6 @@ export const AssessmentForm = () => {
         )}
       </AnimatePresence>
 
-    </div>
+    </form>
   );
 };

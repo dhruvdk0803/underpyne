@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { StepProps } from "./types";
 
-export const ContactStep = ({ formData, setFormData, onPrev, onSubmit }: StepProps) => {
+export const ContactStep = ({ formData, setFormData, onPrev }: StepProps) => {
   return (
     <div className="flex-grow flex flex-col w-full">
       <div className="space-y-6 flex-grow">
@@ -13,6 +13,8 @@ export const ContactStep = ({ formData, setFormData, onPrev, onSubmit }: StepPro
           <label className="text-[13px] text-[#AAB2BF] font-medium">Name</label>
           <Input
             type="text"
+            name="name"
+            required
             value={formData.name}
             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
             className="h-12 bg-[#0E1116] border-[#2C3647] text-[#E6EAF0] rounded-[4px] shadow-none focus-visible:ring-1 focus-visible:ring-[#4B5563]"
@@ -23,6 +25,8 @@ export const ContactStep = ({ formData, setFormData, onPrev, onSubmit }: StepPro
           <label className="text-[13px] text-[#AAB2BF] font-medium">Work Email</label>
           <Input
             type="email"
+            name="email"
+            required
             value={formData.email}
             onChange={(e) => setFormData({ ...formData, email: e.target.value })}
             className="h-12 bg-[#0E1116] border-[#2C3647] text-[#E6EAF0] rounded-[4px] shadow-none focus-visible:ring-1 focus-visible:ring-[#4B5563]"
@@ -56,10 +60,10 @@ export const ContactStep = ({ formData, setFormData, onPrev, onSubmit }: StepPro
 
       {/* Desktop Footer */}
       <div className="hidden md:flex mt-10 pt-6 border-t border-[#2C3647] items-center justify-between">
-        <Button variant="outline" onClick={onPrev} className="bg-transparent border-[#2C3647] text-[#AAB2BF] hover:bg-[#1B2433] hover:text-white px-4 h-10 rounded-[4px] shadow-none">
+        <Button type="button" variant="outline" onClick={onPrev} className="bg-transparent border-[#2C3647] text-[#AAB2BF] hover:bg-[#1B2433] hover:text-white px-4 h-10 rounded-[4px] shadow-none">
           Back
         </Button>
-        <Button onClick={onSubmit} className="bg-[#E6EAF0] hover:bg-white text-[#0E1116] px-6 h-10 rounded-[4px] font-medium shadow-none border-none">
+        <Button type="submit" className="bg-[#E6EAF0] hover:bg-white text-[#0E1116] px-6 h-10 rounded-[4px] font-medium shadow-none border-none">
           Submit Diagnostic
         </Button>
       </div>
