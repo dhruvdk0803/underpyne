@@ -14,10 +14,10 @@ const technologies = [
 
 export const TrustSection = () => {
   return (
-    <section className="py-16 md:py-24 bg-infra-black relative z-10">
+    <section className="pt-8 md:pt-12 pb-12 md:pb-16 bg-infra-black relative z-10">
       <div className="container px-4 mx-auto max-w-[1100px]">
         <ScrollAnimation>
-          <h3 className="text-center text-[13px] font-medium tracking-wide text-[#7E8794] mb-12">
+          <h3 className="text-center text-[13px] font-medium tracking-wide text-[#7E8794] mb-10 md:mb-12">
             Built for the Modern Infrastructure Ecosystem
           </h3>
           
