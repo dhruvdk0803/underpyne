@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { X, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ReactMarkdown from "react-markdown";
+import { usePathname } from "next/navigation";
 
 type Message = {
   role: "user" | "ai";
@@ -52,6 +53,7 @@ const TypewriterMessage = ({ content, onComplete }: { content: string, onComplet
 };
 
 export function FloatingDiagnosticBar() {
+  const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [inputValue, setInputValue] = useState("");
   const [messages, setMessages] = useState<Message[]>([]);
@@ -71,6 +73,11 @@ export function FloatingDiagnosticBar() {
       messagesEndRef.current.scrollIntoView({ behavior: "smooth" });
     }
   }, [messages, isLoading, isOpen]);
+
+  // Hide on assessment page to prevent overlapping with the mobile sticky footer
+  if (pathname === "/assessment") {
+    return null;
+  }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
