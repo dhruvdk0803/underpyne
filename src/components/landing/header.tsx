@@ -26,21 +26,13 @@ export const Header = () => {
       <div className="container mx-auto flex items-center justify-between h-20 md:h-24 px-4 max-w-[1200px]">
         
         {/* Logo Section */}
-        <Link href="/" className="flex items-center gap-3 md:gap-4 shrink-0">
-          <Image 
-            src="/logo-mark.png" 
-            alt="Underpyne Mark" 
-            width={64} 
-            height={64} 
-            className="w-10 h-10 md:w-14 md:h-14 object-contain shrink-0"
-            priority
-          />
+        <Link href="/" className="flex items-center shrink-0">
           <Image 
             src="/logo.png" 
             alt="Underpyne" 
             width={400} 
             height={100} 
-            className="h-7 md:h-10 w-auto object-contain shrink-0 translate-y-[1px] md:translate-y-[2px]"
+            className="h-8 md:h-11 w-auto object-contain shrink-0"
             priority
           />
         </Link>
