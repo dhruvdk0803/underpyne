@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
 import { ScrollAnimation } from "../scroll-animation";
 
 const environments = [
@@ -66,6 +66,38 @@ export const TargetAudience = () => {
   const [startX, setStartX] = useState(0);
   const [scrollLeft, setScrollLeft] = useState(0);
 
+  // Mouse wheel to horizontal scroll logic
+  useEffect(() => {
+    const container = scrollRef.current;
+    if (!container) return;
+
+    const handleWheel = (e: WheelEvent) => {
+      // If the user is scrolling horizontally (e.g., with a trackpad), let the browser handle it natively
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+
+      const maxScrollLeft = container.scrollWidth - container.clientWidth;
+      const isScrollingLeft = e.deltaY < 0;
+      const isScrollingRight = e.deltaY > 0;
+
+      const canScrollLeft = container.scrollLeft > 0;
+      const canScrollRight = container.scrollLeft < maxScrollLeft - 1; // -1 for fractional pixel rounding
+
+      // If we can scroll in the direction of the wheel, prevent page scroll and scroll the container
+      if ((isScrollingLeft && canScrollLeft) || (isScrollingRight && canScrollRight)) {
+        e.preventDefault();
+        container.scrollLeft += e.deltaY;
+      }
+    };
+
+    // Add non-passive event listener to allow preventDefault()
+    container.addEventListener("wheel", handleWheel, { passive: false });
+    
+    return () => {
+      container.removeEventListener("wheel", handleWheel);
+    };
+  }, []);
+
+  // Drag to scroll logic (kept as a fallback/alternative)
   const handleMouseDown = (e: React.MouseEvent) => {
     if (!scrollRef.current) return;
     setIsDragging(true);
