@@ -57,10 +57,10 @@ export const InfrastructureOutcomes = () => {
               <div className="group relative bg-[#0A0C10] border border-[#1F2937] p-8 rounded-[8px] transition-all duration-300 ease-out hover:border-[#3A4659] hover:bg-[#0D1017] hover:-translate-y-[2px] flex flex-col h-full">
                 
                 <div className="flex items-center gap-2.5 text-[11px] text-[#7E8794] font-mono uppercase tracking-wider mb-6">
-                  {/* Glowing System Status Indicator */}
+                  {/* System Status Indicator (Dormant until hover) */}
                   <div className="relative flex items-center justify-center">
-                    <div className="absolute w-2.5 h-2.5 bg-[#3A5CCC] rounded-full blur-[3px] opacity-40 group-hover:opacity-80 transition-opacity duration-300" />
-                    <div className="relative w-1.5 h-1.5 bg-[#4E6EF2] rounded-full" />
+                    <div className="absolute w-2.5 h-2.5 bg-[#4E6EF2] rounded-full blur-[3px] opacity-0 group-hover:opacity-60 transition-opacity duration-300" />
+                    <div className="relative w-1.5 h-1.5 bg-[#4B5563] group-hover:bg-[#4E6EF2] rounded-full transition-colors duration-300" />
                   </div>
                   {outcome.label}
                 </div>
