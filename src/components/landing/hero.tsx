@@ -46,7 +46,7 @@ export const Hero = () => {
   });
 
   return (
-    <section className="relative flex items-center justify-center min-h-[85vh] overflow-hidden bg-infra-black text-primary-text pt-[180px] pb-[100px]">
+    <section className="relative flex items-center justify-center min-h-[75vh] md:min-h-[85vh] overflow-hidden bg-infra-black text-primary-text pt-[120px] md:pt-[180px] pb-[80px] md:pb-[100px]">
       
       {/* Parallax Background Container (Grid) */}
       <motion.div 
