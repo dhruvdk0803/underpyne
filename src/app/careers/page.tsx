@@ -12,7 +12,7 @@ const openRoles = [
   {
     title: "Senior Backend Engineer",
     department: "Engineering",
-    location: "Remote (US/EU)",
+    location: "Remote",
     type: "Full-time",
     desc: "Architect and scale multi-tenant backend systems using Node.js, TypeScript, and PostgreSQL."
   },
@@ -40,7 +40,7 @@ const openRoles = [
   {
     title: "Technical Operations Strategist",
     department: "Strategy",
-    location: "Remote (US)",
+    location: "Remote",
     type: "Full-time",
     desc: "Audit agency workflows and map manual processes into deployable technical architecture."
   },
