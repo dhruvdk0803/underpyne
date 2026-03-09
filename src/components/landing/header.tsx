@@ -32,7 +32,7 @@ export const Header = () => {
             alt="Underpyne" 
             width={800} 
             height={200} 
-            className="w-48 md:w-64 h-auto object-contain shrink-0 translate-y-1.5 -translate-x-4"
+            className="w-44 md:w-60 h-auto object-contain shrink-0 translate-y-1.5 -translate-x-6"
             priority
           />
         </Link>
