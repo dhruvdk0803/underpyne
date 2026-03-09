@@ -225,7 +225,7 @@ export function FloatingDiagnosticBar() {
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
               onClick={() => !isOpen && setIsOpen(true)}
-              placeholder="Ask about scaling, hiring bottlenecks, delivery systems, or AI automation…"
+              placeholder="Ask Underpyne AI about scaling, hiring bottlenecks, delivery systems, or AI automation…"
               className="flex-1 h-full bg-transparent border-none outline-none text-[15px] text-[#E6EAF0] placeholder:text-[#C3D0EA] focus:ring-0 pl-[6px]"
             />
             <button 
