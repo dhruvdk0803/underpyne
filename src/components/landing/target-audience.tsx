@@ -61,10 +61,10 @@ const environments = [
 
 export const TargetAudience = () => {
   return (
-    <section className="py-[100px] md:py-[140px] bg-infra-black border-t border-section-divider">
+    <section className="py-[100px] md:py-[140px] bg-infra-black border-t border-section-divider overflow-hidden">
       <div className="container px-6 mx-auto max-w-[1200px]">
         <ScrollAnimation>
-          <div className="flex flex-col items-center text-center mb-[64px] md:mb-[80px] max-w-[800px] mx-auto">
+          <div className="flex flex-col items-center text-center mb-[48px] md:mb-[64px] max-w-[800px] mx-auto">
             <h2 className="text-[32px] md:text-[40px] font-semibold tracking-tight text-primary-text mb-5">
               Built for Teams Operating at Scale
             </h2>
@@ -73,11 +73,34 @@ export const TargetAudience = () => {
             </p>
           </div>
         </ScrollAnimation>
+      </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-          {environments.map((env, index) => (
-            <ScrollAnimation key={index} delay={index * 0.1} yOffset={12}>
-              <div className="group relative bg-[#0A0C10] border border-[#1F2937] p-8 rounded-[8px] transition-all duration-300 ease-out hover:border-[#3A4659] hover:bg-[#0D1017] hover:-translate-y-[2px] flex flex-col h-full">
+      {/* Scrollable Card Rail Container */}
+      <div className="relative w-full max-w-[1600px] mx-auto">
+        
+        {/* Left Fade Edge */}
+        <div className="absolute left-0 top-0 bottom-0 w-[40px] md:w-[100px] bg-gradient-to-r from-infra-black to-transparent z-20 pointer-events-none" />
+        
+        {/* Right Fade Edge */}
+        <div className="absolute right-0 top-0 bottom-0 w-[40px] md:w-[100px] bg-gradient-to-l from-infra-black to-transparent z-20 pointer-events-none" />
+
+        <ScrollAnimation yOffset={12}>
+          <div 
+            className="flex overflow-x-auto gap-6 px-6 md:px-[100px] pb-12 pt-4 snap-x snap-mandatory [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+          >
+            {environments.map((env, index) => (
+              <div 
+                key={index} 
+                className="snap-center shrink-0 w-[320px] md:w-[400px] group relative bg-[#0A0C10] border border-[#1F2937] p-8 rounded-[8px] transition-all duration-300 ease-out hover:border-[#3A4659] hover:bg-[#0D1017] hover:-translate-y-[2px] flex flex-col h-auto min-h-[380px]"
+              >
+                <div className="flex items-center gap-2.5 text-[11px] text-[#7E8794] font-mono uppercase tracking-wider mb-6">
+                  {/* System Status Indicator (Dormant until hover) */}
+                  <div className="relative flex items-center justify-center">
+                    <div className="absolute w-2.5 h-2.5 bg-[#4E6EF2] rounded-full blur-[3px] opacity-0 group-hover:opacity-60 transition-opacity duration-300" />
+                    <div className="relative w-1.5 h-1.5 bg-[#4B5563] group-hover:bg-[#4E6EF2] rounded-full transition-colors duration-300" />
+                  </div>
+                  Operational Environment
+                </div>
                 
                 <h3 className="text-[17px] font-medium text-[#E6EAF0] group-hover:text-white transition-colors duration-300 mb-3">
                   {env.title}
@@ -100,11 +123,10 @@ export const TargetAudience = () => {
                     ))}
                   </ul>
                 </div>
-
               </div>
-            </ScrollAnimation>
-          ))}
-        </div>
+            ))}
+          </div>
+        </ScrollAnimation>
       </div>
     </section>
   );
