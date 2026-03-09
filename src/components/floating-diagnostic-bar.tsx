@@ -2,9 +2,10 @@
 
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Terminal, Loader2, ArrowRight } from "lucide-react";
+import { X, Loader2, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import ReactMarkdown from "react-markdown";
 
 type Message = {
   role: "user" | "ai";
@@ -102,24 +103,31 @@ export function FloatingDiagnosticBar() {
 
             {/* Messages Area */}
             <div className="flex-1 overflow-y-auto p-5 space-y-4 scroll-smooth">
-              {messages.length === 0 && !isLoading && (
-                <div className="h-full flex flex-col items-center justify-center text-center text-[#7E8794] space-y-2">
-                  <Terminal className="w-6 h-6 mb-2 opacity-50" />
-                  <p className="text-[14px]">Describe your operational bottleneck.</p>
-                  <p className="text-[13px] opacity-70">e.g., "We are struggling to onboard clients fast enough."</p>
-                </div>
-              )}
-
               {messages.map((msg, i) => (
                 <div key={i} className={`flex w-full ${msg.role === "user" ? "justify-end" : "justify-start"}`}>
                   <div 
-                    className={`max-w-[85%] p-3.5 text-[14px] leading-relaxed whitespace-pre-wrap ${
+                    className={`max-w-[85%] p-3.5 text-[14px] ${
                       msg.role === "user" 
-                        ? "bg-[#1E293B] text-[#E6EAF0] rounded-[10px] rounded-br-sm" 
-                        : "bg-transparent text-[#AAB2BF] px-0"
+                        ? "bg-[#1E293B] text-[#E6EAF0] rounded-[10px] rounded-br-sm whitespace-pre-wrap leading-relaxed" 
+                        : "bg-transparent text-[#C9D4E5] px-0"
                     }`}
                   >
-                    {msg.content}
+                    {msg.role === "user" ? (
+                      msg.content
+                    ) : (
+                      <ReactMarkdown
+                        components={{
+                          p: ({node, ...props}) => <p className="mb-[10px] last:mb-0 leading-[1.6]" {...props} />,
+                          ul: ({node, ...props}) => <ul className="list-disc ml-[16px] mb-[10px] last:mb-0 space-y-1" {...props} />,
+                          ol: ({node, ...props}) => <ol className="list-decimal ml-[16px] mb-[10px] last:mb-0 space-y-1" {...props} />,
+                          li: ({node, ...props}) => <li className="leading-[1.6]" {...props} />,
+                          strong: ({node, ...props}) => <strong className="font-semibold text-[#E6EAF0]" {...props} />,
+                          em: ({node, ...props}) => <em className="italic" {...props} />,
+                        }}
+                      >
+                        {msg.content}
+                      </ReactMarkdown>
+                    )}
                   </div>
                 </div>
               ))}
