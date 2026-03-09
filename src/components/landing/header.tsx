@@ -24,27 +24,31 @@ export const Header = () => {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-infra-black/30 backdrop-blur-2xl border-b border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.1)]">
       <div className="container mx-auto flex items-center justify-between h-20 px-4 max-w-[1200px]">
-        <Link href="/" className="flex items-center gap-3 md:gap-5 h-full">
+        
+        {/* Logo Section */}
+        <Link href="/" className="flex items-center gap-2.5 md:gap-3 shrink-0">
           <Image 
             src="/logo-mark.png" 
             alt="Underpyne Mark" 
-            width={48} 
-            height={48} 
-            className="w-7 h-7 md:w-9 md:h-9 object-contain"
+            width={36} 
+            height={36} 
+            className="w-7 h-7 md:w-8 md:h-8 object-contain shrink-0"
             priority
           />
-          <Image 
-            src="/logo.png" 
-            alt="Underpyne" 
-            width={600} 
-            height={160} 
-            className="h-12 md:h-14 w-auto object-contain scale-[3] md:scale-[4.5] origin-left translate-y-[4px] md:translate-y-[8px]"
-            priority
-          />
+          <div className="w-[110px] md:w-[140px] flex items-center">
+            <Image 
+              src="/logo.png" 
+              alt="Underpyne" 
+              width={200} 
+              height={50} 
+              className="w-full h-auto object-contain object-left"
+              priority
+            />
+          </div>
         </Link>
         
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-muted-text">
+        <nav className="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-medium text-muted-text">
           {navLinks.map((link) => (
             <Link key={link.name} href={link.href} className="transition-colors hover:text-primary-text">
               {link.name}
@@ -53,7 +57,7 @@ export const Header = () => {
         </nav>
 
         {/* Desktop CTA */}
-        <div className="hidden md:block">
+        <div className="hidden md:block shrink-0">
           <Link href="/assessment">
             <Button 
               variant="outline"
@@ -65,7 +69,7 @@ export const Header = () => {
         </div>
 
         {/* Mobile Navigation Toggle */}
-        <div className="md:hidden flex items-center">
+        <div className="md:hidden flex items-center shrink-0">
           <Sheet open={isOpen} onOpenChange={setIsOpen}>
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon" className="text-primary-text hover:bg-structured-slate hover:text-white">
