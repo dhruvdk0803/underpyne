@@ -84,7 +84,7 @@ export function FloatingDiagnosticBar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 12 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
-            className="fixed z-40 flex flex-col bg-[#0B1220] border-[#2C3647] shadow-2xl md:bottom-[96px] bottom-[60px] left-0 md:left-1/2 md:-translate-x-1/2 w-full md:w-[720px] md:max-w-[90vw] h-[70vh] md:h-[420px] border-t md:border rounded-t-[14px] md:rounded-[14px] overflow-hidden"
+            className="fixed z-40 flex flex-col bg-[#0B1220] border-[#2C3647] shadow-2xl md:bottom-[96px] bottom-[60px] left-0 right-0 mx-auto w-full md:w-[720px] md:max-w-[90vw] h-[70vh] md:h-[420px] border-t md:border rounded-t-[14px] md:rounded-[14px] overflow-hidden"
           >
             {/* Header */}
             <div className="flex items-center justify-between px-5 py-4 border-b border-[#2C3647] bg-[#0B1220] shrink-0">
@@ -162,7 +162,7 @@ export function FloatingDiagnosticBar() {
 
       {/* Floating Bar */}
       <div 
-        className="fixed z-50 flex items-center gap-3 transition-all duration-250 ease-in-out bg-[#111C30] border border-[#3A4A63] shadow-[0_12px_40px_rgba(0,0,0,0.35)] bottom-0 md:bottom-6 left-0 md:left-1/2 md:-translate-x-1/2 w-full md:w-[720px] md:max-w-[90vw] h-[56px] rounded-none md:rounded-xl px-4 md:px-[18px] hover:bg-[#14233B] hover:border-[#4E6EF2] focus-within:ring-2 focus-within:ring-[#4E6EF2]/25 focus-within:border-[#4E6EF2]"
+        className="fixed z-50 flex items-center gap-3 transition-all duration-250 ease-in-out bg-[#111C30] border border-[#3A4A63] shadow-[0_12px_40px_rgba(0,0,0,0.35)] bottom-0 md:bottom-6 left-0 right-0 mx-auto w-full md:w-[720px] md:max-w-[90vw] h-[56px] rounded-none md:rounded-xl px-4 md:px-[18px] hover:bg-[#14233B] hover:border-[#4E6EF2] focus-within:ring-2 focus-within:ring-[#4E6EF2]/25 focus-within:border-[#4E6EF2]"
       >
         <div className="hidden sm:flex items-center gap-2.5 pr-4 border-r border-[#3A4A63]">
           <Terminal className="w-4 h-4 text-[#7F93B0]" />
