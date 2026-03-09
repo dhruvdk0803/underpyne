@@ -178,12 +178,6 @@ export function FloatingDiagnosticBar() {
 
       {/* Floating Bar Wrapper */}
       <div className="fixed z-50 bottom-4 md:bottom-6 left-0 right-0 mx-auto w-[calc(100%-32px)] md:w-[720px] md:max-w-[90vw] flex flex-col pointer-events-none">
-        
-        {/* Micro Text Label */}
-        <div className="text-[12px] text-[#7E91B2] tracking-[0.08em] uppercase mb-[6px] ml-2 font-medium pointer-events-auto">
-          Ask the Infrastructure Advisor
-        </div>
-
         {/* Input Bar */}
         <motion.div 
           initial={{ boxShadow: "0 10px 40px rgba(0,0,0,0.45), 0 0 0 1px rgba(78,110,242,0.15), 0 0 0px rgba(78,110,242,0)" }}
