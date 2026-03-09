@@ -2,14 +2,53 @@
 
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Terminal, Loader2, ArrowRight } from "lucide-react";
-import Link from "next/link";
+import { X, Terminal, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ReactMarkdown from "react-markdown";
 
 type Message = {
   role: "user" | "ai";
   content: string;
+  isTyping?: boolean;
+};
+
+// Component to handle the typing effect for new AI messages
+const TypewriterMessage = ({ content, onComplete }: { content: string, onComplete: () => void }) => {
+  const [displayed, setDisplayed] = useState("");
+  const onCompleteRef = useRef(onComplete);
+
+  useEffect(() => {
+    onCompleteRef.current = onComplete;
+  }, [onComplete]);
+
+  useEffect(() => {
+    let i = 0;
+    const interval = setInterval(() => {
+      setDisplayed(content.slice(0, i));
+      i++;
+      if (i > content.length) {
+        clearInterval(interval);
+        onCompleteRef.current();
+      }
+    }, 15); // Speed of typing (15ms per character)
+    
+    return () => clearInterval(interval);
+  }, [content]);
+
+  return (
+    <ReactMarkdown
+      components={{
+        p: ({node, ...props}) => <p className="mb-[10px] last:mb-0 leading-[1.6]" {...props} />,
+        ul: ({node, ...props}) => <ul className="list-disc ml-[16px] mb-[10px] last:mb-0 space-y-1" {...props} />,
+        ol: ({node, ...props}) => <ol className="list-decimal ml-[16px] mb-[10px] last:mb-0 space-y-1" {...props} />,
+        li: ({node, ...props}) => <li className="leading-[1.6]" {...props} />,
+        strong: ({node, ...props}) => <strong className="font-semibold text-[#E6EAF0]" {...props} />,
+        em: ({node, ...props}) => <em className="italic" {...props} />,
+      }}
+    >
+      {displayed}
+    </ReactMarkdown>
+  );
 };
 
 export function FloatingDiagnosticBar() {
@@ -63,17 +102,18 @@ export function FloatingDiagnosticBar() {
         dataText = await res.text();
       }
 
-      setMessages((prev) => [...prev, { role: "ai", content: dataText || "Analysis complete. No detailed output provided." }]);
+      setMessages((prev) => [...prev, { role: "ai", content: dataText || "Analysis complete. No detailed output provided.", isTyping: true }]);
     } catch (error) {
       console.error("Error:", error);
-      setMessages((prev) => [...prev, { role: "ai", content: "System communication error. Please try again later." }]);
+      setMessages((prev) => [...prev, { role: "ai", content: "System communication error. Please try again later.", isTyping: true }]);
     } finally {
       setIsLoading(false);
     }
   };
 
-  const userMessageCount = messages.filter((m) => m.role === "user").length;
-  const showCta = userMessageCount >= 2;
+  const handleTypingComplete = (index: number) => {
+    setMessages((prev) => prev.map((msg, i) => i === index ? { ...msg, isTyping: false } : msg));
+  };
 
   return (
     <>
@@ -122,6 +162,11 @@ export function FloatingDiagnosticBar() {
                   >
                     {msg.role === "user" ? (
                       msg.content
+                    ) : msg.isTyping ? (
+                      <TypewriterMessage 
+                        content={msg.content} 
+                        onComplete={() => handleTypingComplete(i)} 
+                      />
                     ) : (
                       <ReactMarkdown
                         components={{
@@ -142,32 +187,12 @@ export function FloatingDiagnosticBar() {
 
               {isLoading && (
                 <div className="flex justify-start w-full">
-                  <div className="flex items-center gap-2 text-[#7E8794] text-[13px] py-2">
-                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                    Analyzing infrastructure...
+                  <div className="flex items-center gap-1.5 py-3 px-2">
+                    <motion.div className="w-1.5 h-1.5 bg-[#7E8794] rounded-full" animate={{ y: [0, -4, 0] }} transition={{ duration: 0.6, repeat: Infinity, delay: 0 }} />
+                    <motion.div className="w-1.5 h-1.5 bg-[#7E8794] rounded-full" animate={{ y: [0, -4, 0] }} transition={{ duration: 0.6, repeat: Infinity, delay: 0.2 }} />
+                    <motion.div className="w-1.5 h-1.5 bg-[#7E8794] rounded-full" animate={{ y: [0, -4, 0] }} transition={{ duration: 0.6, repeat: Infinity, delay: 0.4 }} />
                   </div>
                 </div>
-              )}
-
-              {/* Smart CTA */}
-              {showCta && !isLoading && (
-                <motion.div 
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="mt-6 pt-6 border-t border-[#2C3647]"
-                >
-                  <div className="bg-[#151A22] border border-[#2C3647] rounded-[10px] p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                    <div>
-                      <h4 className="text-[15px] font-medium text-[#E6EAF0]">Analyze Your Delivery Structure</h4>
-                      <p className="text-[13px] text-[#AAB2BF] mt-1">Run a structured infrastructure assessment for your agency.</p>
-                    </div>
-                    <Link href="/assessment" onClick={() => setIsOpen(false)}>
-                      <Button className="shrink-0 bg-[#E6EAF0] hover:bg-white text-[#0E1116] text-[13px] h-9 px-4 rounded-[6px] shadow-none border-none">
-                        Start Infrastructure Assessment
-                      </Button>
-                    </Link>
-                  </div>
-                </motion.div>
               )}
 
               <div ref={messagesEndRef} className="h-1" />
