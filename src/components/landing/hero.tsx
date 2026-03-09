@@ -21,34 +21,48 @@ export const Hero = () => {
   });
 
   return (
-    <section className="relative flex items-center justify-center min-h-[75vh] md:min-h-[85vh] overflow-hidden bg-infra-black text-primary-text pt-[120px] md:pt-[180px] pb-[80px] md:pb-[100px]">
+    <section className="relative flex items-center justify-center min-h-[75vh] md:min-h-[85vh] overflow-hidden bg-[#0A0C10] text-primary-text pt-[120px] md:pt-[180px] pb-[80px] md:pb-[100px]">
       
-      {/* Premium Minimalist Background */}
+      {/* Premium Cinematic Infrastructure Background */}
       <motion.div 
         className="absolute inset-0 z-0 pointer-events-none flex items-center justify-center"
         style={{ y: backgroundY, opacity }}
       >
-        {/* 1. Ambient Top Glow (Creates depth from the header) */}
-        <div className="absolute top-[-20%] left-1/2 -translate-x-1/2 w-[80%] md:w-[60%] h-[50%] bg-[#3A5CCC] opacity-[0.08] blur-[120px] rounded-[100%]" />
-        
-        {/* 2. Core Center Glow (Soft illumination behind text) */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[60%] h-[60%] bg-[#3A5CCC] opacity-[0.04] blur-[100px] rounded-[100%]" />
+        {/* Base deep radial gradient for vignette effect */}
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(22,30,46,0.4)_0%,rgba(10,12,16,1)_100%)]" />
 
-        {/* 3. Sharp, Fading Structural Grid */}
-        <div
-          className="absolute inset-0 w-full h-full"
-          style={{
-            backgroundImage: `
-              linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
-              linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px)
-            `,
-            backgroundSize: '64px 64px',
-            backgroundPosition: 'center center',
-            // Fades the grid out smoothly towards the edges
-            maskImage: 'radial-gradient(ellipse 70% 70% at 50% 50%, #000 0%, transparent 100%)',
-            WebkitMaskImage: 'radial-gradient(ellipse 70% 70% at 50% 50%, #000 0%, transparent 100%)',
+        {/* Primary soft atmospheric light */}
+        <motion.div
+          animate={{
+            scale: [1, 1.05, 1],
+            opacity: [0.4, 0.6, 0.4],
           }}
+          transition={{
+            duration: 18,
+            repeat: Infinity,
+            ease: "easeInOut"
+          }}
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[100vw] md:w-[70vw] h-[60vh] bg-[radial-gradient(ellipse_at_center,rgba(58,92,204,0.12)_0%,transparent_70%)] blur-[80px]"
         />
+
+        {/* Secondary subtle shifting light for depth */}
+        <motion.div
+          animate={{
+            scale: [1.05, 1, 1.05],
+            opacity: [0.3, 0.5, 0.3],
+            x: ["-50%", "-48%", "-50%"],
+            y: ["-50%", "-52%", "-50%"],
+          }}
+          transition={{
+            duration: 24,
+            repeat: Infinity,
+            ease: "easeInOut"
+          }}
+          className="absolute top-[45%] left-[50%] w-[80vw] md:w-[50vw] h-[50vh] bg-[radial-gradient(ellipse_at_center,rgba(47,74,168,0.1)_0%,transparent_60%)] blur-[100px]"
+        />
+        
+        {/* Top edge highlight to separate from header */}
+        <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[rgba(58,92,204,0.2)] to-transparent" />
       </motion.div>
       
       <div className="relative z-10 flex flex-col items-center justify-center w-full max-w-[1100px] px-4 mx-auto text-center">
