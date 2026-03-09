@@ -16,15 +16,6 @@ export default function CareersPage() {
         {/* SECTION 1 — HERO */}
         <section className="relative pt-[160px] pb-[120px] flex flex-col items-center text-center border-b border-[#2C3647] overflow-hidden">
           <div className="container relative z-10 max-w-[900px] px-6 mx-auto">
-            <motion.div 
-              initial={{ opacity: 0 }} 
-              animate={{ opacity: 1 }} 
-              transition={{ duration: 0.6, ease: "easeOut" }} 
-              className="text-[12px] text-[#7E8794] font-mono uppercase tracking-wider mb-6"
-            >
-              Organizational Expansion
-            </motion.div>
-            
             <motion.h1 
               initial={{ opacity: 0 }} 
               animate={{ opacity: 1 }} 
