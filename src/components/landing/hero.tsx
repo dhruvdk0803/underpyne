@@ -92,10 +92,31 @@ export const Hero = () => {
             }}
           />
         </div>
+
+        {/* 2. Highlight Grid Center */}
+        <div 
+          className="absolute inset-0 w-full h-full pointer-events-none"
+          style={{ background: 'radial-gradient(circle at center, rgba(255,255,255,0.04), transparent 60%)' }}
+        />
+
+        {/* 3. Subtle Data Flow Animation */}
+        <div 
+          className="absolute inset-0 w-[120%] -left-[10%] h-full pointer-events-none opacity-[0.05] animate-grid-flow"
+          style={{
+            backgroundImage: 'linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.8) 15%, transparent 30%, transparent 60%, rgba(255,255,255,0.8) 75%, transparent 90%)',
+            backgroundSize: '100% 100%'
+          }}
+        />
       </motion.div>
 
-      {/* Subtle Radial Depth (No visible circle, just atmospheric depth) */}
-      <div className="absolute top-[35%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-[rgba(58,92,204,0.08)] blur-[200px] rounded-full pointer-events-none z-0" />
+      {/* 1. Radial Infrastructure Glow */}
+      <div 
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[600px] pointer-events-none z-0"
+        style={{
+          background: 'radial-gradient(circle at center, rgba(78,110,242,0.15) 0%, rgba(78,110,242,0.05) 40%, transparent 70%)',
+          filter: 'blur(60px)'
+        }}
+      />
       
       <div className="relative z-10 flex flex-col items-center justify-center w-full max-w-[1100px] px-4 mx-auto text-center">
         <motion.div
@@ -107,11 +128,13 @@ export const Hero = () => {
           Scale. Deliver. Repeat.
         </motion.div>
 
+        {/* 4. Improve Headline Depth */}
         <motion.h1
           variants={fadeUp(0)}
           initial="hidden"
           animate="visible"
           className="text-[42px] sm:text-[48px] md:text-[60px] lg:text-[72px] font-semibold leading-[1.05] tracking-[-0.025em] text-primary-text w-full mt-0 mb-[24px]"
+          style={{ textShadow: '0 0 30px rgba(78,110,242,0.15)' }}
         >
           Infrastructure for Scale.
         </motion.h1>
