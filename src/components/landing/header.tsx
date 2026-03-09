@@ -24,13 +24,21 @@ export const Header = () => {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-infra-black/30 backdrop-blur-2xl border-b border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.1)]">
       <div className="container mx-auto flex items-center justify-between h-20 px-4 max-w-[1200px]">
-        <Link href="/" className="flex items-center h-full">
+        <Link href="/" className="flex items-center gap-3 md:gap-5 h-full">
+          <Image 
+            src="/logo-mark.png" 
+            alt="Underpyne Mark" 
+            width={48} 
+            height={48} 
+            className="w-7 h-7 md:w-9 md:h-9 object-contain"
+            priority
+          />
           <Image 
             src="/logo.png" 
             alt="Underpyne" 
             width={600} 
             height={160} 
-            className="h-12 md:h-14 w-auto object-contain scale-[3] md:scale-[4.5] origin-left -ml-4 md:-ml-8 translate-y-[4px] md:translate-y-[8px]"
+            className="h-12 md:h-14 w-auto object-contain scale-[3] md:scale-[4.5] origin-left translate-y-[4px] md:translate-y-[8px]"
             priority
           />
         </Link>
