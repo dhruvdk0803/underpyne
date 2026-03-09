@@ -144,8 +144,8 @@ export function FloatingDiagnosticBar() {
             <div className="flex-1 overflow-y-auto p-5 space-y-4 scroll-smooth">
               {messages.length === 0 && !isLoading && (
                 <div className="h-full flex flex-col items-center justify-center text-center text-[#7E8794] space-y-2 px-4">
-                  <p className="text-[14px]">Ask me about the operational challenges you're facing.</p>
-                  <p className="text-[13px] opacity-70">I can help identify the right infrastructure solutions for your agency.</p>
+                  <p className="text-[14px]">Ask me anything about Underpyne, or tell me about your business.</p>
+                  <p className="text-[13px] opacity-70">I can help identify the right automation and infrastructure solutions for your agency.</p>
                 </div>
               )}
 
