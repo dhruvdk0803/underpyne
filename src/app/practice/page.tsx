@@ -321,6 +321,8 @@ export default function PracticePage() {
     setActiveCaseId(prev => prev === id ? null : id);
   };
 
+  const activeIndex = activeCaseId ? caseStudies.findIndex(c => c.id === activeCaseId) : -1;
+
   return (
     <div className="bg-infra-black min-h-screen selection:bg-[#2C3647] selection:text-white relative overflow-x-hidden">
       <Header />
@@ -370,7 +372,7 @@ export default function PracticePage() {
           </div>
         </section>
 
-        {/* SECTION 2 & 3 — CASE STUDY GRID & EXPANDABLE BLOCK */}
+        {/* SECTION 2 & 3 — CASE STUDY GRID & INLINE EXPANDABLE BLOCK */}
         <section className="py-[120px] border-b border-[#2C3647]">
           <div className="container px-6 mx-auto max-w-[1100px]">
             
@@ -379,130 +381,153 @@ export default function PracticePage() {
               {caseStudies.map((study, index) => {
                 const isActive = activeCaseId === study.id;
                 return (
-                  <ScrollAnimation key={study.id} delay={index * 0.06}>
-                    <div 
-                      onClick={() => toggleCase(study.id)}
-                      className={`group bg-[#1B2433] border rounded-[10px] p-[28px] md:p-[32px] transition-all duration-200 cursor-pointer flex flex-col h-full ${
-                        isActive 
-                          ? "border-[#4B5563] bg-[#161D2A]" 
-                          : "border-[#2C3647] hover:border-[#3A4659] hover:bg-[#171F2C]"
-                      }`}
-                    >
-                      <h3 className="text-[18px] font-medium text-[#E6EAF0] mb-1">{study.name}</h3>
-                      <div className="text-[12px] text-[#7E8794] font-mono uppercase tracking-wider mb-4">
-                        {study.type}
-                      </div>
-                      
-                      <div className="w-full h-px bg-[#2C3647] mb-6" />
-                      
-                      <div className="space-y-5 flex-grow">
-                        <div className="flex flex-col">
-                          <span className="text-[12px] text-[#7E8794] mb-1">Team Size</span>
-                          <span className="text-[15px] text-[#E6EAF0]">{study.teamSize}</span>
+                  <div key={study.id} style={{ order: index * 10 }} className="flex flex-col">
+                    <ScrollAnimation delay={index * 0.06} className="h-full">
+                      <div 
+                        onClick={() => toggleCase(study.id)}
+                        className={`group bg-[#1B2433] border rounded-[10px] p-[28px] md:p-[32px] transition-all duration-200 cursor-pointer flex flex-col h-full ${
+                          isActive 
+                            ? "border-[#4B5563] bg-[#161D2A]" 
+                            : "border-[#2C3647] hover:border-[#3A4659] hover:bg-[#171F2C]"
+                        }`}
+                      >
+                        <h3 className="text-[18px] font-medium text-[#E6EAF0] mb-1">{study.name}</h3>
+                        <div className="text-[12px] text-[#7E8794] font-mono uppercase tracking-wider mb-4">
+                          {study.type}
                         </div>
-                        <div className="flex flex-col">
-                          <span className="text-[12px] text-[#7E8794] mb-1">Primary Bottleneck</span>
-                          <span className="text-[15px] text-[#E6EAF0]">{study.bottleneck}</span>
+                        
+                        <div className="w-full h-px bg-[#2C3647] mb-6" />
+                        
+                        <div className="space-y-5 flex-grow">
+                          <div className="flex flex-col">
+                            <span className="text-[12px] text-[#7E8794] mb-1">Team Size</span>
+                            <span className="text-[15px] text-[#E6EAF0]">{study.teamSize}</span>
+                          </div>
+                          <div className="flex flex-col">
+                            <span className="text-[12px] text-[#7E8794] mb-1">Primary Bottleneck</span>
+                            <span className="text-[15px] text-[#E6EAF0]">{study.bottleneck}</span>
+                          </div>
+                          <div className="flex flex-col">
+                            <span className="text-[12px] text-[#7E8794] mb-1">Capacity Impact</span>
+                            <span className="text-[15px] text-[#E6EAF0]">{study.impact}</span>
+                          </div>
                         </div>
-                        <div className="flex flex-col">
-                          <span className="text-[12px] text-[#7E8794] mb-1">Capacity Impact</span>
-                          <span className="text-[15px] text-[#E6EAF0]">{study.impact}</span>
+                        
+                        <div className="mt-8 pt-4 border-t border-[#2C3647]">
+                          <span className={`text-[14px] transition-colors ${isActive ? "text-[#E6EAF0]" : "text-[#AAB2BF] group-hover:text-[#E6EAF0]"}`}>
+                            {isActive ? "Close Case Study" : "View Case Study →"}
+                          </span>
                         </div>
                       </div>
-                      
-                      <div className="mt-8 pt-4 border-t border-[#2C3647]">
-                        <span className={`text-[14px] transition-colors ${isActive ? "text-[#E6EAF0]" : "text-[#AAB2BF] group-hover:text-[#E6EAF0]"}`}>
-                          {isActive ? "Close Case Study" : "View Case Study →"}
-                        </span>
-                      </div>
-                    </div>
-                  </ScrollAnimation>
+                    </ScrollAnimation>
+                  </div>
                 );
               })}
+
+              {/* Inline Expandable Detail Block */}
+              <AnimatePresence mode="wait">
+                {activeCaseId && activeIndex !== -1 && (
+                  <motion.div
+                    key="detail-panel"
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: "auto", opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.4, ease: "easeInOut" }}
+                    className="col-span-1 md:col-span-2 lg:col-span-3 w-full detail-panel-wrapper overflow-hidden"
+                  >
+                    {/* 
+                      Dynamic CSS to place the detail panel immediately after the row of the active card.
+                      Cards have order: 0, 10, 20, 30...
+                      We calculate the end of the row based on the breakpoint and set the order to be +5 of the last item in that row.
+                    */}
+                    <style>{`
+                      .detail-panel-wrapper {
+                        order: ${activeIndex * 10 + 5};
+                      }
+                      @media (min-width: 768px) {
+                        .detail-panel-wrapper {
+                          order: ${(Math.floor(activeIndex / 2) * 2 + 1) * 10 + 5};
+                        }
+                      }
+                      @media (min-width: 1024px) {
+                        .detail-panel-wrapper {
+                          order: ${(Math.floor(activeIndex / 3) * 3 + 2) * 10 + 5};
+                        }
+                      }
+                    `}</style>
+                    
+                    {caseStudies.filter(c => c.id === activeCaseId).map(study => (
+                      <div key={`detail-${study.id}`} className="border border-[#2C3647] bg-[#0E1116] rounded-[8px] p-8 md:p-12 mt-2 mb-2">
+                        
+                        {/* Header inside expanded view */}
+                        <div className="mb-10 pb-6 border-b border-[#2C3647]">
+                          <h2 className="text-[28px] font-semibold text-[#E6EAF0] mb-2">{study.name}</h2>
+                          <p className="text-[14px] text-[#7E8794] font-mono uppercase tracking-wider">{study.type}</p>
+                        </div>
+
+                        {/* 1. The Agency */}
+                        <div className="grid grid-cols-1 md:grid-cols-[200px_1fr] gap-4 md:gap-8 mb-12">
+                          <div className="text-[12px] text-[#7E8794] font-mono uppercase tracking-wider pt-1">The Agency</div>
+                          <div className="text-[16px] text-[#E6EAF0]">{study.agencyDesc}</div>
+                        </div>
+
+                        {/* 2. The Operational Challenge */}
+                        <div className="grid grid-cols-1 md:grid-cols-[200px_1fr] gap-4 md:gap-8 mb-12">
+                          <div className="text-[12px] text-[#7E8794] font-mono uppercase tracking-wider pt-1">The Challenge</div>
+                          <ul className="space-y-[10px]">
+                            {study.challenges.map((challenge, i) => (
+                              <li key={i} className="text-[15px] text-[#AAB2BF] flex items-start">
+                                <span className="mr-3 text-[#4B5563]">•</span>
+                                {challenge}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+
+                        {/* 3. Infrastructure Deployed */}
+                        <div className="grid grid-cols-1 md:grid-cols-[200px_1fr] gap-4 md:gap-8 mb-12">
+                          <div className="text-[12px] text-[#7E8794] font-mono uppercase tracking-wider pt-1">Infrastructure</div>
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 relative">
+                            <div className="hidden sm:block absolute left-1/2 top-0 bottom-0 w-px bg-[#2C3647] -translate-x-1/2" />
+                            <ul className="space-y-[10px] sm:pr-6">
+                              {study.infraLeft.map((item, i) => (
+                                <li key={i} className="text-[15px] text-[#AAB2BF]">{item}</li>
+                              ))}
+                            </ul>
+                            <ul className="space-y-[10px] sm:pl-6">
+                              {study.infraRight.map((item, i) => (
+                                <li key={i} className="text-[15px] text-[#AAB2BF]">{item}</li>
+                              ))}
+                            </ul>
+                          </div>
+                        </div>
+
+                        {/* 4. Capacity Impact */}
+                        <div className="grid grid-cols-1 md:grid-cols-[200px_1fr] gap-4 md:gap-8 mb-12">
+                          <div className="text-[12px] text-[#7E8794] font-mono uppercase tracking-wider pt-1">Impact</div>
+                          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                            {study.stats.map((stat, i) => (
+                              <div key={i} className="border border-[#2C3647] bg-[#151A22] p-4 rounded-[4px] flex flex-col">
+                                <span className="text-[12px] text-[#7E8794] mb-2">{stat.label}</span>
+                                <span className="text-[18px] font-medium text-[#E6EAF0]">{stat.value}</span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+
+                        {/* 5. Structural Outcome */}
+                        <div className="grid grid-cols-1 md:grid-cols-[200px_1fr] gap-4 md:gap-8 pt-10 border-t border-[#2C3647]">
+                          <div className="text-[12px] text-[#7E8794] font-mono uppercase tracking-wider pt-1">Outcome</div>
+                          <div className="text-[16px] text-[#E6EAF0] leading-relaxed">{study.outcome}</div>
+                        </div>
+
+                      </div>
+                    ))}
+                  </motion.div>
+                )}
+              </AnimatePresence>
+
             </div>
-
-            {/* Expandable Detail Block */}
-            <AnimatePresence mode="wait">
-              {activeCaseId && (
-                <motion.div
-                  key={activeCaseId}
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: "auto", opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.4, ease: "easeInOut" }}
-                  className="overflow-hidden"
-                >
-                  {caseStudies.filter(c => c.id === activeCaseId).map(study => (
-                    <div key={`detail-${study.id}`} className="mt-12 border border-[#2C3647] bg-[#0E1116] rounded-[8px] p-8 md:p-12">
-                      
-                      {/* Header inside expanded view */}
-                      <div className="mb-10 pb-6 border-b border-[#2C3647]">
-                        <h2 className="text-[28px] font-semibold text-[#E6EAF0] mb-2">{study.name}</h2>
-                        <p className="text-[14px] text-[#7E8794] font-mono uppercase tracking-wider">{study.type}</p>
-                      </div>
-
-                      {/* 1. The Agency */}
-                      <div className="grid grid-cols-1 md:grid-cols-[200px_1fr] gap-4 md:gap-8 mb-12">
-                        <div className="text-[12px] text-[#7E8794] font-mono uppercase tracking-wider pt-1">The Agency</div>
-                        <div className="text-[16px] text-[#E6EAF0]">{study.agencyDesc}</div>
-                      </div>
-
-                      {/* 2. The Operational Challenge */}
-                      <div className="grid grid-cols-1 md:grid-cols-[200px_1fr] gap-4 md:gap-8 mb-12">
-                        <div className="text-[12px] text-[#7E8794] font-mono uppercase tracking-wider pt-1">The Challenge</div>
-                        <ul className="space-y-[10px]">
-                          {study.challenges.map((challenge, i) => (
-                            <li key={i} className="text-[15px] text-[#AAB2BF] flex items-start">
-                              <span className="mr-3 text-[#4B5563]">•</span>
-                              {challenge}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-
-                      {/* 3. Infrastructure Deployed */}
-                      <div className="grid grid-cols-1 md:grid-cols-[200px_1fr] gap-4 md:gap-8 mb-12">
-                        <div className="text-[12px] text-[#7E8794] font-mono uppercase tracking-wider pt-1">Infrastructure</div>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 relative">
-                          <div className="hidden sm:block absolute left-1/2 top-0 bottom-0 w-px bg-[#2C3647] -translate-x-1/2" />
-                          <ul className="space-y-[10px] sm:pr-6">
-                            {study.infraLeft.map((item, i) => (
-                              <li key={i} className="text-[15px] text-[#AAB2BF]">{item}</li>
-                            ))}
-                          </ul>
-                          <ul className="space-y-[10px] sm:pl-6">
-                            {study.infraRight.map((item, i) => (
-                              <li key={i} className="text-[15px] text-[#AAB2BF]">{item}</li>
-                            ))}
-                          </ul>
-                        </div>
-                      </div>
-
-                      {/* 4. Capacity Impact */}
-                      <div className="grid grid-cols-1 md:grid-cols-[200px_1fr] gap-4 md:gap-8 mb-12">
-                        <div className="text-[12px] text-[#7E8794] font-mono uppercase tracking-wider pt-1">Impact</div>
-                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                          {study.stats.map((stat, i) => (
-                            <div key={i} className="border border-[#2C3647] bg-[#151A22] p-4 rounded-[4px] flex flex-col">
-                              <span className="text-[12px] text-[#7E8794] mb-2">{stat.label}</span>
-                              <span className="text-[18px] font-medium text-[#E6EAF0]">{stat.value}</span>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-
-                      {/* 5. Structural Outcome */}
-                      <div className="grid grid-cols-1 md:grid-cols-[200px_1fr] gap-4 md:gap-8 pt-10 border-t border-[#2C3647]">
-                        <div className="text-[12px] text-[#7E8794] font-mono uppercase tracking-wider pt-1">Outcome</div>
-                        <div className="text-[16px] text-[#E6EAF0] leading-relaxed">{study.outcome}</div>
-                      </div>
-
-                    </div>
-                  ))}
-                </motion.div>
-              )}
-            </AnimatePresence>
-
           </div>
         </section>
 
