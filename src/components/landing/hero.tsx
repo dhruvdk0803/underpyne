@@ -46,7 +46,7 @@ export const Hero = () => {
   });
 
   return (
-    <section className="relative flex items-center justify-center min-h-screen overflow-hidden bg-infra-black text-primary-text">
+    <section className="relative flex items-center justify-center min-h-[80vh] overflow-hidden bg-infra-black text-primary-text pt-[120px] pb-[120px]">
       
       {/* Parallax Background Container (Grid) */}
       <motion.div 
@@ -97,7 +97,7 @@ export const Hero = () => {
       {/* Subtle Radial Depth (No visible circle, just atmospheric depth) */}
       <div className="absolute top-[35%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-[rgba(58,92,204,0.08)] blur-[200px] rounded-full pointer-events-none z-0" />
       
-      <div className="relative z-10 flex flex-col items-center w-full max-w-[1100px] px-4 mx-auto text-center pt-[140px]">
+      <div className="relative z-10 flex flex-col items-center justify-center w-full max-w-[1100px] px-4 mx-auto text-center">
         <motion.div
           variants={fadeUp(0)}
           initial="hidden"
@@ -111,7 +111,7 @@ export const Hero = () => {
           variants={fadeUp(0)}
           initial="hidden"
           animate="visible"
-          className="text-[42px] sm:text-[48px] md:text-[60px] lg:text-[72px] font-semibold leading-[1.05] tracking-[-0.025em] text-primary-text w-full"
+          className="text-[42px] sm:text-[48px] md:text-[60px] lg:text-[72px] font-semibold leading-[1.05] tracking-[-0.025em] text-primary-text w-full mt-0 mb-[24px]"
         >
           Infrastructure for Scale.
         </motion.h1>
@@ -120,7 +120,7 @@ export const Hero = () => {
           variants={fadeUp(0.1)}
           initial="hidden"
           animate="visible"
-          className="max-w-[700px] mt-7 text-[18px] text-secondary-text"
+          className="max-w-[700px] text-[18px] text-secondary-text mb-[32px]"
         >
           AI-powered backend systems that increase delivery capacity without increasing headcount.
         </motion.p>
@@ -129,7 +129,7 @@ export const Hero = () => {
           variants={fadeUp(0.2)}
           initial="hidden"
           animate="visible"
-          className="flex flex-col sm:flex-row items-center gap-[18px] mt-10 w-full sm:w-auto"
+          className="flex flex-wrap items-center justify-center gap-[16px] mb-[36px] w-full sm:w-auto"
         >
           <Link href="/assessment" className="w-full sm:w-auto">
             <Button className="w-full sm:w-auto h-auto py-[16px] px-[28px] text-[15px] font-medium text-white bg-accent-highlight hover:bg-accent-core transition-colors duration-[180ms] ease-in-out rounded-[8px] shadow-none border-none">

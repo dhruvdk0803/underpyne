@@ -13,34 +13,16 @@ type Message = {
 
 export function FloatingDiagnosticBar() {
   const [isOpen, setIsOpen] = useState(false);
-  const [isVisible, setIsVisible] = useState(true);
   const [inputValue, setInputValue] = useState("");
   const [messages, setMessages] = useState<Message[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [chatId, setChatId] = useState("");
   
   const messagesEndRef = useRef<HTMLDivElement>(null);
-  const lastScrollY = useRef(0);
 
   // Generate unique chat ID on mount
   useEffect(() => {
     setChatId(Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15));
-  }, []);
-
-  // Handle scroll behavior to hide/show the bar
-  useEffect(() => {
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-      if (currentScrollY > lastScrollY.current && currentScrollY > 100) {
-        setIsVisible(false); // Scrolling down
-      } else {
-        setIsVisible(true); // Scrolling up
-      }
-      lastScrollY.current = currentScrollY;
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   // Auto-scroll to bottom of messages
@@ -102,7 +84,7 @@ export function FloatingDiagnosticBar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 12 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
-            className="fixed z-40 flex flex-col bg-[#0B1220] border-[#2C3647] shadow-2xl md:bottom-[96px] bottom-[60px] left-0 right-0 mx-auto w-full md:w-[720px] md:max-w-[90vw] h-[70vh] md:h-[420px] border-t md:border rounded-t-[14px] md:rounded-[14px] overflow-hidden"
+            className="fixed z-40 flex flex-col bg-[#0B1220] border-[#2C3647] shadow-2xl md:bottom-[96px] bottom-[60px] left-0 md:left-1/2 md:-translate-x-1/2 w-full md:w-[720px] md:max-w-[90vw] h-[70vh] md:h-[420px] border-t md:border rounded-t-[14px] md:rounded-[14px] overflow-hidden"
           >
             {/* Header */}
             <div className="flex items-center justify-between px-5 py-4 border-b border-[#2C3647] bg-[#0B1220] shrink-0">
@@ -180,13 +162,11 @@ export function FloatingDiagnosticBar() {
 
       {/* Floating Bar */}
       <div 
-        className={`fixed z-50 flex items-center gap-3 px-4 transition-transform duration-300 bg-[#0F172A]/90 backdrop-blur-md border-[#2C3647] shadow-[0_10px_30px_rgba(0,0,0,0.25)] md:bottom-6 bottom-0 left-0 right-0 mx-auto w-full md:w-[720px] md:max-w-[90vw] h-[60px] md:h-[56px] border-t md:border md:rounded-xl ${
-          isVisible || isOpen ? "translate-y-0" : "translate-y-[150%]"
-        }`}
+        className="fixed z-50 flex items-center gap-3 transition-all duration-250 ease-in-out bg-[#111C30] border border-[#3A4A63] shadow-[0_12px_40px_rgba(0,0,0,0.35)] bottom-0 md:bottom-6 left-0 md:left-1/2 md:-translate-x-1/2 w-full md:w-[720px] md:max-w-[90vw] h-[56px] rounded-none md:rounded-xl px-4 md:px-[18px] hover:bg-[#14233B] hover:border-[#4E6EF2] focus-within:ring-2 focus-within:ring-[#4E6EF2]/25 focus-within:border-[#4E6EF2]"
       >
-        <div className="hidden sm:flex items-center gap-2.5 pr-4 border-r border-[#2C3647]">
-          <Terminal className="w-4 h-4 text-[#7E8794]" />
-          <span className="text-[13px] font-medium text-[#7E8794] whitespace-nowrap">Analyze your delivery system</span>
+        <div className="hidden sm:flex items-center gap-2.5 pr-4 border-r border-[#3A4A63]">
+          <Terminal className="w-4 h-4 text-[#7F93B0]" />
+          <span className="text-[13px] tracking-[0.06em] uppercase text-[#7F93B0] whitespace-nowrap">Analyze your delivery system</span>
         </div>
         
         <form onSubmit={handleSubmit} className="flex-1 flex items-center h-full">
@@ -196,7 +176,7 @@ export function FloatingDiagnosticBar() {
             onChange={(e) => setInputValue(e.target.value)}
             onClick={() => !isOpen && setIsOpen(true)}
             placeholder="Ask about automation, hiring, or operational bottlenecks…"
-            className="w-full h-full bg-transparent border-none outline-none text-[14px] text-[#E6EAF0] placeholder:text-[#4B5563] focus:ring-0 px-2 sm:px-0"
+            className="w-full h-full bg-transparent border-none outline-none text-[15px] text-[#E6EAF0] placeholder:text-[#A5B4CC] focus:ring-0 px-2 sm:px-0"
           />
         </form>
       </div>
