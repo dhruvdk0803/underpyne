@@ -23,7 +23,7 @@ export const Header = () => {
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-infra-black/30 backdrop-blur-2xl border-b border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.1)]">
-      <div className="container mx-auto flex items-center justify-between h-28 md:h-36 px-4 max-w-[1200px]">
+      <div className="container mx-auto flex items-center justify-between h-16 md:h-20 px-4 max-w-[1200px]">
         
         {/* Logo Section */}
         <Link href="/" className="flex items-center shrink-0">
@@ -32,7 +32,7 @@ export const Header = () => {
             alt="Underpyne" 
             width={800} 
             height={200} 
-            className="h-20 md:h-28 w-auto object-contain shrink-0"
+            className="w-48 md:w-64 h-auto object-contain shrink-0"
             priority
           />
         </Link>
