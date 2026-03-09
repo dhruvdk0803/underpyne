@@ -6,6 +6,80 @@ import { ScrollAnimation } from "@/components/scroll-animation";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+
+const openRoles = [
+  {
+    title: "Senior Backend Engineer",
+    department: "Engineering",
+    location: "Remote (US/EU)",
+    type: "Full-time",
+    desc: "Architect and scale multi-tenant backend systems using Node.js, TypeScript, and PostgreSQL."
+  },
+  {
+    title: "AI Automation Architect",
+    department: "Systems",
+    location: "Remote",
+    type: "Full-time",
+    desc: "Design and deploy LLM-driven workflows and agentic systems for client delivery pipelines."
+  },
+  {
+    title: "Infrastructure Pod Lead",
+    department: "Operations",
+    location: "Remote",
+    type: "Full-time",
+    desc: "Lead a dedicated deployment pod, bridging technical execution with client operational strategy."
+  },
+  {
+    title: "Data Pipeline Engineer",
+    department: "Engineering",
+    location: "Remote",
+    type: "Full-time",
+    desc: "Build robust ETL pipelines and centralized reporting infrastructure for high-volume agencies."
+  },
+  {
+    title: "Technical Operations Strategist",
+    department: "Strategy",
+    location: "Remote (US)",
+    type: "Full-time",
+    desc: "Audit agency workflows and map manual processes into deployable technical architecture."
+  },
+  {
+    title: "Full-Stack Developer",
+    department: "Engineering",
+    location: "Remote",
+    type: "Full-time",
+    desc: "Develop custom internal dashboards and client portals using Next.js, React, and Tailwind."
+  },
+  {
+    title: "Workflow Automation Specialist",
+    department: "Systems",
+    location: "Remote",
+    type: "Contract / Full-time",
+    desc: "Implement complex API integrations and workflow automations using n8n, Make, and custom webhooks."
+  },
+  {
+    title: "Cloud Infrastructure Engineer",
+    department: "Engineering",
+    location: "Remote",
+    type: "Full-time",
+    desc: "Manage and optimize cloud deployments, CI/CD pipelines, and system reliability across Vercel and AWS."
+  },
+  {
+    title: "Client Solutions Architect",
+    department: "Strategy",
+    location: "Remote",
+    type: "Full-time",
+    desc: "Act as the technical liaison between our engineering pods and enterprise agency partners."
+  },
+  {
+    title: "Systems Reliability Engineer (SRE)",
+    department: "Operations",
+    location: "Remote",
+    type: "Full-time",
+    desc: "Ensure 99.9% uptime across all deployed client infrastructure through proactive monitoring and hardening."
+  }
+];
 
 export default function CareersPage() {
   return (
@@ -155,27 +229,57 @@ export default function CareersPage() {
         </section>
 
         {/* SECTION 4 — Open Roles */}
-        <section className="py-[120px] border-b border-[#2C3647] bg-[#131A26]">
-          <div className="container px-6 mx-auto max-w-[900px]">
+        <section className="py-[120px] border-b border-[#2C3647] bg-[#0A0C10]">
+          <div className="container px-6 mx-auto max-w-[1000px]">
             <ScrollAnimation>
-              <h2 className="text-[28px] font-semibold text-[#E6EAF0] mb-8">
-                Open Roles
-              </h2>
-              
-              {/* Not Hiring Panel */}
-              <div className="bg-[#161E2B] border border-[#2C3647] p-[32px] rounded-[4px]">
-                <h3 className="text-[20px] font-medium text-[#E6EAF0] mb-4">
-                  Currently No Open Roles
-                </h3>
-                <div className="space-y-4 text-[15px] text-[#AAB2BF] mb-8">
-                  <p>Underpyne expands selectively as operational demand increases.</p>
-                  <p>You may submit interest for future opportunities.</p>
+              <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+                <div>
+                  <h2 className="text-[28px] font-semibold text-[#E6EAF0] mb-2">
+                    Open Roles
+                  </h2>
+                  <p className="text-[16px] text-[#AAB2BF]">
+                    Join our distributed team building the future of agency infrastructure.
+                  </p>
                 </div>
-                <Link href="/contact">
-                  <Button variant="outline" className="bg-transparent border-[#2C3647] text-[#E6EAF0] hover:border-[#4B5563] hover:bg-[#1B2433] px-6 h-10 rounded-[4px] font-medium shadow-none transition-colors duration-200">
-                    Submit Interest Inquiry
-                  </Button>
-                </Link>
+                <div className="text-[13px] text-[#7E8794] font-mono uppercase tracking-wider">
+                  {openRoles.length} Positions Available
+                </div>
+              </div>
+              
+              <div className="flex flex-col gap-4">
+                {openRoles.map((role, i) => (
+                  <ScrollAnimation key={i} delay={i * 0.05} yOffset={10}>
+                    <Link href="/contact" className="group block">
+                      <div className="bg-[#151A22] border border-[#2C3647] hover:border-[#4B5563] hover:bg-[#1B2433] transition-all duration-300 p-6 md:p-8 rounded-[8px] flex flex-col md:flex-row md:items-center justify-between gap-6">
+                        
+                        <div className="flex-grow">
+                          <div className="flex flex-wrap items-center gap-3 mb-3">
+                            <h3 className="text-[18px] md:text-[20px] font-medium text-[#E6EAF0] group-hover:text-white transition-colors">
+                              {role.title}
+                            </h3>
+                            <span className="hidden md:inline-block w-1 h-1 rounded-full bg-[#4B5563]" />
+                            <div className="flex items-center gap-3 text-[12px] font-mono uppercase tracking-wider text-[#7E8794]">
+                              <span className="bg-[#1C222C] px-2 py-1 rounded-[4px] border border-[#2C3647]">{role.department}</span>
+                              <span>{role.location}</span>
+                              <span className="text-[#4B5563]">•</span>
+                              <span>{role.type}</span>
+                            </div>
+                          </div>
+                          <p className="text-[15px] text-[#AAB2BF] leading-relaxed max-w-[700px]">
+                            {role.desc}
+                          </p>
+                        </div>
+
+                        <div className="shrink-0 flex items-center">
+                          <div className="flex items-center justify-center w-10 h-10 rounded-full bg-[#1C222C] border border-[#2C3647] group-hover:bg-[#3A5CCC] group-hover:border-[#3A5CCC] transition-all duration-300">
+                            <ArrowRight className="w-4 h-4 text-[#AAB2BF] group-hover:text-white transition-colors" />
+                          </div>
+                        </div>
+
+                      </div>
+                    </Link>
+                  </ScrollAnimation>
+                ))}
               </div>
             </ScrollAnimation>
           </div>
