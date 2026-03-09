@@ -23,24 +23,24 @@ export const Header = () => {
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-infra-black/30 backdrop-blur-2xl border-b border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.1)]">
-      <div className="container mx-auto flex items-center justify-between h-20 px-4 max-w-[1200px]">
+      <div className="container mx-auto flex items-center justify-between h-20 md:h-24 px-4 max-w-[1200px]">
         
         {/* Logo Section */}
-        <Link href="/" className="flex items-center gap-3 shrink-0">
+        <Link href="/" className="flex items-center gap-3 md:gap-4 shrink-0">
           <Image 
             src="/logo-mark.png" 
             alt="Underpyne Mark" 
-            width={48} 
-            height={48} 
-            className="w-8 h-8 md:w-9 md:h-9 object-contain shrink-0"
+            width={64} 
+            height={64} 
+            className="w-10 h-10 md:w-14 md:h-14 object-contain shrink-0"
             priority
           />
           <Image 
             src="/logo.png" 
             alt="Underpyne" 
-            width={300} 
-            height={80} 
-            className="h-6 md:h-7 w-auto object-contain shrink-0 translate-y-[1px]"
+            width={400} 
+            height={100} 
+            className="h-7 md:h-10 w-auto object-contain shrink-0 translate-y-[1px] md:translate-y-[2px]"
             priority
           />
         </Link>
@@ -59,7 +59,7 @@ export const Header = () => {
           <Link href="/assessment">
             <Button 
               variant="outline"
-              className="h-9 px-4 text-xs font-medium text-primary-text bg-transparent border-border-divider hover:bg-structured-slate transition-colors rounded-md shadow-none"
+              className="h-10 px-5 text-sm font-medium text-primary-text bg-transparent border-border-divider hover:bg-structured-slate transition-colors rounded-md shadow-none"
             >
               Request Assessment
             </Button>
