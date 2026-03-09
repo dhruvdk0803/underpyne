@@ -29,21 +29,14 @@ export const InfrastructureOutcomes = () => {
   return (
     <section className="relative pt-[100px] md:pt-[140px] bg-infra-black border-b border-[#232A35] overflow-hidden">
       
-      {/* Faint Infrastructure Background Grid & Connectors */}
-      <div className="absolute inset-0 z-0 pointer-events-none flex justify-center">
-        <div 
-          className="w-full h-full opacity-[0.2]"
-          style={{
-            backgroundImage: `
-              linear-gradient(to right, #1F2937 1px, transparent 1px),
-              linear-gradient(to bottom, #1F2937 1px, transparent 1px)
-            `,
-            backgroundSize: '64px 64px',
-            maskImage: 'radial-gradient(ellipse 80% 60% at 50% 50%, #000 10%, transparent 100%)',
-            WebkitMaskImage: 'radial-gradient(ellipse 80% 60% at 50% 50%, #000 10%, transparent 100%)',
-          }}
-        />
-      </div>
+      {/* Subtle Radial Glow behind headline */}
+      <div 
+        className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[600px] pointer-events-none z-0"
+        style={{
+          background: 'radial-gradient(circle at 50% 0%, rgba(58,92,204,0.06) 0%, transparent 70%)',
+          filter: 'blur(40px)'
+        }}
+      />
 
       <div className="container relative z-10 px-6 mx-auto max-w-[1200px] pb-[100px] md:pb-[140px]">
         
@@ -58,34 +51,30 @@ export const InfrastructureOutcomes = () => {
           </div>
         </ScrollAnimation>
 
-        <div className="relative">
-          {/* Subtle Horizontal Connection Line (Desktop) */}
-          <div className="hidden lg:block absolute top-1/2 left-[5%] right-[5%] h-px bg-gradient-to-r from-transparent via-[#2A313C] to-transparent -translate-y-1/2 z-0" />
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 relative z-10">
-            {outcomes.map((outcome, index) => (
-              <ScrollAnimation key={index} delay={index * 0.1} yOffset={12}>
-                <div className="group relative bg-[#0A0C10] border border-[#1F2937] p-8 rounded-[8px] transition-all duration-300 ease-out hover:border-[#4B5563] hover:bg-[#0D1017] hover:-translate-y-[2px] flex flex-col h-full overflow-hidden">
-                  
-                  {/* Hover Top Highlight Line */}
-                  <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#3A5CCC]/0 to-transparent group-hover:via-[#3A5CCC]/40 transition-all duration-500" />
-
-                  <div className="flex items-center gap-2 text-[11px] text-[#7E8794] font-mono uppercase tracking-wider mb-6">
-                    <div className="w-1.5 h-1.5 rounded-full bg-[#1F2937] group-hover:bg-[#3A5CCC] transition-colors duration-300" />
-                    {outcome.label}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 relative z-10">
+          {outcomes.map((outcome, index) => (
+            <ScrollAnimation key={index} delay={index * 0.1} yOffset={12}>
+              <div className="group relative bg-[#0A0C10] border border-[#1F2937] p-8 rounded-[8px] transition-all duration-300 ease-out hover:border-[#3A4659] hover:bg-[#0D1017] hover:-translate-y-[2px] flex flex-col h-full">
+                
+                <div className="flex items-center gap-2.5 text-[11px] text-[#7E8794] font-mono uppercase tracking-wider mb-6">
+                  {/* Glowing System Status Indicator */}
+                  <div className="relative flex items-center justify-center">
+                    <div className="absolute w-2.5 h-2.5 bg-[#3A5CCC] rounded-full blur-[3px] opacity-40 group-hover:opacity-80 transition-opacity duration-300" />
+                    <div className="relative w-1.5 h-1.5 bg-[#4E6EF2] rounded-full" />
                   </div>
-                  
-                  <h3 className="text-[17px] font-medium text-[#E6EAF0] group-hover:text-white transition-colors duration-300 mb-3">
-                    {outcome.title}
-                  </h3>
-                  
-                  <p className="text-[14px] text-[#AAB2BF] leading-relaxed">
-                    {outcome.description}
-                  </p>
+                  {outcome.label}
                 </div>
-              </ScrollAnimation>
-            ))}
-          </div>
+                
+                <h3 className="text-[17px] font-medium text-[#E6EAF0] group-hover:text-white transition-colors duration-300 mb-3">
+                  {outcome.title}
+                </h3>
+                
+                <p className="text-[14px] text-[#AAB2BF] leading-relaxed">
+                  {outcome.description}
+                </p>
+              </div>
+            </ScrollAnimation>
+          ))}
         </div>
         
       </div>
