@@ -180,8 +180,7 @@ export default function PodsPage() {
               {/* Core Pod */}
               <ScrollAnimation delay={0.1}>
                 <div className="bg-[#0A0C10] border border-[#2C3647] border-t-[2px] border-t-[#3A4659] p-8 rounded-[2px] h-full flex flex-col">
-                  <div className="text-[10px] text-[#7E8794] font-mono uppercase tracking-wider mb-2">Deployment Unit 01</div>
-                  <h3 className="text-[18px] font-medium text-[#E6EAF0] mb-3">Core Infrastructure Pod</h3>
+                  <h3 className="text-[18px] font-medium text-[#E6EAF0] mb-3">Core Pod</h3>
                   <p className="text-[14px] text-[#AAB2BF] mb-8 leading-relaxed min-h-[60px]">
                     Structured automation and backend systems designed to relieve early operational strain.
                   </p>
@@ -215,8 +214,7 @@ export default function PodsPage() {
               {/* Growth Pod */}
               <ScrollAnimation delay={0.2}>
                 <div className="bg-[#0A0C10] border border-[#2C3647] border-t-[2px] border-t-[#3A4659] p-8 rounded-[2px] h-full flex flex-col">
-                  <div className="text-[10px] text-[#7E8794] font-mono uppercase tracking-wider mb-2">Deployment Unit 02</div>
-                  <h3 className="text-[18px] font-medium text-[#E6EAF0] mb-3">Growth Infrastructure Pod</h3>
+                  <h3 className="text-[18px] font-medium text-[#E6EAF0] mb-3">Growth Pod</h3>
                   <p className="text-[14px] text-[#AAB2BF] mb-8 leading-relaxed min-h-[60px]">
                     Advanced backend architecture designed to support multi-client scaling and service expansion.
                   </p>
@@ -250,8 +248,7 @@ export default function PodsPage() {
               {/* Dedicated Pod */}
               <ScrollAnimation delay={0.3}>
                 <div className="bg-[#0A0C10] border border-[#2C3647] border-t-[2px] border-t-[#3A4659] p-8 rounded-[2px] h-full flex flex-col">
-                  <div className="text-[10px] text-[#7E8794] font-mono uppercase tracking-wider mb-2">Deployment Unit 03</div>
-                  <h3 className="text-[18px] font-medium text-[#E6EAF0] mb-3">Dedicated Infrastructure Pod</h3>
+                  <h3 className="text-[18px] font-medium text-[#E6EAF0] mb-3">Dedicated Pod</h3>
                   <p className="text-[14px] text-[#AAB2BF] mb-8 leading-relaxed min-h-[60px]">
                     Full backend infrastructure deployment with continuous optimization and dedicated capacity.
                   </p>
