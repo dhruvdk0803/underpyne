@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Terminal, ArrowRight } from "lucide-react";
+import { X, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ReactMarkdown from "react-markdown";
 
@@ -131,7 +131,6 @@ export function FloatingDiagnosticBar() {
             <div className="flex items-center justify-between px-5 py-4 border-b border-[#2C3647] bg-[#0B1220] shrink-0">
               <div>
                 <h3 className="text-[15px] font-semibold text-[#E6EAF0]">Underpyne Infrastructure Advisor</h3>
-                <p className="text-[12px] text-[#7E8794] mt-0.5">Operational diagnostics for scaling agencies.</p>
               </div>
               <button 
                 onClick={() => setIsOpen(false)}
@@ -144,10 +143,9 @@ export function FloatingDiagnosticBar() {
             {/* Messages Area */}
             <div className="flex-1 overflow-y-auto p-5 space-y-4 scroll-smooth">
               {messages.length === 0 && !isLoading && (
-                <div className="h-full flex flex-col items-center justify-center text-center text-[#7E8794] space-y-2">
-                  <Terminal className="w-6 h-6 mb-2 opacity-50" />
-                  <p className="text-[14px]">Describe your operational bottleneck.</p>
-                  <p className="text-[13px] opacity-70">e.g., "We are struggling to onboard clients fast enough."</p>
+                <div className="h-full flex flex-col items-center justify-center text-center text-[#7E8794] space-y-2 px-4">
+                  <p className="text-[14px]">Ask me about the operational challenges you're facing.</p>
+                  <p className="text-[13px] opacity-70">I can help identify the right infrastructure solutions for your agency.</p>
                 </div>
               )}
 
