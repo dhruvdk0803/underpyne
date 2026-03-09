@@ -39,12 +39,8 @@ export const TargetAudience = () => {
               Who Underpyne Is Built For
             </h2>
             
-            <div className="max-w-[680px] mx-auto text-[16px] text-[#9CA3AF] leading-[1.65] mb-[56px] whitespace-pre-wrap">
-              Underpyne is built for agencies operating at scale.{"\n\n"}
-              Growth increases complexity.{"\n"}
-              Delivery systems begin to strain.{"\n"}
-              Execution speed becomes critical.{"\n\n"}
-              Infrastructure becomes necessary.
+            <div className="max-w-[680px] mx-auto text-[16px] text-[#9CA3AF] leading-[1.65] mb-[56px]">
+              Underpyne is built for agencies operating at scale.
             </div>
           </div>
         </ScrollAnimation>
