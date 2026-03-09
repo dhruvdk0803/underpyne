@@ -2,22 +2,60 @@
 
 import { ScrollAnimation } from "../scroll-animation";
 
-const audiences = [
+const environments = [
   {
-    title: "Performance Marketing",
-    description: "Standardize asset coordination, campaign deployment, and cross-channel reporting for high-spend accounts."
+    title: "Marketing Agencies",
+    description: "Coordinate campaigns, reporting pipelines, and asset delivery across multiple client accounts.",
+    capabilities: [
+      "campaign deployment workflows",
+      "cross-channel reporting automation",
+      "asset coordination systems"
+    ]
   },
   {
-    title: "SEO & Search Agencies",
-    description: "Automate technical audits, content pipelines, and performance tracking to manage more campaigns per specialist."
+    title: "Web Development Agencies",
+    description: "Support project delivery, backend systems, and client platform deployments at scale.",
+    capabilities: [
+      "development workflow systems",
+      "deployment automation",
+      "client project pipelines"
+    ]
   },
   {
-    title: "Creative & Production",
-    description: "Streamline design workflows, client feedback loops, and multi-format asset delivery at scale."
+    title: "SEO, GEO & Search Agencies",
+    description: "Manage technical audits, content pipelines, and search performance monitoring across large client portfolios.",
+    capabilities: [
+      "technical audit automation",
+      "content production pipelines",
+      "search performance tracking"
+    ]
   },
   {
-    title: "Full-Service Digital",
-    description: "Bridge departmental silos with unified data pipelines, resource allocation models, and cross-functional visibility."
+    title: "AI & Automation Consultancies",
+    description: "Deploy AI workflows and business process automation systems for companies seeking operational efficiency.",
+    capabilities: [
+      "AI workflow orchestration",
+      "automation frameworks",
+      "system integrations and APIs"
+    ]
+  },
+  {
+    title: "Digital Product & SaaS Teams",
+    description: "Support backend tooling, data pipelines, and internal operational systems for growing products.",
+    capabilities: [
+      "internal tooling systems",
+      "analytics and reporting layers",
+      "automation frameworks"
+    ]
+  },
+  {
+    title: "Service-Based Businesses",
+    description: "Enable scalable delivery systems and operational visibility for consulting and B2B service firms.",
+    capabilities: [
+      "client workflow automation",
+      "delivery pipeline tracking",
+      "operational reporting systems"
+    ]
   }
 ];
 
@@ -26,27 +64,52 @@ export const TargetAudience = () => {
     <section className="py-[100px] md:py-[140px] bg-infra-black border-t border-section-divider">
       <div className="container px-6 mx-auto max-w-[1200px]">
         <ScrollAnimation>
-          <div className="flex flex-col items-center text-center mb-[64px] md:mb-[80px]">
-            <h2 className="text-[32px] md:text-[40px] font-semibold tracking-tight text-primary-text mb-4">
-              Built for Scaling Agencies
+          <div className="flex flex-col items-center text-center mb-[64px] md:mb-[80px] max-w-[800px] mx-auto">
+            <h2 className="text-[32px] md:text-[40px] font-semibold tracking-tight text-primary-text mb-5">
+              Built for Teams Operating at Scale
             </h2>
-            <p className="text-[16px] text-secondary-text max-w-[600px]">
-              Infrastructure designed for teams managing high client volumes, complex delivery pipelines, and growing operational overhead.
+            <p className="text-[16px] md:text-[18px] text-secondary-text leading-relaxed">
+              Systems designed for organizations managing complex delivery pipelines, automation workflows, and increasing operational demand.
             </p>
           </div>
         </ScrollAnimation>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {audiences.map((audience, index) => (
-            <ScrollAnimation key={index} delay={index * 0.1}>
-              <div className="bg-[#151A22] border border-[#2A313C] p-8 rounded-[6px] hover:border-[#4B5563] transition-colors duration-300 h-full flex flex-col">
-                <div className="w-2 h-2 bg-[#4B5563] mb-6 rounded-[1px]" />
-                <h3 className="text-[18px] font-medium text-[#E6EAF0] mb-3">
-                  {audience.title}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+          {environments.map((env, index) => (
+            <ScrollAnimation key={index} delay={index * 0.1} yOffset={12}>
+              <div className="group relative bg-[#0A0C10] border border-[#1F2937] p-8 rounded-[8px] transition-all duration-300 ease-out hover:border-[#3A4659] hover:bg-[#0D1017] hover:-translate-y-[2px] flex flex-col h-full">
+                
+                <div className="flex items-center gap-2.5 text-[11px] text-[#7E8794] font-mono uppercase tracking-wider mb-6">
+                  {/* System Status Indicator (Dormant until hover) */}
+                  <div className="relative flex items-center justify-center">
+                    <div className="absolute w-2.5 h-2.5 bg-[#3A5CCC] rounded-full blur-[3px] opacity-0 group-hover:opacity-60 transition-opacity duration-300" />
+                    <div className="relative w-1.5 h-1.5 bg-[#4B5563] group-hover:bg-[#4E6EF2] rounded-full transition-colors duration-300" />
+                  </div>
+                  Operational Environment
+                </div>
+                
+                <h3 className="text-[17px] font-medium text-[#E6EAF0] group-hover:text-white transition-colors duration-300 mb-3">
+                  {env.title}
                 </h3>
-                <p className="text-[14px] text-[#AAB2BF] leading-relaxed">
-                  {audience.description}
+                
+                <p className="text-[14px] text-[#AAB2BF] leading-relaxed mb-8 flex-grow">
+                  {env.description}
                 </p>
+
+                <div className="pt-6 border-t border-[#1F2937]">
+                  <div className="text-[11px] text-[#7E8794] font-mono uppercase tracking-wider mb-4">
+                    Capabilities
+                  </div>
+                  <ul className="space-y-2.5">
+                    {env.capabilities.map((cap, i) => (
+                      <li key={i} className="flex items-start text-[13px] text-[#AAB2BF]">
+                        <span className="mr-3 text-[#4B5563] mt-[2px]">—</span>
+                        {cap}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
               </div>
             </ScrollAnimation>
           ))}
