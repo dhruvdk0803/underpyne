@@ -8,12 +8,7 @@ export const Hero = () => {
   const { scrollY } = useScroll();
   
   // Subtle parallax for the background elements
-<think>**Fixing the JSX Syntax**
-
-My focus has shifted to the `hero.tsx` file to correct the errors. After removing the incorrect `<think>` tag, the original code is now reviewed. I see the code block provided, and I will now attempt to fix the error in the `motion.div` tag by adding the needed attributes and closing angle bracket.
-
-
-</think>  const backgroundY = useTransform(scrollY, (val) => val * 0.15);
+  const backgroundY = useTransform(scrollY, (val) => val * 0.15);
   const opacity = useTransform(scrollY, [0, 300], [1, 0]);
 
   const fadeUp = (delay: number): Variants => ({
