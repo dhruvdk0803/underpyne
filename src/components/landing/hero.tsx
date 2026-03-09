@@ -30,40 +30,72 @@ export const Hero = () => {
       >
         {/* 1. Base Noise Texture (Crucial for the premium matte SaaS look) */}
         <div 
-          className="absolute inset-0 opacity-[0.04] mix-blend-screen z-10"
+          className="absolute inset-0 opacity-[0.04] mix-blend-screen z-30"
           style={{ 
             backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")` 
           }}
         />
 
-        {/* 2. Top Center Light Leak (Simulates a light source from above) */}
-        <motion.div
-          animate={{ 
-            opacity: [0.4, 0.6, 0.4], 
-            scale: [1, 1.05, 1] 
+        {/* 2. Slow Panning Structural Lines */}
+        <div 
+          className="absolute inset-0 z-0"
+          style={{
+            maskImage: 'radial-gradient(ellipse 60% 60% at 50% 50%, #000 0%, transparent 100%)',
+            WebkitMaskImage: 'radial-gradient(ellipse 60% 60% at 50% 50%, #000 0%, transparent 100%)',
           }}
-          transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute top-[-20%] left-1/2 -translate-x-1/2 w-[80vw] md:w-[60vw] h-[50vh] bg-[radial-gradient(ellipse_at_top,rgba(58,92,204,0.25)_0%,transparent_70%)] blur-[60px]"
+        >
+          <motion.div
+            animate={{ x: ["0%", "-50%"] }}
+            transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
+            className="absolute inset-0 w-[200%] h-full opacity-[0.03]"
+            style={{
+              backgroundImage: 'linear-gradient(to right, #ffffff 1px, transparent 1px)',
+              backgroundSize: '120px 100%',
+            }}
+          />
+        </div>
+
+        {/* 3. Sweeping Data Pulse */}
+        <motion.div
+          animate={{ x: ["-100vw", "100vw"] }}
+          transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", repeatDelay: 5 }}
+          className="absolute top-0 bottom-0 w-[30vw] z-10 bg-gradient-to-r from-transparent via-[rgba(58,92,204,0.06)] to-transparent skew-x-[-30deg] blur-[20px]"
         />
 
-        {/* 3. Bottom Right Deep Ambient Glow (Adds asymmetrical depth) */}
+        {/* 4. Top Center Light Leak (Breathing & Drifting) */}
         <motion.div
           animate={{ 
-            opacity: [0.2, 0.3, 0.2], 
-            x: ["0%", "-5%", "0%"] 
+            opacity: [0.3, 0.6, 0.3], 
+            scale: [1, 1.05, 1],
+            x: ["-50%", "-48%", "-52%", "-50%"]
+          }}
+          transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute top-[-20%] left-1/2 w-[80vw] md:w-[60vw] h-[50vh] bg-[radial-gradient(ellipse_at_top,rgba(58,92,204,0.25)_0%,transparent_70%)] blur-[60px] z-10"
+        />
+
+        {/* 5. Bottom Right Deep Ambient Glow (Breathing & Drifting) */}
+        <motion.div
+          animate={{ 
+            opacity: [0.2, 0.4, 0.2], 
+            y: ["0%", "-5%", "0%"],
+            x: ["0%", "-2%", "0%"]
           }}
           transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute bottom-[-10%] right-[-10%] w-[70vw] md:w-[50vw] h-[60vh] bg-[radial-gradient(ellipse_at_bottom_right,rgba(47,74,168,0.2)_0%,transparent_60%)] blur-[80px]"
+          className="absolute bottom-[-10%] right-[-10%] w-[70vw] md:w-[50vw] h-[60vh] bg-[radial-gradient(ellipse_at_bottom_right,rgba(47,74,168,0.2)_0%,transparent_60%)] blur-[80px] z-10"
         />
 
-        {/* 4. Center Core Highlight (Very faint white glow directly behind text) */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[40vw] h-[40vh] bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.03)_0%,transparent_60%)] blur-[40px]" />
+        {/* 6. Center Core Highlight */}
+        <motion.div 
+          animate={{ opacity: [0.4, 0.6, 0.4] }}
+          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[40vw] h-[40vh] bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.03)_0%,transparent_60%)] blur-[40px] z-10" 
+        />
         
-        {/* 5. Top Edge Screen Reflection */}
-        <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[rgba(58,92,204,0.3)] to-transparent opacity-50" />
+        {/* 7. Top Edge Screen Reflection */}
+        <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[rgba(58,92,204,0.3)] to-transparent opacity-50 z-20" />
       </motion.div>
       
-      <div className="relative z-20 flex flex-col items-center justify-center w-full max-w-[1100px] px-4 mx-auto text-center">
+      <div className="relative z-40 flex flex-col items-center justify-center w-full max-w-[1100px] px-4 mx-auto text-center">
         <motion.div
           variants={fadeUp(0)}
           initial="hidden"
