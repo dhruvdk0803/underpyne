@@ -22,7 +22,7 @@ const chartData = [
 
 export const CapacityCeiling = () => {
   return (
-    <section className="py-[140px] bg-infra-black border-t border-section-divider">
+    <section className="py-[140px] bg-infra-black">
       <div className="container px-4 mx-auto max-w-[1200px]">
         <div className="grid items-center gap-[80px] lg:grid-cols-[1fr_1.2fr]">
           <ScrollAnimation>

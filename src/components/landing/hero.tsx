@@ -55,14 +55,7 @@ export const Hero = () => {
           />
         </div>
 
-        {/* 3. Sweeping Data Pulse */}
-        <motion.div
-          animate={{ x: ["-100vw", "100vw"] }}
-          transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", repeatDelay: 5 }}
-          className="absolute top-0 bottom-0 w-[30vw] z-10 bg-gradient-to-r from-transparent via-[rgba(58,92,204,0.06)] to-transparent skew-x-[-30deg] blur-[20px]"
-        />
-
-        {/* 4. Top Center Light Leak (Breathing & Drifting) */}
+        {/* 3. Top Center Light Leak (Breathing & Drifting) */}
         <motion.div
           animate={{ 
             opacity: [0.3, 0.6, 0.3], 
@@ -73,7 +66,7 @@ export const Hero = () => {
           className="absolute top-[-20%] left-1/2 w-[80vw] md:w-[60vw] h-[50vh] bg-[radial-gradient(ellipse_at_top,rgba(58,92,204,0.25)_0%,transparent_70%)] blur-[60px] z-10"
         />
 
-        {/* 5. Bottom Right Deep Ambient Glow (Breathing & Drifting) */}
+        {/* 4. Bottom Right Deep Ambient Glow (Breathing & Drifting) */}
         <motion.div
           animate={{ 
             opacity: [0.2, 0.4, 0.2], 
@@ -84,15 +77,18 @@ export const Hero = () => {
           className="absolute bottom-[-10%] right-[-10%] w-[70vw] md:w-[50vw] h-[60vh] bg-[radial-gradient(ellipse_at_bottom_right,rgba(47,74,168,0.2)_0%,transparent_60%)] blur-[80px] z-10"
         />
 
-        {/* 6. Center Core Highlight */}
+        {/* 5. Center Core Highlight */}
         <motion.div 
           animate={{ opacity: [0.4, 0.6, 0.4] }}
           transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
           className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[40vw] h-[40vh] bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.03)_0%,transparent_60%)] blur-[40px] z-10" 
         />
         
-        {/* 7. Top Edge Screen Reflection */}
+        {/* 6. Top Edge Screen Reflection */}
         <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[rgba(58,92,204,0.3)] to-transparent opacity-50 z-20" />
+
+        {/* 7. Bottom Seamless Fade into next section */}
+        <div className="absolute bottom-0 left-0 right-0 h-[150px] bg-gradient-to-b from-transparent to-[#0E1116] z-20" />
       </motion.div>
       
       <div className="relative z-40 flex flex-col items-center justify-center w-full max-w-[1100px] px-4 mx-auto text-center">
