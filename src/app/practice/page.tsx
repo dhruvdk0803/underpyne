@@ -10,17 +10,18 @@ import Link from "next/link";
 
 const caseStudies = [
   {
-    id: "seo-agency",
-    type: "SEO Agency",
+    id: "vanguard-seo",
+    name: "Vanguard SEO",
+    type: "Enterprise Search Agency",
     teamSize: "15",
     bottleneck: "Manual reporting & workflow strain",
     impact: "+83% client capacity",
-    agencyDesc: "15-person SEO agency managing 12 active clients.",
+    agencyDesc: "15-person SEO agency managing 12 active enterprise clients.",
     challenges: [
-      "Manual reporting processes",
-      "Increasing hiring pressure",
-      "Workflow inefficiencies",
-      "Delayed delivery cycles"
+      "Manual reporting processes consuming 40+ hours monthly",
+      "Increasing hiring pressure to manage account volume",
+      "Workflow inefficiencies across technical audits",
+      "Delayed delivery cycles for content pipelines"
     ],
     infraLeft: [
       "Automation Layer Implemented",
@@ -39,17 +40,18 @@ const caseStudies = [
     outcome: "Delivery systems are now structured. Operational visibility is improved. Infrastructure supports continued growth without increasing headcount."
   },
   {
-    id: "paid-media",
+    id: "axiom-performance",
+    name: "Axiom Performance",
     type: "Paid Media Firm",
     teamSize: "24",
     bottleneck: "Campaign deployment & asset coordination",
     impact: "+65% execution speed",
-    agencyDesc: "24-person performance marketing firm managing $5M+ in ad spend.",
+    agencyDesc: "24-person performance marketing firm managing $5M+ in monthly ad spend.",
     challenges: [
-      "Fragmented asset management",
-      "Slow campaign deployment",
-      "Inconsistent client communication",
-      "High coordination overhead"
+      "Fragmented asset management across Slack and Drive",
+      "Slow campaign deployment due to manual QA",
+      "Inconsistent client communication on performance",
+      "High coordination overhead between media buyers and creative"
     ],
     infraLeft: [
       "Asset Pipeline Automated",
@@ -68,17 +70,18 @@ const caseStudies = [
     outcome: "Campaign deployment is now standardized. Asset coordination requires zero manual follow-up. The firm can onboard new accounts without operational friction."
   },
   {
-    id: "full-service",
+    id: "meridian-digital",
+    name: "Meridian Digital",
     type: "Full-Service Digital",
     teamSize: "45",
     bottleneck: "Cross-departmental handoffs & visibility",
     impact: "Unified operational visibility",
-    agencyDesc: "45-person full-service agency with siloed delivery departments.",
+    agencyDesc: "45-person full-service agency with siloed delivery departments (Design, Dev, Marketing).",
     challenges: [
-      "Siloed department workflows",
-      "Opaque project statuses",
-      "Resource allocation conflicts",
-      "Margin erosion on complex builds"
+      "Siloed department workflows causing project delays",
+      "Opaque project statuses for account managers",
+      "Resource allocation conflicts across teams",
+      "Margin erosion on complex, multi-phase builds"
     ],
     infraLeft: [
       "Centralized Data Pipeline",
@@ -95,6 +98,186 @@ const caseStudies = [
       { label: "Delivery Capacity", value: "+40%" }
     ],
     outcome: "Departmental silos are bridged by shared infrastructure. Leadership has real-time visibility into delivery margins. Cross-functional projects execute predictably."
+  },
+  {
+    id: "lumina-creative",
+    name: "Lumina Creative",
+    type: "Content Production Studio",
+    teamSize: "32",
+    bottleneck: "Asset versioning & approval delays",
+    impact: "-40% turnaround time",
+    agencyDesc: "32-person content studio producing high-volume video and static assets for global brands.",
+    challenges: [
+      "Endless email approval threads causing version confusion",
+      "Lost asset versions across local drives",
+      "Manual client feedback collection and consolidation",
+      "Inconsistent delivery timelines due to review bottlenecks"
+    ],
+    infraLeft: [
+      "Asset Management Pipeline",
+      "Automated Version Control"
+    ],
+    infraRight: [
+      "Client Approval Portal",
+      "Feedback Aggregation System"
+    ],
+    stats: [
+      { label: "Turnaround Time", value: "-40%" },
+      { label: "Revision Cycles", value: "-50%" },
+      { label: "Capacity", value: "+35%" },
+      { label: "Lost Assets", value: "0" }
+    ],
+    outcome: "Creative teams focus entirely on production. The infrastructure handles all routing, versioning, and client approvals automatically."
+  },
+  {
+    id: "horizon-b2b",
+    name: "Horizon B2B",
+    type: "Lead Generation Agency",
+    teamSize: "18",
+    bottleneck: "Data scraping & CRM synchronization",
+    impact: "100% automated pipeline",
+    agencyDesc: "18-person outbound lead generation agency managing 40+ active client campaigns.",
+    challenges: [
+      "Manual data entry into disparate client CRMs",
+      "Fragmented lead tracking across multiple sending tools",
+      "High error rate in complex outreach sequences",
+      "Slow campaign onboarding for new clients"
+    ],
+    infraLeft: [
+      "Data Synchronization Layer",
+      "CRM Automation Architecture"
+    ],
+    infraRight: [
+      "Multi-tenant Lead Dashboard",
+      "Automated QA Workflows"
+    ],
+    stats: [
+      { label: "Pipeline Automation", value: "100%" },
+      { label: "Onboarding Time", value: "-75%" },
+      { label: "Data Errors", value: "Near Zero" },
+      { label: "Client Capacity", value: "+50%" }
+    ],
+    outcome: "Lead data flows seamlessly from extraction to client CRMs without human intervention. Account managers handle twice the volume with higher accuracy."
+  },
+  {
+    id: "catalyst-pr",
+    name: "Catalyst PR",
+    type: "Public Relations Firm",
+    teamSize: "28",
+    bottleneck: "Media outreach tracking & reporting",
+    impact: "+120% outreach volume",
+    agencyDesc: "28-person PR firm handling media relations and communications for tech startups.",
+    challenges: [
+      "Manual tracking of journalist interactions in spreadsheets",
+      "Siloed contact databases across different account teams",
+      "Time-consuming manual coverage reports",
+      "Inconsistent follow-ups leading to missed placements"
+    ],
+    infraLeft: [
+      "Centralized Media Database",
+      "Outreach Automation"
+    ],
+    infraRight: [
+      "Coverage Scraping Pipeline",
+      "Automated Client Reporting"
+    ],
+    stats: [
+      { label: "Outreach Volume", value: "+120%" },
+      { label: "Reporting Time", value: "-80%" },
+      { label: "Placement Rate", value: "+25%" },
+      { label: "Database Accuracy", value: "100%" }
+    ],
+    outcome: "Media relations are tracked systematically. Coverage reports are generated automatically, saving hundreds of hours per month and increasing placement rates."
+  },
+  {
+    id: "nova-web-ops",
+    name: "Nova Web Ops",
+    type: "Web Development Agency",
+    teamSize: "55",
+    bottleneck: "QA testing & deployment bottlenecks",
+    impact: "Zero-downtime deployments",
+    agencyDesc: "55-person web development agency building enterprise headless commerce sites.",
+    challenges: [
+      "Manual QA processes delaying launch schedules",
+      "Inconsistent staging environments causing 'works on my machine' issues",
+      "Frequent deployment rollbacks due to missed edge cases",
+      "Developer burnout from weekend release schedules"
+    ],
+    infraLeft: [
+      "CI/CD Pipeline Architecture",
+      "Automated QA Testing"
+    ],
+    infraRight: [
+      "Ephemeral Staging Environments",
+      "Infrastructure as Code"
+    ],
+    stats: [
+      { label: "Deployment Speed", value: "4x Faster" },
+      { label: "Rollbacks", value: "-90%" },
+      { label: "QA Time", value: "-60%" },
+      { label: "Dev Retention", value: "Improved" }
+    ],
+    outcome: "Developers push code with confidence. Automated pipelines handle testing and deployment, eliminating weekend releases and ensuring zero-downtime launches."
+  },
+  {
+    id: "apex-growth",
+    name: "Apex Growth",
+    type: "CRO & Funnel Agency",
+    teamSize: "20",
+    bottleneck: "A/B test deployment & data aggregation",
+    impact: "3x testing velocity",
+    agencyDesc: "20-person Conversion Rate Optimization (CRO) agency managing high-traffic e-commerce funnels.",
+    challenges: [
+      "Slow test deployment due to engineering bottlenecks",
+      "Manual data aggregation from multiple analytics tools",
+      "Complex statistical significance tracking in spreadsheets",
+      "Client communication delays regarding test outcomes"
+    ],
+    infraLeft: [
+      "Analytics Aggregation Pipeline",
+      "Test Deployment Automation"
+    ],
+    infraRight: [
+      "Real-time Significance Dashboard",
+      "Client Results Portal"
+    ],
+    stats: [
+      { label: "Testing Velocity", value: "3x" },
+      { label: "Data Aggregation", value: "Automated" },
+      { label: "Client Visibility", value: "Real-time" },
+      { label: "Revenue per Client", value: "+40%" }
+    ],
+    outcome: "Test results are aggregated and analyzed automatically. The agency deploys three times as many tests with the same engineering team, driving higher client ROI."
+  },
+  {
+    id: "stratosphere-ai",
+    name: "Stratosphere AI",
+    type: "AI Implementation Consultancy",
+    teamSize: "12",
+    bottleneck: "Custom integration maintenance",
+    impact: "Standardized deployment architecture",
+    agencyDesc: "12-person AI consultancy building custom LLM workflows and agents for enterprises.",
+    challenges: [
+      "Maintaining bespoke custom integrations for every client",
+      "High and unpredictable cloud infrastructure costs",
+      "Unpredictable API latency affecting agent performance",
+      "Complex client handoffs requiring extensive documentation"
+    ],
+    infraLeft: [
+      "Standardized Deployment Architecture",
+      "API Gateway Management"
+    ],
+    infraRight: [
+      "Cost Monitoring System",
+      "Latency Optimization Layer"
+    ],
+    stats: [
+      { label: "Deployment Time", value: "-60%" },
+      { label: "Infra Costs", value: "-45%" },
+      { label: "System Uptime", value: "99.99%" },
+      { label: "Maintenance Overhead", value: "-70%" }
+    ],
+    outcome: "Custom AI solutions are deployed on a standardized, scalable architecture. Maintenance is centralized, allowing the team to focus on building new capabilities rather than fixing old ones."
   }
 ];
 
@@ -205,6 +388,7 @@ export default function PracticePage() {
                           : "border-[#2C3647] hover:border-[#3A4659] hover:bg-[#171F2C]"
                       }`}
                     >
+                      <h3 className="text-[18px] font-medium text-[#E6EAF0] mb-1">{study.name}</h3>
                       <div className="text-[12px] text-[#7E8794] font-mono uppercase tracking-wider mb-4">
                         {study.type}
                       </div>
@@ -251,6 +435,12 @@ export default function PracticePage() {
                   {caseStudies.filter(c => c.id === activeCaseId).map(study => (
                     <div key={`detail-${study.id}`} className="mt-12 border border-[#2C3647] bg-[#0E1116] rounded-[8px] p-8 md:p-12">
                       
+                      {/* Header inside expanded view */}
+                      <div className="mb-10 pb-6 border-b border-[#2C3647]">
+                        <h2 className="text-[28px] font-semibold text-[#E6EAF0] mb-2">{study.name}</h2>
+                        <p className="text-[14px] text-[#7E8794] font-mono uppercase tracking-wider">{study.type}</p>
+                      </div>
+
                       {/* 1. The Agency */}
                       <div className="grid grid-cols-1 md:grid-cols-[200px_1fr] gap-4 md:gap-8 mb-12">
                         <div className="text-[12px] text-[#7E8794] font-mono uppercase tracking-wider pt-1">The Agency</div>
