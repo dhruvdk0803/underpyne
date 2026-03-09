@@ -5,33 +5,6 @@ import { ScrollAnimation } from "../scroll-animation";
 
 const environments = [
   {
-    title: "Marketing Agencies",
-    description: "Coordinate campaigns, reporting pipelines, and asset delivery across multiple client accounts.",
-    capabilities: [
-      "campaign deployment workflows",
-      "cross-channel reporting automation",
-      "asset coordination systems"
-    ]
-  },
-  {
-    title: "Web Development Agencies",
-    description: "Support project delivery, backend systems, and client platform deployments at scale.",
-    capabilities: [
-      "development workflow systems",
-      "deployment automation",
-      "client project pipelines"
-    ]
-  },
-  {
-    title: "SEO, GEO & Search Agencies",
-    description: "Manage technical audits, content pipelines, and search performance monitoring across large client portfolios.",
-    capabilities: [
-      "technical audit automation",
-      "content production pipelines",
-      "search performance tracking"
-    ]
-  },
-  {
     title: "AI & Automation Consultancies",
     description: "Deploy AI workflows and business process automation systems for companies seeking operational efficiency.",
     capabilities: [
@@ -47,6 +20,33 @@ const environments = [
       "internal tooling systems",
       "analytics and reporting layers",
       "automation frameworks"
+    ]
+  },
+  {
+    title: "Web Development Agencies",
+    description: "Support project delivery, backend systems, and client platform deployments at scale.",
+    capabilities: [
+      "development workflow systems",
+      "deployment automation",
+      "client project pipelines"
+    ]
+  },
+  {
+    title: "Marketing Agencies",
+    description: "Coordinate campaigns, reporting pipelines, and asset delivery across multiple client accounts.",
+    capabilities: [
+      "campaign deployment workflows",
+      "cross-channel reporting automation",
+      "asset coordination systems"
+    ]
+  },
+  {
+    title: "SEO, GEO & Search Agencies",
+    description: "Manage technical audits, content pipelines, and search performance monitoring across large client portfolios.",
+    capabilities: [
+      "technical audit automation",
+      "content production pipelines",
+      "search performance tracking"
     ]
   },
   {
