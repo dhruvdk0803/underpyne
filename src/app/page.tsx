@@ -1,5 +1,6 @@
 import { Header } from "@/components/landing/header";
 import { Hero } from "@/components/landing/hero";
+import { TrustSection } from "@/components/landing/trust-section";
 import { CapacityCeiling } from "@/components/landing/capacity-ceiling";
 import { TargetAudience } from "@/components/landing/target-audience";
 import { InfrastructureCapabilities } from "@/components/landing/infrastructure-capabilities";
@@ -16,6 +17,7 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
+        <TrustSection />
         <CapacityCeiling />
         <TargetAudience />
         <InfrastructureCapabilities />
