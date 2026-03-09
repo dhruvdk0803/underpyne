@@ -152,14 +152,14 @@ export const TargetAudience = () => {
             onMouseLeave={handleMouseLeave}
             onMouseUp={handleMouseUp}
             onMouseMove={handleMouseMove}
-            className={`flex overflow-x-auto gap-6 px-6 md:px-[100px] pb-12 pt-4 snap-x snap-mandatory md:snap-none [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] ${
+            className={`flex overflow-x-auto gap-6 px-6 md:px-[100px] pb-12 pt-4 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] ${
               isDragging ? 'cursor-grabbing select-none' : 'cursor-grab'
             }`}
           >
             {environments.map((env, index) => (
               <div 
                 key={index} 
-                className="snap-center shrink-0 w-[320px] md:w-[400px] group relative bg-[#0A0C10] border border-[#1F2937] p-8 rounded-[8px] transition-all duration-300 ease-out hover:border-[#3A4659] hover:bg-[#0D1017] flex flex-col h-auto min-h-[380px]"
+                className="shrink-0 w-[320px] md:w-[400px] group relative bg-[#0A0C10] border border-[#1F2937] p-8 rounded-[8px] transition-all duration-300 ease-out hover:border-[#3A4659] hover:bg-[#0D1017] flex flex-col h-auto min-h-[380px]"
               >
                 <div className="flex items-center gap-2.5 text-[11px] text-[#7E8794] font-mono uppercase tracking-wider mb-6">
                   {/* System Status Indicator (Dormant until hover) */}
