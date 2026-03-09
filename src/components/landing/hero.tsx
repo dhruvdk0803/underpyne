@@ -2,7 +2,6 @@
 
 import { Button } from "@/components/ui/button";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { InfrastructureConsole } from "./infrastructure-console";
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 
@@ -143,10 +142,6 @@ export const Hero = () => {
             </Button>
           </Link>
         </motion.div>
-        
-        <div className="w-full mt-12">
-          <InfrastructureConsole />
-        </div>
       </div>
     </section>
   );
