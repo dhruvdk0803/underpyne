@@ -18,8 +18,8 @@ export default function Home() {
       <main>
         <Hero />
         <InfrastructureOutcomes />
-        <TargetAudience />
         <CapacityCeiling />
+        <TargetAudience />
         <InfrastructureCapabilities />
         <InfrastructureModel />
         <HowItWorks />
