@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Terminal, Loader2 } from "lucide-react";
+import { X, Terminal, Loader2, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 
@@ -162,22 +162,24 @@ export function FloatingDiagnosticBar() {
 
       {/* Floating Bar */}
       <div 
-        className="fixed z-50 flex items-center gap-3 transition-all duration-250 ease-in-out bg-[#111C30] border border-[#3A4A63] shadow-[0_12px_40px_rgba(0,0,0,0.35)] bottom-0 md:bottom-6 left-0 right-0 mx-auto w-full md:w-[720px] md:max-w-[90vw] h-[56px] rounded-none md:rounded-xl px-4 md:px-[18px] hover:bg-[#14233B] hover:border-[#4E6EF2] focus-within:ring-2 focus-within:ring-[#4E6EF2]/25 focus-within:border-[#4E6EF2]"
+        className="fixed z-50 flex items-center transition-all duration-250 ease-in-out bg-[#111C30] border border-[#3A4A63] shadow-[0_12px_40px_rgba(0,0,0,0.35)] bottom-0 md:bottom-6 left-0 right-0 mx-auto w-full md:w-[720px] md:max-w-[90vw] h-[56px] rounded-none md:rounded-xl px-2 md:px-3 hover:bg-[#14233B] focus-within:border-[#4E6EF2] focus-within:ring-2 focus-within:ring-[#4E6EF2]/20"
       >
-        <div className="hidden sm:flex items-center gap-2.5 pr-4 border-r border-[#3A4A63]">
-          <Terminal className="w-4 h-4 text-[#7F93B0]" />
-          <span className="text-[13px] tracking-[0.06em] uppercase text-[#7F93B0] whitespace-nowrap">Analyze your delivery system</span>
-        </div>
-        
-        <form onSubmit={handleSubmit} className="flex-1 flex items-center h-full">
+        <form onSubmit={handleSubmit} className="flex-1 flex items-center h-full w-full gap-2">
           <input
             type="text"
             value={inputValue}
             onChange={(e) => setInputValue(e.target.value)}
             onClick={() => !isOpen && setIsOpen(true)}
-            placeholder="Ask about automation, hiring, or operational bottlenecks…"
-            className="w-full h-full bg-transparent border-none outline-none text-[15px] text-[#E6EAF0] placeholder:text-[#A5B4CC] focus:ring-0 px-2 sm:px-0"
+            placeholder="Ask about scaling, hiring bottlenecks, delivery systems, or AI automation…"
+            className="flex-1 h-full bg-transparent border-none outline-none text-[15px] text-[#E6EAF0] placeholder:text-[#A7B4CC] focus:ring-0 pl-[6px]"
           />
+          <button 
+            type="submit"
+            className="flex items-center justify-center w-[36px] h-[36px] rounded-[8px] bg-[#4E6EF2] hover:bg-[#5C7CFF] hover:-translate-y-[1px] active:translate-y-0 transition-all duration-200 shrink-0"
+            aria-label="Send message"
+          >
+            <ArrowRight className="w-4 h-4 text-white" />
+          </button>
         </form>
       </div>
     </>
