@@ -21,51 +21,49 @@ export const Hero = () => {
   });
 
   return (
-    <section className="relative flex items-center justify-center min-h-[75vh] md:min-h-[85vh] overflow-hidden bg-[#0A0C10] text-primary-text pt-[120px] md:pt-[180px] pb-[80px] md:pb-[100px]">
+    <section className="relative flex items-center justify-center min-h-[75vh] md:min-h-[85vh] overflow-hidden bg-[#05070A] text-primary-text pt-[120px] md:pt-[180px] pb-[80px] md:pb-[100px]">
       
       {/* Premium Cinematic Infrastructure Background */}
       <motion.div 
         className="absolute inset-0 z-0 pointer-events-none flex items-center justify-center"
         style={{ y: backgroundY, opacity }}
       >
-        {/* Base deep radial gradient for vignette effect */}
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(22,30,46,0.4)_0%,rgba(10,12,16,1)_100%)]" />
-
-        {/* Primary soft atmospheric light */}
-        <motion.div
-          animate={{
-            scale: [1, 1.05, 1],
-            opacity: [0.4, 0.6, 0.4],
+        {/* 1. Base Noise Texture (Crucial for the premium matte SaaS look) */}
+        <div 
+          className="absolute inset-0 opacity-[0.04] mix-blend-screen z-10"
+          style={{ 
+            backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")` 
           }}
-          transition={{
-            duration: 18,
-            repeat: Infinity,
-            ease: "easeInOut"
-          }}
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[100vw] md:w-[70vw] h-[60vh] bg-[radial-gradient(ellipse_at_center,rgba(58,92,204,0.12)_0%,transparent_70%)] blur-[80px]"
         />
 
-        {/* Secondary subtle shifting light for depth */}
+        {/* 2. Top Center Light Leak (Simulates a light source from above) */}
         <motion.div
-          animate={{
-            scale: [1.05, 1, 1.05],
-            opacity: [0.3, 0.5, 0.3],
-            x: ["-50%", "-48%", "-50%"],
-            y: ["-50%", "-52%", "-50%"],
+          animate={{ 
+            opacity: [0.4, 0.6, 0.4], 
+            scale: [1, 1.05, 1] 
           }}
-          transition={{
-            duration: 24,
-            repeat: Infinity,
-            ease: "easeInOut"
-          }}
-          className="absolute top-[45%] left-[50%] w-[80vw] md:w-[50vw] h-[50vh] bg-[radial-gradient(ellipse_at_center,rgba(47,74,168,0.1)_0%,transparent_60%)] blur-[100px]"
+          transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute top-[-20%] left-1/2 -translate-x-1/2 w-[80vw] md:w-[60vw] h-[50vh] bg-[radial-gradient(ellipse_at_top,rgba(58,92,204,0.25)_0%,transparent_70%)] blur-[60px]"
         />
+
+        {/* 3. Bottom Right Deep Ambient Glow (Adds asymmetrical depth) */}
+        <motion.div
+          animate={{ 
+            opacity: [0.2, 0.3, 0.2], 
+            x: ["0%", "-5%", "0%"] 
+          }}
+          transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute bottom-[-10%] right-[-10%] w-[70vw] md:w-[50vw] h-[60vh] bg-[radial-gradient(ellipse_at_bottom_right,rgba(47,74,168,0.2)_0%,transparent_60%)] blur-[80px]"
+        />
+
+        {/* 4. Center Core Highlight (Very faint white glow directly behind text) */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[40vw] h-[40vh] bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.03)_0%,transparent_60%)] blur-[40px]" />
         
-        {/* Top edge highlight to separate from header */}
-        <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[rgba(58,92,204,0.2)] to-transparent" />
+        {/* 5. Top Edge Screen Reflection */}
+        <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[rgba(58,92,204,0.3)] to-transparent opacity-50" />
       </motion.div>
       
-      <div className="relative z-10 flex flex-col items-center justify-center w-full max-w-[1100px] px-4 mx-auto text-center">
+      <div className="relative z-20 flex flex-col items-center justify-center w-full max-w-[1100px] px-4 mx-auto text-center">
         <motion.div
           variants={fadeUp(0)}
           initial="hidden"
@@ -80,7 +78,7 @@ export const Hero = () => {
           initial="hidden"
           animate="visible"
           className="text-[42px] sm:text-[48px] md:text-[64px] lg:text-[76px] font-semibold leading-[1.05] tracking-[-0.02em] text-primary-text w-full mt-0 mb-[24px]"
-          style={{ textShadow: '0 4px 24px rgba(0,0,0,0.4)' }}
+          style={{ textShadow: '0 4px 32px rgba(0,0,0,0.6)' }}
         >
           Infrastructure for Scale.
         </motion.h1>
