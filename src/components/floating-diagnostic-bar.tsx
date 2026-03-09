@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Loader2, ArrowRight } from "lucide-react";
+import { X, Terminal, Loader2, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import ReactMarkdown from "react-markdown";
@@ -85,7 +85,7 @@ export function FloatingDiagnosticBar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 12 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
-            className="fixed z-40 flex flex-col bg-[#0B1220] border-[#2C3647] shadow-2xl md:bottom-[96px] bottom-[60px] left-0 right-0 mx-auto w-full md:w-[720px] md:max-w-[90vw] h-[70vh] md:h-[420px] border-t md:border rounded-t-[14px] md:rounded-[14px] overflow-hidden"
+            className="fixed z-40 flex flex-col bg-[#0B1220] border-[#2C3647] shadow-2xl bottom-[104px] md:bottom-[116px] left-0 right-0 mx-auto w-[calc(100%-32px)] md:w-[720px] md:max-w-[90vw] h-[70vh] md:h-[420px] border rounded-[14px] overflow-hidden"
           >
             {/* Header */}
             <div className="flex items-center justify-between px-5 py-4 border-b border-[#2C3647] bg-[#0B1220] shrink-0">
@@ -103,13 +103,21 @@ export function FloatingDiagnosticBar() {
 
             {/* Messages Area */}
             <div className="flex-1 overflow-y-auto p-5 space-y-4 scroll-smooth">
+              {messages.length === 0 && !isLoading && (
+                <div className="h-full flex flex-col items-center justify-center text-center text-[#7E8794] space-y-2">
+                  <Terminal className="w-6 h-6 mb-2 opacity-50" />
+                  <p className="text-[14px]">Describe your operational bottleneck.</p>
+                  <p className="text-[13px] opacity-70">e.g., "We are struggling to onboard clients fast enough."</p>
+                </div>
+              )}
+
               {messages.map((msg, i) => (
                 <div key={i} className={`flex w-full ${msg.role === "user" ? "justify-end" : "justify-start"}`}>
                   <div 
-                    className={`max-w-[85%] p-3.5 text-[14px] ${
+                    className={`max-w-[85%] p-3.5 text-[14px] leading-relaxed whitespace-pre-wrap ${
                       msg.role === "user" 
-                        ? "bg-[#1E293B] text-[#E6EAF0] rounded-[10px] rounded-br-sm whitespace-pre-wrap leading-relaxed" 
-                        : "bg-transparent text-[#C9D4E5] px-0"
+                        ? "bg-[#1E293B] text-[#E6EAF0] rounded-[10px] rounded-br-sm" 
+                        : "bg-transparent text-[#AAB2BF] px-0"
                     }`}
                   >
                     {msg.role === "user" ? (
@@ -168,27 +176,43 @@ export function FloatingDiagnosticBar() {
         )}
       </AnimatePresence>
 
-      {/* Floating Bar */}
-      <div 
-        className="fixed z-50 flex items-center transition-all duration-250 ease-in-out bg-[#111C30] border border-[#3A4A63] shadow-[0_12px_40px_rgba(0,0,0,0.35)] bottom-0 md:bottom-6 left-0 right-0 mx-auto w-full md:w-[720px] md:max-w-[90vw] h-[56px] rounded-none md:rounded-xl px-2 md:px-3 hover:bg-[#14233B] focus-within:border-[#4E6EF2] focus-within:ring-2 focus-within:ring-[#4E6EF2]/20"
-      >
-        <form onSubmit={handleSubmit} className="flex-1 flex items-center h-full w-full gap-2">
-          <input
-            type="text"
-            value={inputValue}
-            onChange={(e) => setInputValue(e.target.value)}
-            onClick={() => !isOpen && setIsOpen(true)}
-            placeholder="Ask about scaling, hiring bottlenecks, delivery systems, or AI automation…"
-            className="flex-1 h-full bg-transparent border-none outline-none text-[15px] text-[#E6EAF0] placeholder:text-[#A7B4CC] focus:ring-0 pl-[6px]"
-          />
-          <button 
-            type="submit"
-            className="flex items-center justify-center w-[36px] h-[36px] rounded-[8px] bg-[#4E6EF2] hover:bg-[#5C7CFF] hover:-translate-y-[1px] active:translate-y-0 transition-all duration-200 shrink-0"
-            aria-label="Send message"
-          >
-            <ArrowRight className="w-4 h-4 text-white" />
-          </button>
-        </form>
+      {/* Floating Bar Wrapper */}
+      <div className="fixed z-50 bottom-4 md:bottom-6 left-0 right-0 mx-auto w-[calc(100%-32px)] md:w-[720px] md:max-w-[90vw] flex flex-col pointer-events-none">
+        
+        {/* Micro Text Label */}
+        <div className="text-[12px] text-[#7E91B2] tracking-[0.08em] uppercase mb-[6px] ml-2 font-medium pointer-events-auto">
+          Ask the Infrastructure Advisor
+        </div>
+
+        {/* Input Bar */}
+        <motion.div 
+          initial={{ boxShadow: "0 10px 40px rgba(0,0,0,0.45), 0 0 0 1px rgba(78,110,242,0.15), 0 0 0px rgba(78,110,242,0)" }}
+          animate={{ boxShadow: [
+            "0 10px 40px rgba(0,0,0,0.45), 0 0 0 1px rgba(78,110,242,0.15), 0 0 0px rgba(78,110,242,0)",
+            "0 10px 40px rgba(0,0,0,0.45), 0 0 0 1px rgba(78,110,242,0.15), 0 0 20px rgba(78,110,242,0.25)",
+            "0 10px 40px rgba(0,0,0,0.45), 0 0 0 1px rgba(78,110,242,0.15), 0 0 20px rgba(78,110,242,0.15)"
+          ]}}
+          transition={{ duration: 2.5, ease: "easeInOut" }}
+          className="pointer-events-auto flex items-center transition-all duration-250 ease-out bg-[#16243A] border border-[#4E6EF2] h-[56px] rounded-xl px-2 md:px-3 hover:bg-[#1A2D4A] hover:border-[#6F8BFF] hover:-translate-y-[2px] focus-within:bg-[#1A2D4A] focus-within:border-[#6F8BFF] focus-within:-translate-y-[2px]"
+        >
+          <form onSubmit={handleSubmit} className="flex-1 flex items-center h-full w-full gap-2">
+            <input
+              type="text"
+              value={inputValue}
+              onChange={(e) => setInputValue(e.target.value)}
+              onClick={() => !isOpen && setIsOpen(true)}
+              placeholder="Ask about scaling, hiring bottlenecks, delivery systems, or AI automation…"
+              className="flex-1 h-full bg-transparent border-none outline-none text-[15px] text-[#E6EAF0] placeholder:text-[#C3D0EA] focus:ring-0 pl-[6px]"
+            />
+            <button 
+              type="submit"
+              className="flex items-center justify-center w-[38px] h-[38px] rounded-[9px] bg-[#4E6EF2] hover:bg-[#6F8BFF] hover:-translate-y-[1px] active:translate-y-0 transition-all duration-200 shrink-0"
+              aria-label="Send message"
+            >
+              <ArrowRight className="w-4 h-4 text-white" />
+            </button>
+          </form>
+        </motion.div>
       </div>
     </>
   );
